@@ -1,0 +1,32 @@
+# Pixi environments are rebuilt from pixi.lock, never committed
+.pixi/*
+!.pixi/config.toml
+
+# Data is downloaded/regenerated, never committed (see metadata/ and data/*/README.md)
+data/raw/**
+data/interim/**
+data/processed/**
+!data/**/README.md
+!data/**/.gitkeep
+results/**
+!results/README.md
+!results/.gitkeep
+*.h5ad
+*.h5
+*.loom
+*.rds
+*.mtx.gz
+
+# Workflow manager state
+.snakemake/
+work/
+
+# Jupyter / Python / OS clutter
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Saved container images
+containers/*.tar.gz
+containers/*.sif

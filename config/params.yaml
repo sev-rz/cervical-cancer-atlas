@@ -1,0 +1,11 @@
+data_dir: data          # change if large data live outside the repo
+qc:
+  min_genes: 200
+  max_pct_mito: 20
+  min_cells: 3
+integration:
+  method: scvi          # scvi | harmony | scanorama
+  n_hvg: 3000
+  batch_key: dataset
+clustering:
+  resolution: 1.0

@@ -1,0 +1,7 @@
+# cell-type markers (fill in)
+epithelial: [EPCAM, KRT5, KRT19]
+t_cell: [CD3D, CD3E]
+b_cell: [MS4A1, CD79A]
+fibroblast: [COL1A1, DCN]
+endothelial: [PECAM1, VWF]
+myeloid: [LYZ, CD68]

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Cervical cancer single-cell atlas"
+authors:
+  - family-names: "Rakhmon-Zoda"
+    given-names: "Sevinch"
+version: 0.1.0

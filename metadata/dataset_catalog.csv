@@ -1,0 +1,13 @@
+Accession/Repository,Study,Samples,Disease spectrum,Key findings/use for atlas,References
+GSE168652,Li et al.,"1 sample, 11,289 cells",Invasive cervical cancer,HPV oncogene and host-cell differentiation-associated heterogeneity,[1]
+"Published dataset (13 samples, 76,911 cells; used in multiple re-analyses)",Liu et al./Zhang et al.,"13 samples (2 CIN, 3 CESC, 5 advanced CESC, 3 normal ectocervix); related cohort of 122,400 cells from 20 biopsies (5 normal, 4 HSIL, 5 MIC, 6 ICC)",Normal → HSIL → microinvasive → invasive CESC,"Identified 8 epithelial subclusters; Epi7/Epi8 enriched in early/late-stage disease with immunosuppressive (IDO1) and inflammatory signatures; progressive EMT, hypoxia, dormancy with stage",[2-3]
+E-MTAB-11948,—,"6 samples (3 CC, 3 matched adjacent normal)",Tumor vs. normal,Used for intercellular communication/ligand-receptor analyses,[3]
+GSE168009,—,4 samples,CC patients undergoing concurrent chemoradiotherapy,Treatment-related transcriptomic changes,[3-4]
+PRJCA059199 (GSA) + scTCR-seq,Lei et al.,9 CESC tumor samples,HPV-related cervical squamous cell carcinoma,Tumor core-edge divergence in T-cell exhaustion and clonal expansion,[5]
+"PRJCA008573, PRJCA026222 (GSA)",—,4 normal cervical samples,Normal cervix,Normal reference tissue for comparison,[5]
+GSE197461 + S-BSST1035 (EMBL-EBI),Chen et al.,"8 primary CC specimens (3 from GSE197461, 5 from S-BSST1035)",Early-onset vs. late-onset CC,Immune heterogeneity by age at diagnosis,"[4, 6]"
+GSE208653,—,Included in integrative re-analysis,CC/chemoradiotherapy-related cohort,Used for TME classification based on nuclear-cytoplasmic consistent genes,[4]
+SCP1950 (Single Cell Portal),—,snRNA-seq cohort,CC,Single-nucleus RNA-seq complement to scRNA-seq datasets,[4]
+Cao et al. dataset,"Cao G, et al.",6 paired tumor/adjacent-normal tissues + scTCR-seq,CC immune microenvironment,"Mapped T/NK exhaustion trajectories, germinal-center B cells/tertiary lymphoid structures linked to prognosis",[7]
+Li & Hua dataset,"Li C, Hua K","59,913 cells across normal cervix, CIN, primary tumor, metastatic lymph node",Full progression including nodal metastasis,Distinct immune TME per stage; immunosuppressive tumor TME vs. activated nodal TME,[8]
+3-patient CSCC cohort,Yuan et al.,"14,441 immune cells from 3 CSCC patients (tumor + paratumor)",CSCC,9 immune subsets; CCR7+ exhausted CD8 T cells linked to improved prognosis,[9]

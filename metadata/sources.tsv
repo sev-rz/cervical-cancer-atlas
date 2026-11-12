@@ -1,0 +1,15 @@
+dataset_id	accession	repository	study	assay	access	url	license	downloaded_on	notes
+GSE168652	GSE168652	GEO	Li et al.	scRNA-seq	TBD				
+LIU_ZHANG_13S	TBD	TBD	Liu et al./Zhang et al.	scRNA-seq	TBD				13 samples, 76,911 cells; accession not in catalog
+EMTAB11948	E-MTAB-11948	ArrayExpress	TBD	scRNA-seq	TBD				3 CC + 3 matched normal
+GSE168009	GSE168009	GEO	TBD	scRNA-seq	TBD				chemoradiotherapy
+PRJCA059199	PRJCA059199	GSA	Lei et al.	scRNA-seq + scTCR-seq	TBD				9 CESC
+PRJCA008573	PRJCA008573	GSA	TBD	scRNA-seq	TBD				normal cervix
+PRJCA026222	PRJCA026222	GSA	TBD	scRNA-seq	TBD				normal cervix
+GSE197461	GSE197461	GEO	Chen et al.	scRNA-seq	TBD				3 of 8 early/late-onset CC
+SBSST1035	S-BSST1035	EMBL-EBI BioStudies	Chen et al.	scRNA-seq	TBD				5 of 8 early/late-onset CC
+GSE208653	GSE208653	GEO	TBD	scRNA-seq	TBD				
+SCP1950	SCP1950	Single Cell Portal	TBD	snRNA-seq	TBD				
+CAO_ET_AL	TBD	TBD	Cao G, et al.	scRNA-seq + scTCR-seq	TBD				6 paired tumor/normal
+LI_HUA	TBD	TBD	Li C, Hua K	scRNA-seq	TBD				59,913 cells; includes nodal metastasis
+YUAN_3PT	TBD	TBD	Yuan et al.	scRNA-seq	TBD				14,441 immune cells, 3 CSCC
