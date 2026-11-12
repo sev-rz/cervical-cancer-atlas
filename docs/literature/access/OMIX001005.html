@@ -1,0 +1,667 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" /></mate>
+    <title>OMIX</title>
+
+    <link rel="stylesheet" type="text/css" href="/omix/css/fontawesome/css/all.css">
+    <link rel="stylesheet" type="text/css" href="https://ngdc.cncb.ac.cn/cdn/css/page.min.css"/></link>
+    <link rel="stylesheet" type="text/css" href="/omix/css/bootstrap/css/bootstrap.min.css" /></link>
+    <link rel="stylesheet" type="text/css" href="/omix/css/hra/main.css"/></link>
+    <link rel="stylesheet" type="text/css" href="/omix/css/hra/bootstrapValidator.min.css"/></link>
+    <link rel="stylesheet" type="text/css" href="/omix/css/navbar.css"/></link>
+    <script type="text/javascript" src="/omix/js/jquery.min.js"></script>
+    <script type="text/javascript" src="/omix/js/popper.min.js"></script>
+    <script type="text/javascript" src="/omix/js/bootstrapValidator.min.js"></script>
+    <script type="text/javascript" src="/omix/css/bootstrap/js/bootstrap.js"></script>
+    <script src="https://ngdc.cncb.ac.cn/cdn/js/headerfooter-full.js" data-email="gsa(at)cncb.ac.cn" data-phone="86-10-84097340"></script>
+<script type="text/javascript" src="/omix/js/baidu.js"></script>
+<script src="https://ngdc.cncb.ac.cn/cdn/js/nsti.statistics.js"></script>
+
+<link rel="stylesheet" type="text/css" href="/omix/css/datatables.min.css"/></link>
+<script type="text/javascript" src="/omix/js/datatables.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/omix/css/maintable.css"/></link>
+
+</head>
+
+<body>
+
+<!----------------------------------------------- content ---------------------------------------------------->
+<nav class="mynavbar d-flex flex-column flex-md-row px-3 px-md-4 navbar navbar-expand-lg my-nav-light col-md-12 bg-light " style="z-index: 15;background-color:#f8f9fa!important;">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars" aria-controls="navbars" aria-expanded="false" aria-label="Toggle navigation" style="background-color: #95adbe!important;">
+            <span class="navbar-toggler-icon" style="color: #777777!important;"></span>
+        </button>
+        <div class="collapse navbar-collapse pt-1" id="navbars">
+            <a class="navbar-brand my-nav-brand" href="https://ngdc.cncb.ac.cn"><img src="/omix/img/ngdc.jpg" alt="" class="ui small image" style="width: 110px"/></a>
+
+            <ul class="navbar-nav">
+                <div style="width: 1px;margin-top: 1rem; height: 2.5rem; background-color: #eee; margin-right: 1rem;"></div>
+                <h4 class="my-0 mr-md-auto pr-3" style="color:#777;font-family:'Karla-Bold';padding-top: 1.4rem;font-size: 1.4rem;"><span>OMIX</span></h4>
+<!--                <h4 class="my-0 mr-md-auto pt-3 pr-3" style="color:#777;font-family:'Karla-Bold';"><a id="homeBtn" th:href="@{/}">OMIX</a></h4>-->
+                <li class="nav-item">
+                    <a href="/omix/" class="nav-link"><i class="fas fa-home pr-2"></i>Home</a>
+                </li>
+                <li class="nav-item"><a href="/omix/methods" class="nav-link"><i class="fas fa-upload pr-2"></i>Submit</a></li>
+                <li class="nav-item"><a href="/omix/releaseList" class="nav-link"><i class="fas fa-th-list pr-2"></i>Browse</a></li>
+                <li class="nav-item"><a href="/omix/statistics" class="nav-link"><i class="fas fa-chart-bar pr-2"></i>Statistics</a></li>
+                <!--<li class="nav-item"><a href="https://ngdc.cncb.ac.cn/search/?dbId=omix" class="nav-link"><i class="fas fa-search pr-2"></i>Search</a></li>-->
+                <li class="nav-item"><a href="/omix/docs" class="nav-link"><i class="fas fa-copy pr-2"></i>Help</a></li>
+                
+                <li class="nav-item"></li>
+            </ul>
+            <ul class="navbar-nav ml-auto"><!--text-right nav-right -->
+                <li class="nav-item">
+                    <a href="https://sso.cncb.ac.cn/account/register/personal?service=https://ngdc.cncb.ac.cn/omix/register" class="nav-link" target="_blank">
+                        <i class="fas fa-sign-in-alt pr-2"></i>Register
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://sso.cncb.ac.cn/login?service=https://ngdc.cncb.ac.cn/omix/login">
+                        <i class="fas fa-user pr-2"></i>Login
+                    </a>
+                </li>
+            </ul>
+            
+        </div>
+    </nav>
+
+<div class="container-fluid col-md-12">
+
+    <div class="pricing-header py-3 mx-auto text-center">
+<!--        <h1 class="display-4" style="font-family:'Karla';">OMIX</h1>-->
+<!--        <p class="lead text-muted" style="font-family:'Karla';" th:text="${omix.title}"></p>-->
+<!--        <a th:if="${omix.accessType == false}" th:href="@{/request/{omixCode}(omixCode=${omix.omixCode})}" class="btn btn-primary my-2" style="background: #adc178!important;border: none;">Request for this Data</a>-->
+    </div>
+    <div class="form-style-10 col-md-11">
+        <h1>OMIX001005</h1>
+        <div class="section" style="display: inline-block;"><span>1</span>Summary</div>
+        <div class="pt-2">
+            <table class="table table-hover col-md-12" style="border:1px solid #E3F1D5;" width="100%" id="s_table">
+                <tr>
+                    <th class="summary-th">Title</th>
+                    <td style="text-align: left;">Single-cell dissection of cellular and molecular features underlying human cervical squamous cell carcinoma initiation and progression</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Description</th>
+                    <td style="text-align: left;word-break:break-all;">Cervical squamous cell carcinoma (CESC) is a prototypical human cancer with well-characterized pathological stages of initiation and progression. However, high-resolution knowledge of the transcriptional programs underlying each stage of CESC is lacking, and important questions remain. We performed single-cell RNA sequencing of 76,911 individual cells from 13 samples of human cervical tissues at various stages of malignancy.</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Organism</th>
+                    <td style="text-align: left;">Homo</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Data Type</th>
+                    <td style="text-align: left;">Expression Profiling</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Data Accessibility</th>
+                    <td style="text-align: left;">Open-access</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">BioProject</th>
+                    <td style="text-align: left;"><a href="https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA008573" target="_blank">PRJCA008573</a></td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Release Date</th>
+                    <td style="text-align: left;">2026-07-02</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Submitter</th>
+                    <td style="text-align: left;">Jinming Yu (sdyujinming@163.com)</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Organization</th>
+                    <td style="text-align: left;">Shandong First Medical University and Shandong Academy of Medical Sciences</td>
+                </tr>
+                <tr>
+                    <th class="summary-th">Submission Date</th>
+                    <td style="text-align: left;">2022-03-09</td>
+                </tr>
+            </table>
+        </div>
+        <input value="9605" style="display: none" id="getTaxId"/>
+        <div class="pricing-header px-3 py-1 mx-auto text-center">
+            
+            
+        </div>
+        <div class="section me-4" style="display: inline-block;">
+            <span>2</span>Files & Download
+        </div>
+        
+        <p class="lead" style="color: #2A88AD;font-size: 14px;">HTTP download speed may be slow. It is highly recommended that you download the dataset using a dedicated FTP tool (such as <a class="other" target="_blank" href="https://filezilla-project.org/download.php?type=client">FileZilla Client</a>).</p>
+        <table class="table table-hover col-md-12 pt-3" id="all_table">
+               <thead>
+               <tr>
+                   <th style="width: 120px;table-layout: fixed;">File ID</th>
+                   <th>File Title</th>
+                   <th style="width: 95px;table-layout: fixed;">Number/Samples</th>
+                   <!-- 1110 IDP：有关联样本才出这列（安 1109 定的：公开页文件表多一列，没有就不显示） -->
+                   
+                   <th>File Type</th>
+                   <th>File Size</th>
+                   <th>File Suffix</th>
+<!--                   <th style="width: 85px;table-layout: fixed;">Download Times</th>-->
+                   <th>Download</th>
+               </tr>
+               </thead>
+               <tbody>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-02</td>
+                   <td style="max-width: 300px!important;">CESC5-Adv2.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">8.97 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-02.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-04</td>
+                   <td style="max-width: 300px!important;">CESC8-Adv5.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">15.96 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-04.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-06</td>
+                   <td style="max-width: 300px!important;">CESC7-Adv4.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">22.44 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-06.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-07</td>
+                   <td style="max-width: 300px!important;">CESC3-Early3.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">30.65 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-07.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-08</td>
+                   <td style="max-width: 300px!important;">CESC2-Early2.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">46 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-08.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-09</td>
+                   <td style="max-width: 300px!important;">CESC1-Early1.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">28.79 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-09.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-20-10</td>
+                   <td style="max-width: 300px!important;">CIN2.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">31.27 MB</td>
+                   <td style="min-width: 80px!important;">count.tar.gz</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-20-10.count.tar.gz" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-20-11</td>
+                   <td style="max-width: 300px!important;">CIN1.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">24.6 MB</td>
+                   <td style="min-width: 80px!important;">count.tar.gz</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-20-11.count.tar.gz" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-12</td>
+                   <td style="max-width: 300px!important;">CESC6-Adv3.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">42.33 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-12.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-13</td>
+                   <td style="max-width: 300px!important;">CESC4-Adv1.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">16.98 MB</td>
+                   <td style="min-width: 80px!important;">tar</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-13.tar" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-14</td>
+                   <td style="max-width: 300px!important;">NC1.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">15.37 MB</td>
+                   <td style="min-width: 80px!important;">tar.gz</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-14.tar.gz" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-15</td>
+                   <td style="max-width: 300px!important;">NC2.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">21.68 MB</td>
+                   <td style="min-width: 80px!important;">tar.gz</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-15.tar.gz" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               <tr>
+                   <td style="width: 130px;table-layout: fixed;">OMIX001005-16</td>
+                   <td style="max-width: 300px!important;">NC3.count.tar.gz</td>
+                   <td style="width: 95px;table-layout: fixed;">1</td>
+                   
+                   <td>Expression Profiling</td>
+                   <td style="min-width: 70px!important;">22.04 MB</td>
+                   <td style="min-width: 80px!important;">tar.gz</td>
+<!--                   <td style="width: 85px;table-layout: fixed;" th:text="${file.downloadTimes}"></td>-->
+                   <td style="width: 150px!important;">
+                       
+                       
+                       <!--<span th:case="*">-</span>-->
+                       <ul class="list-inline m-0">
+                           <li class="list-inline-item">
+                               <a href="ftp://download.cncb.ac.cn/OMIX/OMIX001005/" class="btn btn-primary btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download">FTP</a>
+                               <a href="https://download.cncb.ac.cn/OMIX/OMIX001005/OMIX001005-16.tar.gz" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download" >HTTPs</a>
+                               <!--<a th:case="*" th:href="'https://download.cncb.ac.cn/OMIX/'+${omix.omixCode}+'/'+${file.fileCode}+'.'+${file.fileSuffix}" class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Download"><i class="fas fa-download"></i></a>
+                               <button class="btn btn-success btn-sm rounded-5"  data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit"></i></button>-->
+                           </li>
+                       </ul>
+                   </td>
+               </tr>
+               </tbody>
+        </table>
+
+        <div class="section me-4" style="display: inline-block;">
+            <span>3</span>Relevant Publications
+        </div>
+        <table class="table table-hover col-md-12 pt-3" id="paper_table">
+            <thead>
+            <tr>
+                <th>Paper Title</th>
+                <th>Journal Name</th>
+                <th>Publish Time</th>
+                <th>Accession</th>
+                <th>Citing Type</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><a class="set-main-blue" target="_blank" href="https://doi.org/10.1007/s12672-025-02741-7">To explore the molecular mechanisms and shared genetic characteristics of rheumatoid arthritis and cervical cancer based on multiple omics and clinical samples</a></td>
+                <td>Discover Oncology</td>
+                <td>2025-05</td>
+                <td>
+                    <span class="omix-list">
+                        <span>
+                            <a class="set-main-blue omix-item"
+                               target="_blank"
+                               href="https://ngdc.cncb.ac.cn/omix/release/OMIX001005"
+                               data-index="0">OMIX001005</a>
+                            
+                        </span>
+                    </span>
+                    <a href="javascript:void(0)"
+                       class="omix-toggle set-main-blue"
+                       style="display:none;">
+                        More
+                    </a>
+                </td>
+                <td>Secondary use</td>
+            </tr>
+            <tr>
+                <td><a class="set-main-blue" target="_blank" href="https://doi.org/10.1007/s43032-024-01695-5">Dissecting the Single-Cell Diversity and Heterogeneity Underlying Cervical Precancerous Lesions and Cancer Tissues</a></td>
+                <td>Reproductive Sciences</td>
+                <td>2024-10</td>
+                <td>
+                    <span class="omix-list">
+                        <span>
+                            <a class="set-main-blue omix-item"
+                               target="_blank"
+                               href="https://ngdc.cncb.ac.cn/omix/release/OMIX001005"
+                               data-index="0">OMIX001005</a>
+                            
+                        </span>
+                    </span>
+                    <a href="javascript:void(0)"
+                       class="omix-toggle set-main-blue"
+                       style="display:none;">
+                        More
+                    </a>
+                </td>
+                <td>Secondary use</td>
+            </tr>
+            <tr>
+                <td><a class="set-main-blue" target="_blank" href="https://doi.org/10.1038/s41392-022-01264-9">Single-cell RNA-sequencing reveals radiochemotherapy-induced innate immune activation and MHC-II upregulation in cervical cancer</a></td>
+                <td>Signal Transduction and Targeted Therapy</td>
+                <td>2023-01</td>
+                <td>
+                    <span class="omix-list">
+                        <span>
+                            <a class="set-main-blue omix-item"
+                               target="_blank"
+                               href="https://ngdc.cncb.ac.cn/omix/release/OMIX002494"
+                               data-index="0">OMIX002494</a>
+                            <span> </span>
+                        </span><span>
+                            <a class="set-main-blue omix-item"
+                               target="_blank"
+                               href="https://ngdc.cncb.ac.cn/omix/release/OMIX001005"
+                               data-index="1">OMIX001005</a>
+                            
+                        </span>
+                    </span>
+                    <a href="javascript:void(0)"
+                       class="omix-toggle set-main-blue"
+                       style="display:none;">
+                        More
+                    </a>
+                </td>
+                <td>Deposit<br/>Secondary use</td>
+            </tr>
+            <tr>
+                <td><a class="set-main-blue" target="_blank" href="https://doi.org/10.1126/sciadv.add8977">Single-cell dissection of cellular and molecular features underlying human cervical squamous cell carcinoma initiation and progression</a></td>
+                <td>Science Advances</td>
+                <td>2023-01</td>
+                <td>
+                    <span class="omix-list">
+                        <span>
+                            <a class="set-main-blue omix-item"
+                               target="_blank"
+                               href="https://ngdc.cncb.ac.cn/omix/release/OMIX001005"
+                               data-index="0">OMIX001005</a>
+                            
+                        </span>
+                    </span>
+                    <a href="javascript:void(0)"
+                       class="omix-toggle set-main-blue"
+                       style="display:none;">
+                        More
+                    </a>
+                </td>
+                <td>Deposit</td>
+            </tr>
+            <tr>
+                <td><a class="set-main-blue" target="_blank" href="https://doi.org/10.1126/sciadv.ady1640">Single-cell atlas of cervical organoids uncovers epithelial immune heterogeneity and intercellular cross-talk during Chlamydia infection</a></td>
+                <td>Science Advances</td>
+                <td>2025-10</td>
+                <td>
+                    <span class="omix-list">
+                        <span>
+                            <a class="set-main-blue omix-item"
+                               target="_blank"
+                               href="https://ngdc.cncb.ac.cn/omix/release/OMIX001005"
+                               data-index="0">OMIX001005</a>
+                            
+                        </span>
+                    </span>
+                    <a href="javascript:void(0)"
+                       class="omix-toggle set-main-blue"
+                       style="display:none;">
+                        More
+                    </a>
+                </td>
+                <td>Deposit</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div>
+    <!-- 标题不能包 span：hra/main.css 把 .section 里的每个 span 都画成 30px 的编号小方块（绝对定位），
+         0918 版两个 span 叠在一起，标题挤成竖排白字看不见（1022 详情页截图时发现，数据集页同样中招） -->
+    <div class="section"><span>4</span>Human Genetic Resource Prior Report</div>
+    <!-- 公开页（hgrDetailVisible=false）：S 老姐 1022 定的，只给备案号一行，类型/备份号/生效日期都不要了 -->
+    <div class="pt-2">
+        <table class="table col-md-12" style="border:1px solid #E3F1D5;" width="100%">
+            <tr>
+                <th class="summary-th" style="width: 30%;">Prior Report Number</th>
+                <td style="text-align: left;">2024BAT01665</td>
+            </tr>
+        </table>
+    </div>
+    
+</div>
+        <!--       <i class="fas fa-trash-alt"><a>&nbsp;&nbsp;Remove this File</a></i>-->
+
+    </div>
+
+    <div class="pricing-header px-3 py-3 mx-auto text-center">
+         <p>
+             <a href="/omix/releaseList" class="btn btn-secondary my-2" style="border: grey;">View All Released Data of OMIX</a>
+        </p>
+    </div>
+
+</div>
+
+<!----------------------------------------------- content ---------------------------------------------------->
+</body>
+
+<script>
+
+    $('#all_table').DataTable({});
+    let myPapertable = $('#paper_table').DataTable({
+        columns: [
+            {},
+            { width: "20%" },
+            { width: "15%" },
+            { width: "6%" },
+            { width: "12%" },
+        ]
+    }).order([2, 'desc']);
+
+    myPapertable.on('draw', function () {
+        initOmixToggle();
+    });
+
+    // 首次加载
+    initOmixToggle();
+
+    $("[name^='ftpDownload']").on('click', function(){
+        window.open($(this).attr("value"));
+        console.log( $(this).attr("value"));
+    });
+
+    function initOmixToggle() {
+        $('#paper_table tbody tr').each(function () {
+            const $td = $(this).find('td').eq(3); // Accession 列
+            const $items = $td.find('.omix-item');
+
+            if ($items.length > 3) {
+                // 先隐藏第 4 个以后的
+                $items.slice(3).hide();
+
+                const $toggle = $td.find('.omix-toggle');
+                $toggle.show().text('More');
+
+                $toggle.off('click').on('click', function () {
+                    const expanded = $(this).data('expanded');
+
+                    if (expanded) {
+                        $items.slice(3).hide();
+                        $(this).text('More').data('expanded', false);
+                    } else {
+                        $items.show();
+                        $(this).text('Less').data('expanded', true);
+                    }
+                });
+            }
+        });
+    }
+
+
+</script>

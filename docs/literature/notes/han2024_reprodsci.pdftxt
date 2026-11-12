@@ -1,0 +1,861 @@
+Reproductive Sciences (2025) 32:1502–1519
+https://doi.org/10.1007/s43032-024-01695-5
+
+    GYNECOLOGIC ONCOLOGY: ORIGINAL ARTICLE
+
+
+
+Dissecting the Single-Cell Diversity and Heterogeneity Underlying
+Cervical Precancerous Lesions and Cancer Tissues
+Yanling Han1 · Lu Shi2 · Nan Jiang1 · Jiamin Huang1 · Xiuzhi Jia3,4                 · Bo Zhu1
+
+Received: 3 April 2024 / Accepted: 8 September 2024 / Published online: 1 October 2024
+© The Author(s) 2024
+
+
+Abstract
+The underlying cellular diversity and heterogeneity from cervix precancerous lesions to cervical squamous cell carcinoma
+(CSCC) is investigated. Four single-cell datasets including normal tissues, normal adjacent tissues, precancerous lesions,
+and cervical tumors were integrated to perform disease stage analysis. Single-cell compositional data analysis (scCODA)
+was utilized to reveal the compositional changes of each cell type. Differentially expressed genes (DEGs) among cell
+types were annotated using BioCarta. An assay for transposase-accessible chromatin sequencing (ATAC-seq) analysis was
+performed to correlate epigenetic alterations with gene expression profiles. Lastly, a logistic regression model was used to
+assess the similarity between the original and new cohort data (HRA001742). After global annotation, seven distinct cell
+types were categorized. Eight consensus-upregulated DEGs were identified in B cells among different disease statuses,
+which could be utilized to predict the overall survival of CSCC patients. Inferred copy number variation (CNV) analysis
+of epithelial cells guided disease progression classification. Trajectory and ATAC-seq integration analysis identified 95
+key transcription factors (TF) and one immunohistochemistry (IHC) testified key-node TF (YY1) involved in epithelial
+cells from CSCC initiation to progression. The consistency of epithelial cell subpopulation markers was revealed with
+single-cell sequencing, bulk sequencing, and RT-qPCR detection. KRT8 and KRT15, markers of Epi6, showed progres-
+sively higher expression with disease progression as revealed by IHC detection. The logistic regression model testified the
+robustness of the resemblance of clusters among the various datasets utilized in this study. Valuable insights into CSCC
+cellular diversity and heterogeneity provide a foundation for future targeted therapy.
+
+Keywords Cervical cancer · Tumor heterogeneity · Tumor microenvironment · Single-cell RNA-seq · ATAC-seq
+
+
+                                                                             Abbreviations
+                                                                             CC	Cervical cancer
+                                                                             CSCC	Cervical squamous cell carcinoma
+                                                                             CESC	Cervical Endocervical Adenocarcinoma
+                                                                                                    and Squamous Cell Carcinoma
+Yanling Han and Lu Shi have contributed equally to this work.                scRNA-seq	Single-cell RNA-sequencing
+                                                                             DEGs          Differentially expressed genes
+     Xiuzhi Jia
+     jiaxiuzhi@lsu.edu.cn                                                    scCODA         Single-cell compositional data analysis
+                                                                                                    differentially expressed genes
+     Bo Zhu
+     5202054@zju.edu.cn                                                      scCODE          Single-cell consensus optimization of
+                                                                                                    DEG detection
+1
+     Department of Clinical Laboratory, Women’s Hospital,                    GSEA             Gene Set Enrichment Analysis
+     Zhejiang University School of Medicine, Hangzhou,                       GSVA              Gene Set Variation Analysis
+     Zhejiang 310006, China
+                                                                             ATAC-seq           Transposase accessible chromatin
+2
+     CRE Life Institute, Beijing 100000, China                                                      sequencing
+3
+     Department of Immunology and Pathogen Biology, College                  TCGA                The Cancer Genome Atlas Program
+     of Medicine, Lishui University, Lishui 323000, China                    UMIs                 Unique molecular identifiers
+4
+     Center of Disease Immunity and Intervention, College of                 CNV                   Copy number variation
+     Medicine, Lishui University, Lishui 323000, China
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                     1503
+
+
+CNA                  Copy number alteration                             An assay for transposase accessible chromatin sequenc-
+GO                    Enriched gene ontology                         ing (ATAC-seq) was primed to identify open chromatin
+KEGG                   Kyoto Encyclopedia of Genes and               regions, offering an epigenetic panorama by pinpointing
+                                      Genomes                         active regulatory elements and binding sites for transcrip-
+MSigDB                  Molecular Signatures Database                tion factors to map nucleoside positions across the genome
+UMAP                     Uniform manifold approximation and          [15, 16]. Therefore, it is believed that integrating ATAC-seq
+                                      projection                      data provides valuable insights into regulatory mechanisms,
+TME                       Tumor microenvironment                     differentially regulated genes, and transcription factor
+Tcm                        Central Memory T                          interactions.
+Treg                        Regulatory T                                We aimed to comprehensively explore CSCC, focus-
+Tex                          Exhausted T                             ing on its progression from precancerous cervical lesions
+Trm                           Tissue-resident memory T               to malignancy. We explored publicly available scRNA-seq
+Temra                          Terminally differentiated effector    data. We generated a dataset comprising 23 samples and
+                                      memory or effector T            194,993 cells, which was the largest-scale single-cell study
+MHC                             Major histocompatibility complex     conducted to date on CSCC, to explore the relationship
+GCR                              Glucocorticoid receptor signaling   between its tumor microenvironment and the expression
+TSS                               transcription start site           levels of differentially expressed genes in CSCC patients.
+DE_pseudotime                      DEGs over pseudotime              We performed joint analyses alongside ATAC-seq data from
+TFs                                 Transcription factors            The Cancer Genome Atlas Program (TCGA). In addition,
+PPI                                  Protein-protein interaction     we found that the patterns observed in our study are con-
+                                                                      sistently present across different datasets, underscoring the
+                                                                      reliability and reproducibility of our research. This study
+Introduction                                                          aimed to clarify the diversity and heterogeneity of CSCC
+                                                                      development and to uncover its complex diversity through
+Cervical cancer (CC) is the fourth most common gyneco-                cell subpopulation characteristics and gene regulatory struc-
+logical malignancy, which is attributed to the progression of         tures to identify potential biomarkers for novel diagnostic
+cervix precancerous lesions [1, 2]. Cervical squamous cell            and treatment approaches.
+carcinoma (CSCC) accounts for approximately 80–85% of
+cases [3]. CSCC morbidity and mortality are global public
+health issues [4]. CSCC screening programs to identify the            Materials and Methods
+cervix precancerous lesions and human papillomavirus vac-
+cination have reduced the incidence and mortality rates of            Data Acquisition and Preparation
+CSCC [5–7]. Tumor heterogeneity presents a complex chal-
+lenge in CSCC treatment, affecting therapeutic response,              Data was obtained from four distinct 10× Genomics Sin-
+disease recurrence, and patient survival. However, the                gle Cell 3′ v2 sequencing datasets sourced from GEO
+mechanism underlying tumor heterogeneity in CSCC and                  (GSE168652), the National Genomics Data Center (access
+the time course change from cervix precancerous lesions               number: PRJCA008573/HRA001742), and the EBI single
+to CSCC are not yet fully understood and warrant further              cell database (E-MTAB-11948/E-MTAB-12305) (Table
+research [8, 9].                                                      S1). The datasets incorporated a mixture of cervical tumors,
+   Recent technological advancements, such as single-cell             normal adjacent tissues, normal tissues, and precancer-
+RNA-sequencing (scRNA-seq), have emerged as a pow-                    ous lesions. For dimensionality reduction, clustering, and
+erful tool for providing granular transcriptome profiles of           scRNA-seq data analysis, we used Seurat (v4.1.1) software.
+individual cells [10–12]. Several studies have employed               We acquired ATAC-Seq information on Cervical Endo-
+single-cell analysis techniques to investigate the cellular           cervical Adenocarcinoma and Squamous Cell Carcinoma
+heterogeneity and underlying mechanisms of CSCC [13,                  (CESC) samples from The Cancer Genome Atlas (TCGA)
+14]. However, the limited sample size presents a consider-            repository, with ATAC-seq peaks obtained from the offi-
+able bottleneck, limiting the broader clinical use of scRNA-          cial TCGA publication website (https://gdc.cancer.gov/
+seq technology. Notably, the advantage of our study lies in           about-data/publications/ATACseq-AWG). Detailed steps
+the integration of multiple datasets, a feature unparalleled          and methodologies for data integration and annotation are
+by current research efforts where such extensive sample               described in the following sections. Genes expressed in at
+data has not been previously undertaken.                              least three cells in each sample were included. Cells with
+                                                                      < 200 unique molecular identifiers (UMIs) or > 20% of
+
+
+
+                                                                                                                        13
+1504                                                                                      Reproductive Sciences (2025) 32:1502–1519
+
+
+mitochondria-derived UMIs were deemed low-quality and            The dimensionality of the dataset was reduced using the
+were removed. Doublets were removed using the Doublet-           “reduceDimension” function with the DDRTree method.
+Finder package in R.                                             Specifically, the number of components was limited to
+                                                                 a maximum of three, focusing on capturing the most sig-
+Cell Composition Analysis                                        nificant variations in the gene expression data. Finally, the
+                                                                 “orderCells” function was applied for cell ordering, allow-
+Cell-type compositional analysis statistics were calculated      ing us to arrange cells according to their developmental tra-
+using a single-cell compositional data analysis (scCODA)         jectories or differentiation states.
+package       (v0.1.8)(https://github.com/theislab/scCODA)
+in Python (v3.9.2). Fresh samples were used as reference         Copy Number Alteration (CNA) Inference
+conditions for scCODA [17]. For comparison, a reference
+cluster with minimal variation among the samples was             Python 3.8 infercnvpy was used to infer copy number varia-
+used. To maintain uniformity and replicability, scCODA           tions (CNV) which discriminated malignant epithelial cells
+was executed ten times using the Hamiltonian Monte Carlo         from nonmalignant epithelial cells [19]. We assumed all
+sampling technique with default settings, and the outcomes       immune cell types to be non-cancer cells and used them
+were averaged. Cell types exhibiting average scores below        as a reference to estimate the CNVs across all cell types.
+(or above) zero were deemed to possess a notable decline         We identified malignant cells based on a threshold value of
+(or increase) in abundance, as per the scCODA model (with        0.025, and potentially malignant cells based on a threshold
+a false discovery rate < 0.05).                                  value of 0.01.
+
+Differential Expression Gene (DEG) Analysis                      Analysis of Key Genes and Transcription Factors
+                                                                 Using ATAC-Seq
+We used the single-cell consensus optimization of DEG
+detection (scCODE) R package (v1.2.0.0) (https://github.         After identifying genes that consistently increased or
+com/XZouProjects/scCODE) to analyze DEGs in tumor/               decreased along the pseudo-time trajectories, we explored
+normal, tumor/precancer, and precancer/normal com-               these genes further in ATAC-seq. ATAC-seq data for cervi-
+parisons within each cell type. Significant genes were           cal cancer (CESC) samples were obtained from the TCGA.
+determined for all DEG analyses by the Bonferroni false          The type-specific CESC count matrices in the raw count
+discovery rate using the bilateral Wilcoxon rank-sum test.       files were processed to create BED-format files for each
+scCODE improves single-cell DEG analysis reliability by          gene peak. The ChIPSeeker package was used to annotate
+examining selected DEGs using various testing methods            the genomic location and proximity of each peak to known
+[18].                                                            genes. The chromatin landscape of the selected genes and
+                                                                 peak locations (bed) were further visualized using the
+Functional Enrichment Analysis                                   WashU Epigenome Browser (http://epigenomegateway.
+                                                                 wustl.edu/browser/). Human Transcription Factor genes,
+Functional enrichment analyses were performed using the          downloaded from AnimalTFDB4, were used for compari-
+clusterProfiler R package (version 4.1). Enriched Kyoto          son with the results of ATAC-seq and pseudo-time variant
+Encyclopedia of Genes and Genomes (KEGG) path-                   genes to identify the key transcription factors.
+ways were computed using DEGs in each cell type or
+cluster. The gene set variation analysis (GSVA) package          Cluster Similarity Analysis
+was used to perform the GSVA. Preference gene sets for
+GSVA were selected from the Molecular Signatures Data-           To assess the resemblances between clusters in various
+base (MSigDB), including gene sets from “c2.cp.biocarta.         datasets, we used elastic net regularization to train a logistic
+v2023.1.Hs.symbols.gmt”. Significantly enriched Biocarta         regression model. To avoid potential bias caused by varying
+pathways were selected by the LIMMA package.                     sizes of training sets, we sampled each cluster to match the
+                                                                 smallest cluster size in the training dataset prior to model
+Pseudo-Time Trajectory Analysis                                  training. Using these models, the anticipated logit for every
+                                                                 cell in the test data for each cluster from the training data
+Pseudo-time trajectories were inferred using the Monocle2        was computed, incorporating an offset value of 0. The pre-
+package (version 2.30.0) to reveal the cell-state transitions.   dicted scores were averaged within each cluster and trans-
+The “differentialGeneTest” function was performed using          formed into probabilities for visualization, revealing the
+the default settings, and a q-value threshold < 1e-10 was set.
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                          1505
+
+
+resemblance between clusters in the test and training data              Bulk RNA-seq Analysis
+[20, 21].
+                                                                        We applied the UCSC Xena Toil RNA-seq pipeline to
+Immunohistochemistry                                                    quantify gene expression level, with hg38 as the reference
+                                                                        genome and genecode V23 as the genomic annotation [23].
+The 2-um sections of normal cervical tissues, adjacent cervi-           RSEM was used to quantitate gene expression [24].
+cal tissues, precancerous lesions, and cervical tumors were
+derived from the biobank of Women’s Hospital, Zhejiang                  Statistical Analysis
+University School of Medicine. Antigen retrieval was per-
+formed by microwave-heating and 4% normal goat serum                    R software (version 4.0.2) and Python (version 3.9) were
+was utilized to block the nonspecific protein-binding. The              used for statistical analysis and data visualization. Statis-
+sections were incubated with anti-human KRT8, KRT15,                    tically significance was set to those with p-values or false
+and YY1 rabbit polyclonal antibodies (1:1000; Proteintech               discovery rate (FDR) values < 0.05, unless stated otherwise.
+Wuhan Sanying, Wuhan, China). Biotinylated mouse anti-
+goat Ig antibody, avidin: biotinylated enzyme complex, and
+3,3′-DAP were used as detecting reagents (Zhongshan Gold-               Results
+enbridge Biotechnology). The slides were further counter-
+stained with hematoxylin, and the images were scanned and               Single-Cell Transcriptome Landscape in CSCC
+projected with NDP.view2 Image viewing software (5X).
+                                                                        The overall study flow scheme is depicted in Fig. 1, which
+Quantitative Real-Time RT-PCR (qRT-PCR) Analysis                        shows the methodology used in this study. Single-cell
+                                                                        sequencing data from multiple datasets, such as GSE168652
+Paraffin sections of CSCC patients (n = 5), precancerous                (one pair of cervical tumor tissues matched with their adja-
+lesions (n = 5), and healthy donors (n = 5) were obtained               cent normal tissue data), E-MTAB-11,948 (three cervical
+from the biobank of Women’s Hospital, Zhejiang Univer-                  tumors and three normal adjacent tissues), PRJCA008573
+sity School of Medicine and were used for further qRT-                  (eight cervical tumors, three normal cervical squamous tis-
+PCR analysis. Total RNA isolation and complementary                     sues from the ectocervix, and two high squamous intraepi-
+DNA (cDNA) amplification were performed as previously                   thelial lesions), and E-MTAB-12,305 (two high squamous
+described [22]. Briefly, total RNA was extracted from the               intraepithelial lesions) underwent quality control and nor-
+paraffin sections using an EZNA MicroElute Total RNA Kit                malization (Table S1). From the initial collection of 215,322
+(Omega Bio-Tek). 2µg total RNA was used for cDNA syn-                   cells, 194,993 met the stringent quality control criteria. After
+thesis using oligo (dT) primers and AMV reverse transcrip-              global annotation, cells were categorized into seven distinct
+tase XL (Takara Bio, Shiga, Japan), and synthesized cDNA                cell types (Fig. 2A). The optimal marker gene selection for
+was used as a template for qRT-PCR analysis. The primer                 cell type discrimination was demonstrated in Fig. 2B. The
+sequences were as follows: KRT10 (forward primer: 5′-​C​                number and the proportion of distinct cell types were listed
+T​T​G​G​C​A​G​A​A​A​C​A​G​A​A​G​G​T​C​G​C​T-3′; reverse primer:         as follows: epithelial cells (72,226 cells, 37.04%, marked
+5′-​G​C​A​G​G​C​T​G​C​G​G​T​A​G​G​T​T​T​G​A​A-3′), KRT1 (forward        with EPCAM, KRT5, and KRT14), endothelial cells (23,877
+primer: 5′-​C​T​T​T​T​C​T​G​C​T​G​T​T​T​C​C​C​A​A​T​G​A​A-3′; reverse   cells, 12.25%, marked with PECAM1, SELE, and ACKR1),
+primer: 5′-​G​G​A​A​A​G​A​A​C​A​A​A​G​C​A​G​G​G​T​C​A​T​A​G-3′),        fibroblasts (54,342 cells, 27.87%, marked with PDGFRA,
+KRT8 (forward primer: 5′-​G​G​C​T​A​T​G​C​A​G​G​T​G​G​T​C​T​G​A​        COL1A1, TAGLN, ACTA2, and RGS5), T/NK cells (28,895
+G​C-3′; reverse primer: 5′-​T​T​C​C​C​A​T​C​A​C​G​T​G​T​C​T​C​G​A​T​    cells, 14.82%, marked with CD3D, CD3E, and NKG7), B
+C​T-3′), KRT15 (forward primer: 5’-​A​G​A​A​A​T​C​T​G​A​A​T​T​C​        cells (3,190 cells, 1.64%, marked with CD79A, CD79B, and
+C​T​A​T​T​G​C​A​G​G​A​G​A-3’; reverse primer: 5’-​C​C​C​T​G​A​A​A​      CD19), Myeloid cells (11,060 cells, 5.67%, marked with
+G​C​T​T​A​G​A​C​C​G​A​G​G​G​A​C​C​C​T-3’), YY1 (forward primer:         CD163, CD14, FCGR3A, and LYZ), and mast cells (1,403
+5′-​A​G​A​A​T​A​A​G​A​A​G​T​G​G​G​A​G​C​A​G​A​A​G​C-3′;       reverse   cells, 0.72%, marked with MS4A2, TPSB2, and TPSAB1).
+primer: 5′-​A​C​G​A​G​G​T​G​A​G​T​T​C​T​C​T​C​C​A​A​T​G​A​T-3′) and     Identified cell clusters grouped by different datasets were
+β-actin (forward primer: 5′-​T​C​C​T​G​T​G​G​C​A​T​C​C​A​C​G​A​A​A​     further visualized using UMAP (Fig. 2C), and identified
+C​T-3′; reverse primer: 5′-​G​A​A​G​C​A​T​T​T​G​C​G​G​T​G​G​A​C​G​A​    cell clusters grouped by disease stage (normal tissue,75,805
+T-3′). Statistical analyses were carried out using R. P < 0.05          cells, 38.88%; precancerous lesions, 30,120 cells, 15.45%;
+was considered statistically significant.                               and tumor tissues, 89,068 cells, 45.68%) were also visu-
+                                                                        alized with UMAP (Fig. 2D). Tumor samples exhibited a
+                                                                        distinct cell lineage distribution from normal samples, with
+
+
+
+                                                                                                                             13
+1506                                                                                    Reproductive Sciences (2025) 32:1502–1519
+
+Fig. 1 Study workflow. The
+collection of single-cell
+sequencing data from multiple
+datasets, including GSE168652,
+E-MTAB-11,948, PRJCA008573,
+and E-MTAB-12,305, with the
+last validation set. After data
+quality control, it is subjected to
+normalization and clustering for
+unique cell population control.
+Annotations are performed by
+global and subcluster levels
+within the datasets. Focused on
+subcluster levels, the analysis
+was performed using specialized
+computational tools (scCODA,
+scCODE, and GSVA). For
+epithelial cells (Epi), inferCNV
+is applied to infer copy number
+variations (CNV), and trajec-
+tory analysis in conjunction with
+ATAC-seq is used to elucidate the
+gene regulatory trajectories and
+chromatin accessibility patterns
+
+
+
+
+an increase in epithelial cells in the tumor samples, and a      LTB, TRBC2, GZMA, and HLA-DRB1. Two genes, LINC-
+decrease in fibroblast cells (Fig. 2E). Furthermore, by con-     PINT and SNHG5, were downregulated. In the progression
+sidering the interdependence among subsets, we used the          of the disease, we observed that certain apoptosis-related
+Bayesian scCODA model to examine alterations in the              pathways were activated, such as role of mitochondria in
+distribution of the seven cell types among the groups. The       apoptotic signaling, apoptotic DNA fragmentation and tis-
+tumor samples exhibited a significant increase in the num-       sue homeostasis, SODD/TNFR1 Signaling, stress-induced
+ber of epithelial and B cells. Conversely, tumor samples         HSP regulation and intrinsic prothrombin activation path-
+showed a marked decline in fibroblast and endothelial cell       way, while other apoptosis-related pathways were inhib-
+counts. (Fig. 2F and Table S2).                                  ited, such as RB tumor suppressor/checkpoint signaling
+                                                                 in response to DNA damage, p53-dependent apoptosis in
+Single-Cell Expression Profile Characterization for              ontogenically transformed cells, actions of Nitric Oxide and
+Lymphocytes Across Disease Stage Groups                          Erk1/Erk2 MAPK signaling pathway (Fig. 3A and B). This
+                                                                 suggests a complex regulation of apoptosis during disease
+To investigate the distribution and functional maps of B cells   progression, where different pathways may be differentially
+in CSCC, we isolated 3190 B cells. Notably, we found that        regulated depending on the context and stage of the disease.
+B cells were significantly enriched in tumor tissue compared     It was worth noting that consensus upregulated B cell gene
+to normal tissue, and in the precancerous state. This suggests   signature could be utilized to predict the survival of CSCC
+that subsequent B cell responses may be influenced by the        (Fig. S1).
+tumor microenvironment (TME). Within the TME, mature                T and NK cells also play crucial roles in the TME. Of
+B cells may process and present antigens, thus stimulating T     the 25,244 T/NK cells, 55.04% (13,895 cells) were found in
+cell activation. Additionally, they secrete cytokines such as    tumor tissues. NK cells are categorized into two subgroups:
+IL-10 and TGF-β, which have anti-inflammatory effects in         naive NK cells that highly express NCAM1 and GNLY, and
+normal and tumor tissues, respectively. At the intersection of   effector NK cells that highly express GZMA, GZMB, NKG7,
+these three DEG sets, eight genes were identified as consen-     FCGR3A, and FGFBP2. T cells, characterized by CD3D,
+sus upregulated DEGs: HLA-DPA1, IGHA2, CD52, GNLY,               CD4, and CD8A, are further classified into nine subclusters:
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                                   1507
+
+
+
+
+Fig. 2 Single-cell landscape of cervical squamous cell carcinoma          visualized using UMAP, grouped by dataset. (D) UMAP visualization
+(CSCC). (A) All-identified cell clusters using the Uniform manifold       of all identified cell clusters grouped by disease stage. (E) Cell type
+approximation and projection (UMAP) method. Cell types are repre-         distribution in each sample. (F) Boxplots displaying the proportions of
+sented by different colors. (B) Heatmap showing expression levels of      cell types at different disease stages, with significance determined by
+specific markers in each cell cluster. (C) Identified cell clusters are   scCODA (P < 0.05)
+
+
+
+
+                                                                                                                                    13
+1508                                                                                    Reproductive Sciences (2025) 32:1502–1519
+
+
+three CD4 T subclusters, including CD4-C1 containing Cen-        genes downregulated in these groups, three intersected with
+tral Memory CD4 T (Tcm) cells that highly express CCR7,          the GCR /MHC/CARM1 pathway (Fig. 3G and Table S4).
+ANXA1, and GPR183; CD4-C2 composed of Regulatory
+CD4 T (Treg) cells that highly express LEF1, SELL, FOXP3,        Single-Cell Expression Profile Characterization for
+and CTLA4; and CD4-C3 composed of exhausted CD4 T                Myeloid Cells Across Disease Stage Groups
+(Tex) cells that highly express PDCD1 and HAVCR2. CD8
+cells are segregated into six subclusters: CD8-C1 with Cen-      In CSCC, myeloid cells are a pivotal component of the
+tral Tcm cells highly express CD8A, ANXA1, and GPR183;           immune cells that penetrate tumors and regulate tumor
+CD8-C2 containing tissue-resident memory CD8 T (Trm)             inflammation and angiogenesis. Of the 9,190 myeloid cells
+cells that highly express CD8A, CD69, and ITGAE; CD8-            analyzed, 4,744 were normal (51.62%), 2,706 were precan-
+C3 incorporating Resident Memory CD8 T (Trm) cells with          cerous (29.45%), and 1,740 were malignant, accounting for
+effector functions that highly express CD8A, CD69, ITGAE,        18.93% of the total. Four main lineages, namely mast cells,
+GZMA, and GZMB; CD8-C4 composed of Effector Memory               plasmacytoid dendritic cells (pDCs), conventional dendritic
+CD8 T (Tem) cells that highly express PDCD1:CD8A, and            cells (cDCs), and monocytes or macrophages, were distin-
+PDCD1; CD8-C5 consisting of terminally differentiated            guished within the TME using standard cellular markers.
+effector memory or effector CD8 T (Temra) cells that highly      cDCs and groups encompassing monocytes or macrophages
+express CD8A, KLRB1, and CD160; and CD8-C6 including             can be further subdivided. Specifically, in the cDC classifi-
+Effector Memory CD8 T (Temra) cells that highly express          cation, we identified two traditional cDC subtypes (CD1C
+MKi67:CD8A, and MIKI67 (Fig. 3C and D).                          cDC1s and CLEC9A cDC2s) and one mature cDC subtype
+   Within tumor tissues, there was a high enrichment of          (LAMP3 cDC). Further clustering of the monocytes/macro-
+CD4 Treg, CD8-Tem-PDCD1, CD8-Temra, and CD4 + Tex                phages yielded a monocyte subgroup (Mono-CD14) CD16
+cells (Fig. 3E and Table S3). We conducted DEG and gene          (FCGR3A), and four macrophage groups. Conventional
+set variation analysis (GSVA) for the CD4-C2-Treg, CD8-          macrophages were differentiated based on surface marker
+C4-Tem-PDCD1, and CD8-C5-Temra groups. The com-                  expression of C1QC, INHBA, FN1, and SPP1 (Fig. 4A
+monly affected signaling pathways across these groups            and B). To determine which of these subclusters was sig-
+included the BIOCARTA_MHC_PATHWAY (upregulated),                 nificant in the progression trajectory, we conducted a sin-
+BIOCARTA_GCR_PATHWAY (downregulated), and BIO-                   gle-cell composition analysis of deformed cells (scCODA)
+CARTA_CARM1_PATHWAY (downregulated). The major                   across various disease stages. An increased proportion of
+histocompatibility complex (MHC) pathway manages anti-           FN1 + macrophage (as labeled in Fig. 4) was observed in
+genic peptide recognition and presentation, activates T cells,   different disease statuses from normal stage, precancerous
+and initiates immune responses. The glucocorticoid recep-        stage, to tumor stage. While decreased proportion of Mast
+tor signaling (GCR) pathway is a nuclear receptor signal-        cells was observed in different disease statuses from tumor
+ing pathway primarily involved in endocrine regulation,          stage, precancerous stage, to normal stage (Fig. 4C and
+metabolism-related diseases, and endocrine tumor associa-        Table S5). Using GSVA, we enriched and compared diver-
+tions. Similarly, the BIOCARTA_CARM1_PATHWAY is a                gent pathways. Mast cells were predominantly enriched
+nuclear receptor signaling pathway mainly responsible for        in inflammatory response, angiogenesis, cellular activa-
+endocrine regulation, metabolic diseases, and endocrine          tion, and proliferation-related pathways. In contrast, Mac-
+tumor associations.                                              C3-FN1 was mainly enriched in chromosomal damage, cell
+   Both CD8-C5-Temra and CD8-C4-Tem-PDCD1 were                   cycle apoptosis, and nuclear receptor hormone-associated
+enriched in inflammation, apoptosis, and cell proliferation-     pathways (Fig. 4D and E).
+related pathways. CD4-C2-Treg was associated with T and
+B cell development, as well as cytoskeleton and cellular         Single-Cell Expression Profile Characterization for
+movement-related pathways. CD8-C5-Temra is linked with           Fibroblast Cells Across Disease Stage Groups
+mRNA translation, Th2 cell cytokine gene expression, and
+macrophage formation. CD8-C4-Tem-PDCD1 is associated             Fibroblasts can be broadly categorized into three main
+with the complement pathway, hypoxic stress, and cancer          types: Normal fibroblasts (FB-CLU-matrix), characterized
+cells migration and invasion (Fig. 3F). Forty-three genes        by the marker CLU, NEAT1, and BASP1, which maintains
+were identified in MHC, GCR, and CARM1 pathways.                 tissue structural integrity and participates in the wound
+Furthermore, when merging the upregulated genes of CD4-          repair process in normal tissues; and myofibroblasts that
+C2-Treg, CD8-C5-Temra, and CD8-C4-Tem-PDCD1, nine                are further divided into two subtypes: MyoFB-C1-matrix
+intersected the GCR /MHC/CARM1 pathway. Among the                which is identified by ATAC2, MYH11, TAGLN, PDGFRB,
+                                                                 RGS5, and NOTCH3, and MyoFB-C2-activated by ATAC2,
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519    1509
+
+
+
+
+                                            13
+1510                                                                                               Reproductive Sciences (2025) 32:1502–1519
+
+Fig. 3 T and natural killer (NK) cell characteristics during cervical
+squamous cell carcinoma (CSCC) progression. (A) Venn diagram pre-          may reflect the progression of development from normal to
+senting the specific and common upregulated differentially expressed       malignant cells. Further differential gene expression testing
+genes (DEGs) in B cells from normal, precancerous lesions, and tumor       using Monocle 2 revealed changes in the expression of 5,648
+tissues (left panel). Heatmap indicating the expression level variations   genes throughout this process. These genes clustered into
+of upregulated genes in the Pathways for the three groups (right panel).
+(B) Venn diagram showing the specific and common downregulated             five groups. Notably, clusters c1 and c2 included genes that
+DEGs in B cells from normal, precancerous lesions, and tumor tissues       consistently showed increased expression over the pseudo-
+(left panel). Heatmap indicating the changes in the expression levels      temporal trajectory, whereas cluster c4 included genes that
+of downregulated genes in the Pathways pathway for the three groups        consistently exhibited decreased expression. These continu-
+(right panel). (C) UMAP visualization displaying all NK and T cells.
+Different colors represent cell types. (D) Heatmap showing the expres-     ally shifting genes may play significant roles in the carcino-
+sion levels of specific markers in the T and NK cell subclusters. (E)      genesis process (Fig. 6G, Fig. S4, and Table S8).
+Boxplots showing the proportions of T/NK cell subclusters at different
+disease stages, with significance determined using scCODA (P < 0.05).      Sc-RNA Sequencing Trajectory and ATAC-seq Peak
+(F) Heatmap showing the expression level variations of CD4-C2-Treg,
+CD8-C4-Tem-PDCD1, and CD8-C5-temra in the Pathways for differ-             Analysis Reveals Dynamic Chromatin Accessibility
+ent disease stages. (G) Venn diagram showing the specific and com-
+mon DEGs of CD4-C2-Tregs, CD8-C4-Tem-PDCD1, and CD8-C5-                    ATAC-seq analysis provides insights into open chromatin
+temra at different disease stages                                          regions, highlighting the active genomic regions in cells. To
+                                                                           elucidate the relationship between DEGs over pseudotime
+MYH11, TAGLN, THY1, PDGFRB, RGS5, and NOTCH3.                              (DE_pseudotime) and the chromatin landscape, we inte-
+These factors influence tumor cell migration and inva-                     grated the data from DE_pseudotime and ATAC-seq peaks.
+sion. Cancer-associated fibroblasts (CAF) are divided into                 The distances from the peaks to the nearest transcription
+five subclusters: ACTA2 with markers ATAC2, MYH11,                         start site (TSS) were found to range between − 2,000 and
+and TAGLN; OGN with markers CLU, NEAT1, BASP1,                             1, 137 DE_pseudotime upregulated genes showed changes
+GADD45G, GAS1, and OGN; OGN/P16 with mark-                                 in the ATAC peaks, suggesting a direct correlation between
+ers CLU, NEAT1, BASP1, GADD45G, GAS1, OGN, and                             gene upregulation and chromatin accessibility. Conversely,
+P16; IGF1 with markers COL1A1, COL1A2, DCN, IGF1,                          of the DE_pseudotime-downregulated genes, 57 exhibited
+APOD, ABCA8, and NRG1; and MKI67 with MKI67, F3                            alterations in the ATAC peaks. (Fig. 7A). To understand the
+markers (Fig. 5A and B). The MKI67 subcluster propor-                      biological importance of these alterations, KEGG pathway
+tions increased substantially with a concurrent decline in                 analysis was conducted on the shared genes. The upregu-
+the OGN and OGN/P16 subclusters (Fig. 5C and Table S6).                    lated genes were primarily involved in ECM-receptor inter-
+Subsequent DEG and KEGG pathway analyses indicated                         action, cell cycle, glycolysis/gluconeogenesis, arginine
+that alterations in the MKI67 sub-cluster were associated                  and proline metabolism, and focal adhesion. In contrast,
+with cell cycle regulation, cell adhesion, immune responses,               the downregulated genes were mainly centered around
+hormonal regulation, and HPV infection (Fig. 5D and E, and                 pathways such as thermogenesis, oxidative phosphoryla-
+Fig. 5F).                                                                  tion, neurotrophin signaling, and cell adhesion molecules
+                                                                           (Fig. 7C). We extended our analysis to explore the poten-
+Epithelial Cell Characteristics During CSCC                                tial transcriptional regulators of these pseudotime DEGs.
+Progression                                                                By comparing the ATAC-seq peaks to known transcrip-
+                                                                           tion factors (TFs) and upregulated genes, we identified 95
+With epithelial cell clustering, we identified cell subtypes,              intersecting genes (Fig. 7B and Table S9). They focus on
+including ciliated epithelial, neuroendocrine, and goblet                  chromatin regulation/acetylation, Notch signaling pathway,
+cells. Epithelial cells(Epi) were subsequently subdivided                  and MAPK Signaling Pathway. A protein-protein interac-
+into six distinct sub-clusters (Fig. 6A and B). In contrast                tion (PPI) of 95 genes resulted in an interaction network
+to normal tissues, we observed diminished Epi1 and Epi2                    that regulated the upregulated gene pathways (Fig. 7D and
+distribution in tumor tissues, whereas those of Epi3, Epi4,                Table S10).
+Epi5, and Epi6 increased (Fig. 6C and D, Table S7, and
+Fig.S2, S3). These data suggest that during the differentia-               Comprehensive Validation of Cell Clusters and
+tion of normal cells into cancerous cells, there was a marked              Target Genes
+shift in the epithelial cell expression patterns. We used Mon-
+ocle 2 for the pseudotemporal analysis to delve deeper into                The tumor and normal adjacent tissue cell types from
+these alterations. The findings positioned Epi1 and Epi2 at                the new data (HRA001742) were also annotated accord-
+the starting point of the trajectory, with Epi3, Epi4, Epi5,               ingly (Fig. 8A). We used a logistic regression model
+and Epi6 located towards the end (Fig. 6E and F). This                     with elastic net regularization to assess the similarity
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519    1511
+
+
+
+
+                                            13
+1512                                                                                                Reproductive Sciences (2025) 32:1502–1519
+
+Fig. 4 Myeloid cell characteristics during cervical squamous cell car-
+cinoma (CSCC) progression. (A) UMAP visualization displaying all            Discussion
+myeloid cells. Different colors represent cell types. (B) Heatmap illus-
+trating the expression levels of particular indicators within subclusters   The CSCC treatment complexity is mainly attributed to
+of myeloid cells. (C) Boxplots illustrating the proportions of myeloid      tumor diversity and heterogeneity, which significantly
+cell sub-clusters for different disease stages, with significance deter-
+mined using scCODA (P < 0.05). (D) Heatmap displaying the changes           affects treatment response, disease recurrence, and patient
+in the expression levels of Mac-C3-FN1 in the Pathways across vari-         survival [25]. In this study, we extensively examined differ-
+ous disease stages. (E) Heatmap displaying the changes in the expres-       ent cellular subcategories, such as lymphocytes, myeloid,
+sion levels of mast cells in the Pathways across various disease stages     fibroblast, and epithelial cells, to uncover their dynamic
+                                                                            changes and interactions during disease progression. More-
+between the clusters in the original datasets (GSE168652,                   over, we identified potentially crucial molecules and path-
+E-MTAB-11948, PRJCA008573, and E-MTAB-12305) and                            ways that play significant roles in CSCC development and
+the new datasets (HRA001742). It was found that the degree                  its ability to elude the immune system. The discoveries offer
+of similarity of global cell types across datasets is very high             a valuable understanding of the biological processes that
+(Fig. 8B). The number of cells in the new dataset is signifi-               underlie CSCC.
+cantly lower than in the original dataset, making it impos-                     Lymphocytes play a crucial role in the TME. In our
+sible to annotate all cell types present in the original dataset.           study, as the disease progressed, the IGHG4, HLA-DPA1,
+However, a large proportion of cells are still identifiable                 IGHA2, CD52, GNLY, LTB, TRBC2, GZMA, and HLA-
+when delving into sub-clusters of T/NK cells, myeloid cells,                DRB1 expression related to B cells were upregulated,
+and fibroblast cells. For example, we identified regulatory                 whereas LINC-PINT and SNHG5 were downregulated. In
+CD4 T (Treg) cells and memory CD8 T (Temra) cells that                      accordance with our finding that consensus upregulated B
+highly express MKi67 in the new dataset, both of which                      cell genes could be utilized to predict the overall survival
+showed a clear increase in tumor tissues. The new data also                 of CSCC, HLA-DPA1, IGHA2, CD52, HLA-DRB1, and
+revealed a higher enrichment of mast cells in tumor tissues,                GZMA are testified as prognostic markers for gynecologi-
+and nearly all fibroblast subtypes were identified, except for              cal tumors, providing a theoretical basis for their use as tar-
+OGN + CAF (Fig. S5). Attention should be paid to the epi                    gets in clinical immunotherapy [26–28]. LINC-PINT, a long
+clusters. Epi1 and Epi2 represent the normal epithelium,                    intergenic non-coding RNA triggered by p53, inhibits tumor
+whereas Epi7 is a unique cancer epithelium found only in                    cell proliferation in glioblastoma, hepatocellular carcinoma,
+the new data. Epi6 is a cancer epithelium exclusive of the                  and laryngeal squamous cell carcinoma (LSCC), making it
+original data, demonstrating strong cancer epithelium speci-                a potential therapeutic target for tumor treatment [29–31].
+ficity (Fig. 8C). This indirectly emphasized the pronounced                     In recent years, there have been an increasing number of
+specificity of epithelial cells, which can be influenced by                 studies on T cells in tumors, and the comprehensive blue-
+patient-specific characteristics. Our pseudotemporal analy-                 print of T cells has become more detailed. In our study,
+sis also confirmed this, indicating that Epi1 and Epi2 were                 we found that CD4 Treg, CD8-Tem-PDCD-1, and CD8-
+in the early stages, whereas Epi5 and Epi6 were relatively                  Temra levels gradually increased during tumor progression.
+later (Fig. 8D). This further emphasizes the advantages of                  The nature of the immune response is determined, and the
+multi-data integration, which enables smaller subgroup                      balance between T effector cells and T regulatory cells is
+identification that may be overlooked in single or smaller                  crucial for the outcome [32]. Activated effector T cells infil-
+datasets, leading to detailed discoveries.                                  trate the tumor bed and kill cancer cells. Effector memory T
+   On the other hand, a biological experiment was also                      cells and tissue-resident memory T cells are the main path-
+performed to verify the finding. IHC assay confirmed at                     ways for exhausted T cells, with effector memory T cells
+the protein level that the relative expression of KRT8 and                  expressing high levels of the inhibitory receptor PDCD1
+KRT15 (Epi6 cell markers) increased progressively with                      gradually transitioning to an exhausted state called “tran-
+the disease stage. Such staining also indicated the increased               sitional cells”, reducing the anti-tumor function of other
+proportion of Epi6 cells during the development of cervi-                   effector T cells [33, 34]. Additionally, these cells may have
+cal cancer, which could be the future target. The expres-                   tumor-specific TCRs, suggesting an overall immune reac-
+sion of the transcription factor YY1 was elevated in both                   tion. Temra is Tem-derived, and TCR similarity analysis
+the precancerous and tumor groups compared to normal                        has indicated that these two groups share TCR clonotypes.
+tissues (Fig. 8E). Additionally, the consistency of epithe-                 Zhang et al. showed that Temra cells in the CD4+ and CD8+
+lial cell subpopulation markers was revealed with single-                   compartments of the pan-cancer single-cell atlas of tumor-
+cell sequencing, bulk sequencing, and RT-qPCR detection                     infiltrating T cells show significant expansion in all tissues
+(Fig. 8F and Table S11). All of these results demonstrated                  but have a lower proliferation rate. Individuals with cancer
+the robustness of our results.                                              have a greater ratio of CD8Temra cells in their blood than
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                                 1513
+
+
+
+
+Fig. 5 Fibroblast cell characteristics during cervical squamous cell       shared differentially expressed genes (DEGs) of the CAF-C5-MKi67
+carcinoma (CSCC) progression. (A) UMAP visualization of fibroblast         subcluster across the normal, precancerous lesion, and tumor stages.
+cells with various colors indicating different cell types. (B) Heatmap     (E) Heatmap displaying the differential expression levels of CAF-C5-
+presenting the cell type marker expression levels in the fibroblast sub-   MKi67 in the Kyoto Encyclopedia of Genes and Genomes (KEGG)
+clusters. (C) Boxplots delineating the proportions of fibroblast sub-      database across the three disease stages. (F) Cell cycle pathway
+clusters among different disease stage groups, significance determined     depicted in the KEGG pathway maps
+by scCODA (P < 0.05). (D) Venn diagram illustrating the specific and
+
+
+
+                                                                                                                                   13
+1514                                                                                  Reproductive Sciences (2025) 32:1502–1519
+
+Fig. 6 Epithelial cell characteris-
+tics during cervical squamous cell
+carcinoma (CSCC) progression.
+(A) Epithelial cell visualization
+using UMAP, with colors indicat-
+ing distinct cell types. (B) Heatmap
+depicting specific marker expres-
+sion levels in the epithelial subclus-
+ters. (C) UMAP visualization of
+epithelial sub-clusters categorized
+by group (upper panel). Inferred
+copy number variation (CNV)
+levels of epithelial cells, using B,
+mast, Mye, natural killer T(NKT),
+fibroblast, and end cells as refer-
+ences (lower panel). (D) Boxplots
+showing the proportions of epithe-
+lial sub-clusters across different
+disease stage groups, with signifi-
+cance determined using scCODA
+(P < 0.05). (E) Trajectory analysis
+of epithelial cells. Epithelial cell
+differentiation trajectories inferred
+using monocle v.2, with cells
+color-coded by identified clusters
+to illustrate the progression through
+various differentiation states over
+pseudotime. (F) Differential gene
+expression heatmap. This heatmap
+displays the top 100 differentially
+expressed genes (DEGs) along
+the inferred pseudotime trajectory,
+highlighting genes with significant
+expression changes that may con-
+tribute to cell state transitions. (G)
+Gene regulation in identified clus-
+ters. Expression regulation patterns
+within clusters: Clusters c1 and c2
+are characterized by upregulated
+gene expression, indicating active
+cellular processes or differentiation
+states, whereas cluster c4 shows a
+downregulation pattern, which may
+reflect a distinct cellular function or
+quiescent state
+
+
+
+
+those who are in good health. These expanded cells may         importance of antigen presentation in cancer. Moreover,
+possess tumor-specific TCRs, indicating a systemic immune      GCR and CARM1 pathway downregulation may be associ-
+response. CD8Temra cells proliferate within the tumor and      ated with tumor growth and survival, as these pathways are
+migrate outside, demonstrating their high migratory poten-     involved in endocrine regulation and metabolic diseases.
+tial between peripheral blood and cancer-adjacent/tumor tis-      Mast cell activation in pathways involving inflammatory
+sues [35]. This highlights their roles in systemic immune      responses, angiogenesis, and cell activation and prolifera-
+responses. Our analysis identified common signaling path-      tion may have a substantial impact on tumor progression and
+ways that affected all three groups: BIOCARTA_MHC_             immune regulation [36]. As most tumors contain inflam-
+PATHWAY (upregulated), BIOCARTA_GCR_PATHWAY                    matory cell infiltration, including a large number of mast
+(downregulated), and BIOCARTA_CARM1_PATHWAY                    cells, there may be a pathogenic relationship between MC,
+(downregulated). MHC pathway upregulation suggests             chronic inflammation, and cancer [37]. Compared to other
+T cell-mediated immune responses, emphasizing the              tumor myeloid studies, we identified FN1 as a unique CSCC
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                            1515
+
+
+
+
+Fig. 7 ATAC sequencing characteristics. (A) Venn diagram illustrating   DE_pseudotime downregulated and ATAC-seq peaks (lower panel).
+the distinct and overlapping genes among the three categories: DE_      (C) Venn diagram showing specific and overlapping genes in three
+pseudotime upregulated, DE_pseudotime downregulated, and ATAC-          categories: DE_pseudotime upregulated, transcription factors (TF),
+seq peaks. (B) KEGG pathways enriched among shared genes between        and ATAC-seq peaks. (D) Protein-protein interaction (PPI) network
+DE_pseudotime upregulated and ATAC-seq peaks (upper panel) and          associated with 95 intersecting genes
+
+
+subcluster (Fig. S6). The presence of FN at tumor locations             metastasis, controlling growth suppression, and adjusting
+is essential for acquiring the biological abilities required            antitumor immunity [38, 39]. The increased Mac-C3-FN1
+for different cancer traits, including sustaining proliferative         expression was linked to pathways associated with chromo-
+signaling, stimulating angiogenesis, aiding invasion and                somal damage, cell cycle regulation, and programmed cell
+
+
+
+                                                                                                                              13
+1516                                                                                      Reproductive Sciences (2025) 32:1502–1519
+
+Fig. 8 Validation of our findings
+by other datasets and methods. (A)
+Visualization of all cell clusters was
+performed using the UMAP for new
+datasets (HRA001742). Cell types are
+represented by different colors. (B)
+Similarities analysis of all identified
+cell clusters from original and new
+data. (C) UMAP representation of
+epithelial cells in the new data set (left
+panel). Similarities between epithelial
+cells from the original data and new
+data (middle panel). Boxplots showing
+the epithelial sub-cluster proportions
+of disease stage groups in the new
+data; significance was determined
+by scCODA (P < 0.05)(right panel).
+(D) The developmental trajectory of
+epithelial cells in the new data. (E)
+Representative example of a CSCC
+tumor stained by IHC with Immu-
+nohistochemical Analysis of KRT8,
+KRT15, as the cell marker Epi6, and
+Transcription Factor YY1. All images
+shown were captured at the same
+magnification (400x); the scale bars
+represent 500 microns. (F) Representa-
+tive examples of the gene expression,
+such as cell markers KRT1 and KRT10
+in the Epi1 subset, cell markers KRT8
+and KRT15 in the Epi6 subset, and
+transcription factor YY1 of Epi1. Heat-
+map of logFC showing the expression
+as determined by our scRNA-seq (top),
+bulk RNA-seq (middle), and RT-qPCR
+experiments (bottom) across normal,
+precancerous, and CESC samples. All
+displayed genes showed significant
+differences (FDR < 0.05)
+
+
+
+
+death, indicating that these cells may play a role in suppress-      In our study, we clarified the transformation trajectory of
+ing tumor growth or facilitating tumor cell apoptosis.            epithelial cells and combined them with ATAC data, which
+   MKI67, a cell proliferation marker, is upregulated in          play a key role in metabolic regulation, energy production,
+cancer. Crucial regulators and essential gene identification      biosynthetic needs, and proliferation of tumor cells, which
+associated with cell proliferation and cell cycle can provide     are closely related to tumor development and progres-
+valuable guidance for the advancement of successful thera-        sion [41, 42]. We also studied the potential transcriptional
+peutic approaches targeting CSCC [40]. Moreover, angio-           regulators of these DE_pseudotime genes and identified
+genesis-linked pathway activation is associated with the          95 transcription factors that may interact with these genes.
+pathological progression of CSCC, as the invasive stages          The PPIs observed between these transcription factors and
+exhibit elevated gene expression levels associated with           the upregulated genes provide insight into gene regulation
+these pathways. Targeting these pathways with drugs may           within cells. It is worth noting that as the hub node tran-
+prove effective.                                                  scription factor, YY1 regulates the expression of viral onco-
+                                                                  genes E6 and E7 during HPV infection, and is also involved
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                                  1517
+
+                                                                        analysis and figures preparation: Yanling Han, Lu Shi; Collation of
+in the tumorigenesis process [43–45]. However, half of                  results: Yanling Han, Jiamin Huang; Article writing: Yanling Han,
+the downregulated genes showed changes in ATAC peaks,                   Xiuzhi Jia; Review and modify article format: Nan Jiang, Bo Zhu;
+which may be due to the heterogeneity of tumor samples or               Conceived and designed this study: Yanling Han, LuShi, Xiuzhi Jia,
+changes in experimental conditions.                                     and Bo Zhu. All the authors read and approved the final manuscript.
+   KRT8 and KRT15 increase progressively with the devel-
+                                                                        Funding Ph.D. Research Startup Fund of Lishui University (No.
+opment of cervical cancer. KRT8high alveolar intermediate               QD2318) and the National Natural Science Foundation of China (No.
+cells are important intermediate state cells in the develop-            81901640).
+ment of lung adenocarcinoma (LUAD) and are closely asso-
+ciated with KRAS mutations and tumor formation [46, 47].                Data Availability Data for this study can be found in the Gene Expres-
+                                                                        sion Omnibus (GEO, https://www.ncbi.nlm.nih.gov/geo/), the National
+KRT15 plays a significant role in the progression from high-            Genomics Data Center (https://ngdc.cncb.ac.cn/), and the European
+grade intraepithelial neoplasia to esophageal squamous                  Bioinformatics Institute (EBI, https://www.ebi.ac.uk/biostudies/array-
+cell carcinoma, which is associated with tumor initiation               express/studies).
+and early development. In esophageal carcinoma, the high
+expression of KRT15 is closely related to tumor invasive-               Code Availability Code could be provided with a request.
+ness, metastasis, and poor prognosis [48, 49]. All of these
+demonstrated the important neoplastic transformation role               Declarations
+of KRT8 and KRT15 in tumors. While the importance of
+                                                                        Ethics Approval This study was approved by the Ethics Committee of
+KRT8 and KRT15 is rarely reported in cervical cancer, these             Women’s Hospital, Zhejiang University School of Medicine(approval
+findings offer opportunities to identify new therapeutic tar-           number: IRB-20240234-R). All cervical tissues were derived from the
+gets and develop targeted treatment strategies.                         biobank of Women’s Hospital, Zhejiang University School of Medi-
+   Our study also emphasizes the importance of multi-data-              cine.
+set analysis. By comparing different datasets, we validated
+                                                                        Consent to Participate The biological sample donors have signed an
+our findings and revealed inter-patient heterogeneity. This             informed consent form, agreeing that the donated samples and related
+approach not only strengthens the reliability of our conclu-            information can be used for all medical research.
+sions but may also help identify cell subgroups that might be
+overlooked in individual datasets. However, this study has              Consent for Publication All the authors read and approved the final
+                                                                        manuscript.
+some limitations. Firstly, our single-cell study included 13
+tumor patients, and the limited number of samples may not               Conflict of Interest The authors declare that the research was con-
+fully represent the heterogeneity present in larger popula-             ducted in the absence of any commercial or financial relationships that
+tions, potentially affecting the generalizability of the results.       could be construed as a potential conflict of interest.
+Second, although immunohistochemistry and RT-qPCR
+provided important validation, their scope is limited com-              Open Access This article is licensed under a Creative Commons
+                                                                        Attribution 4.0 International License, which permits use, sharing,
+pared to other potential methods, such as functional assays             adaptation, distribution and reproduction in any medium or format,
+or protein-level quantification across larger cohorts.                  as long as you give appropriate credit to the original author(s) and the
+   Overall, our study offers a comprehensive view of the                source, provide a link to the Creative Commons licence, and indicate
+heterogeneity and immune surroundings of cervical precan-               if changes were made. The images or other third party material in this
+                                                                        article are included in the article’s Creative Commons licence, unless
+cerous lesions and cancer tissues. By conducting a detailed             indicated otherwise in a credit line to the material. If material is not
+analysis of various cell subpopulations, we identified cellu-           included in the article’s Creative Commons licence and your intended
+lar heterogeneity and potential therapeutic targets in CSCC.            use is not permitted by statutory regulation or exceeds the permitted
+The unique characteristics of these cells, especially Epi6              use, you will need to obtain permission directly from the copyright
+                                                                        holder. To view a copy of this licence, visit http://creativecommons.
+cells, offer novel insights into tumor progression.                     org/licenses/by/4.0/.
+
+Supplementary Information The        online      version    contains
+supplementary material available at https://doi.org/10.1007/s43032-
+024-01695-5.                                                            References
+Acknowledgements We thank Jinming Yu and Chao Liu from Shan-            1.   Bhatla N, Aoki D, Sharma DN, Sankaranarayanan R. Cancer of
+dong First Medical University and Shandong Academy of Medical                the cervix uteri: 2021 update. 2021;155(S1):28–44. https://doi.
+Sciences; Fang Li from Shanghai East Hospital, School of Medicine,           org/10.1002/ijgo.13865
+Tongji University; Chenfei Wang from the School of Life Science and     2.   Small W Jr, Bacon MA, Bajaj A, Chuang LT, Fisher BJ, Har-
+Technology, Tongji University; and Chunbo Li from the Obstetrics and         kenrider MM, Jhingran A, Kitchener HC, Mileshkin LR,
+Gynecology Hospital of Fudan University, for providing their single-         Viswanathan AN et al. Cervical cancer: a global health crisis.
+cell data for our research.                                                  2017;123(13):2404–12. https://doi.org/10.1002/cncr.30667
+                                                                        3.   Li J, Xue X, Zhang Y, Ding F, Wu W, Liu C, Xu Y, Chen H,
+Author Contributions Data collection and filtering: Yanling Han; Data        Ou Q, Shao Y, et al. The differences in immune features and
+
+
+
+                                                                                                                                   13
+1518                                                                                                    Reproductive Sciences (2025) 32:1502–1519
+
+       genomic profiling between squamous cell carcinoma and adeno-          18. Zou J, Deng F, Wang M, Zhang Z, Liu Z, Zhang X, Hua R, Chen
+       carcinoma - A multi-center study in Chinese patients with uterine         K, Zou X, Hao J. scCODE: an R package for data-specific dif-
+       cervical cancer. Gynecol Oncol. 2023;175:133–41. https://doi.             ferentially expressed gene detection on single-cell RNA-sequenc-
+       org/10.1016/j.ygyno.2023.05.071.                                          ing data. Brief Bioinform. 2022;23(5):bbac180. https://doi.
+4.     Sung H, Ferlay J, Siegel RL, Laversanne M, Soerjomataram I,               org/10.1093/bib/bbac180.
+       Jemal A, Bray F. Global cancer statistics 2020: GLOBOCAN              19. Patel AP, Tirosh I, Trombetta JJ, Shalek AK, Gillespie SM, Waki-
+       estimates of incidence and mortality worldwide for 36 can-                moto H, Cahill DP, Nahed BV, Curry WT, Martuza RL, et al.
+       cers in 185 countries. CA: a cancer journal for clinicians 2021;          Single-cell RNA-seq highlights intratumoral heterogeneity in pri-
+       71(3):209–49. https://doi.org/10.3322/caac.21660                          mary glioblastoma. Science. 2014;344(6190):1396–401. https://
+5.     Qiu HB, Cao SM, Xu RH. Cancer incidence, mortality, and burden            doi.org/10.1126/science.1254257.
+       in China: a time-trend analysis and comparison with the United        20. Young MD, Mitchell TJ, Vieira Braga FA, Tran MGB, Stewart BJ,
+       States and United Kingdom based on the global epidemiological             Ferdinand JR, Collord G, Botting RA, Popescu DM, Loudon KW,
+       data released in 2020. Cancer Commun. 2021;41(10):1037–48.                et al. Single-cell transcriptomes from human kidneys reveal the
+       https://doi.org/10.1002/cac2.12197.                                       cellular identity of renal tumors. Science. 2018;361(6402):594–9.
+6.     Zhang X, Zeng Q, Cai W, Ruan W. Trends of cervical cancer at              https://doi.org/10.1126/science.aat1699.
+       global, regional, and national level: data from the Global Bur-       21. Zhang L, Li Z, Skrzypczynska KM, Fang Q, Zhang W, O’Brien
+       den of Disease study 2019. BMC Public Health. 2021;21(1):894.             SA, He Y, Wang L, Zhang Q, Kim A, et al. Single-cell analyses
+       https://doi.org/10.1186/s12889-021-10907-5.                               inform mechanisms of myeloid-targeted therapies in colon can-
+7.     Kjaer SK, Dehlendorff C, Belmonte F, Baandrup L, Journal of               cer. Cell. 2020;181(2):442–e459429. https://doi.org/10.1016/j.
+       the national cancer institute. Real-world effectiveness of human          cell.2020.03.048.
+       papillomavirus vaccination against cervical cancer. JNCI.             22. Shi L, Tian H, Wang P, Li L, Zhang Z, Zhang J, Zhao Y. Space-
+       2021;113(10):1329–35. https://doi.org/10.1093/jnci/djab080                flight and simulated microgravity suppresses macrophage
+8.     Da Silva MLR, De Albuquerque B, Allyrio T, De Almeida VD,                 development via altered RAS/ERK/NFκB and metabolic path-
+       Cobucci RNO, Bezerra FL, Andrade VS, Lanza DCF, De Aze-                   ways. Cell Mol Immunol. 2021;18(6):1489–502. https://doi.
+       vedo JCV, De Araújo JMG, et al. The role of HPV-induced epi-              org/10.1038/s41423-019-0346-6.
+       genetic changes in cervical carcinogenesis (review). Biomedical       23. Vivian J, Rao AA, Nothaft FA, Ketchum C, Armstrong J, Novak
+       Rep. 2021;15(1):60. https://doi.org/10.3892/br.2021.1436.                 A, Pfeil J, Narkizian J, Deran AD, Musselman-Brown A, et al.
+9.     Raatz M, Shah S, Chitadze G, Brüggemann M, Traulsen A. The                Toil enables reproducible, open source, big biomedical data anal-
+       impact of phenotypic heterogeneity of tumour cells on treatment           yses. Nat Biotechnol. 2017;35(4):314–6. https://doi.org/10.1038/
+       and relapse dynamics. PLoS Comput Biol. 2021;17(2):e1008702.              nbt.3772.
+       https://doi.org/10.1371/journal.pcbi.1008702.                         24. Li B, Dewey CN. RSEM: accurate transcript quantification from
+10.    Hickey JW, Becker WR, Nevins SA, Horning A, Perez AE, Zhu CC,             RNA-Seq data with or without a reference genome. BMC Bioinfor-
+       Zhu BK, Wei B, Chiu R, Chen DC, et al. Organization of the human          matics. 2011;12:323. https://doi.org/10.1186/1471-2105-12-323.
+       intestine at single-cell resolution. Nature. 2023;619(7970):572–.     25. Sun Q, Wang LL, Zhang C, Hong ZY, Han ZQ. Cervical cancer
+       https://doi.org/10.1038/s41586-023-05915-x.                               heterogeneity: a constant battle against viruses and drugs. Biomark
+11.    Stewart CA, Gay CM, Xi YX, Sivajothi S, Sivakamasundari                   Res. 2022;10(1). https://doi.org/10.1186/s40364-022-00428-7.
+       V, Fujimoto J, Bolisetty M, Hartsfield PM, Balasubramaniyan           26. Huo Q, Ning L, Xie N. Identification of GZMA as a potential
+       V, Chalishazar MD, et al. Single-cell analyses reveal increased           therapeutic target involved in immune infiltration in breast cancer
+       intratumoral heterogeneity after the onset of therapy resistance in       by integrated bioinformatical analysis. Breast Cancer (Dove Med
+       small-cell lung cancer. Nat Cancer. 2020;1(4):423–436. https://           Press). 2023;15:213–26. https://doi.org/10.2147/bctt.S400808.
+       doi.org/10.1038/s43018-019-0020-z.                                    27. Kamiza AB, Kamiza S, Mathew CG. HLA-DRB1 alleles and
+12.    Baslan T, Hicks J. Unravelling biology and shifting para-                 cervical cancer: a meta-analysis of 36 case-control studies.
+       digms in cancer with single-cell sequencing. Nat Rev Cancer.              Cancer Epidemiol. 2020;67:101748. https://doi.org/10.1016/j.
+       2017;17(9):557–69. https://doi.org/10.1038/nrc.2017.58.                   canep.2020.101748.
+13.    Ou Z, Lin S, Qiu J, Ding W, Ren P, Chen D, Wang J, Tong Y,            28. Park K, Lee JH, Han HH, Mun SG, Kang S, Cha YJ, Koo JS,
+       Wu D, Chen A et al. Single-nucleus RNA sequencing and spatial             Kim MJ, Lee HS, Moon J, et al. Nodal metastasis signatures in
+       transcriptomics reveal the immunological microenvironment of              breast cancer. Pathol Res Pract. 2017;213(6):680–7. https://doi.
+       cervical squamous cell carcinoma. Advanced Science (Weinheim,             org/10.1016/j.prp.2016.11.017.
+       Baden-Wurttemberg, Germany). 2022;9(29):e2203040. https://            29. Yang X, Miao S, Mao X, Xiu C, Sun J, Pei R, Jia S. LncRNA
+       doi.org/10.1002/advs.202203040                                            LINC-PINT inhibits malignant behaviors of laryngeal squa-
+14.    Yue S, Wang Q, Zhang J, Hu Q, Liu C. Understanding cervical               mous cell carcinoma cells via inhibiting ZEB1. Pathol Oncol
+       cancer at single-cell resolution. Cancer Lett. 2023;576:216408.           Research: POR. 2021;27:584466. https://doi.org/10.3389/
+       https://doi.org/10.1016/j.canlet.2023.216408.                             pore.2021.584466.
+15.    Buenrostro JD, Wu B, Chang HY, Greenleaf WJ. ATAC-seq:                30. Admoni-Elisha L, Elbaz T, Chopra A, Shapira G, Bedford MT,
+       a method for assaying chromatin accessibility genome-wide.                Fry CJ, Shomron N, Biggar K, Feldman M, Levy D. TWIST1
+       Curr Protoc Mol Bio. 2015;109:21.29.21–21.29.29. https://doi.             methylation by SETD6 selectively antagonizes LINC-PINT
+       org/10.1002/0471142727.mb2129s109                                         expression in glioma. Nucleic Acids Res. 2022;50(12):6903–18.
+16.    Sanghi A, Gruber JJ, Metwally A, Jiang L, Reynolds W, Sunwoo              https://doi.org/10.1093/nar/gkac485.
+       J, Orloff L, Chang HY, Kasowski M, Snyder MP. Chromatin               31. Xiang X, Fu Y, Zhao K, Miao R, Zhang X, Ma X, Liu C, Zhang N,
+       accessibility associates with protein-RNA correlation in human            Qu K. Cellular senescence in hepatocellular carcinoma induced
+       cancer. Nat Commun. 2021;12(1):5732. https://doi.org/10.1038/             by a long non-coding RNA-encoded peptide PINT87aa by block-
+       s41467-021-25872-1.                                                       ing FOXM1-mediated PHB2. Theranostics. 2021;11(10):4929–
+17.    Büttner M, Ostner J, Müller CL, Theis FJ, Schubert B. scCODA              4944. https://doi.org/10.7150/thno.55672
+       is a bayesian model for compositional single-cell data analy-         32. Chen Daniel S, Mellman I. Oncology meets immunology: the
+       sis. Nat Commun. 2021;12(1):6876. https://doi.org/10.1038/                cancer-immunity cycle. Immunity. 2013;39(1):1–10. https://doi.
+       s41467-021-27150-6.                                                       org/10.1016/j.immuni.2013.07.012.
+
+
+
+13
+Reproductive Sciences (2025) 32:1502–1519                                                                                                      1519
+
+33. Guo X, Zhang Y, Zheng L, Zheng C, Song J, Zhang Q, Kang B,                  developmental hematopoiesis. Cell Stem Cell. 2021;28(3):472–
+    Liu Z, Jin L, Xing R, et al. Global characterization of T cells in          e487477. https://doi.org/10.1016/j.stem.2020.11.015.
+    non-small-cell lung cancer by single-cell sequencing. Nat Med.        43.   Warowicka A, Broniarczyk J, Węglewska M, Kwaśniewski W,
+    2018;24(7):978–85. https://doi.org/10.1038/s41591-018-0045-3.               Goździcka-Józefiak A. Dual role of YY1 in HPV life cycle and
+34. Zheng C, Zheng L, Yoo J-K, Guo H, Zhang Y, Guo X, Kang                      cervical cancer development. Int J Mol Sci. 2022;23(7). https://
+    B, Hu R, Huang JY, Zhang Q, et al. Landscape of infiltrat-                  doi.org/10.3390/ijms23073453.
+    ing T cells in liver cancer revealed by single-cell sequencing.       44.   Rossi NM, Dai J, Xie Y, Wangsa D, Heselmeyer-Haddad
+    Cell. 2017;169(7):1342–e13561316. https://doi.org/10.1016/j.                K, Lou H, Boland JF, Yeager M, Orozco R, Freites EA, et al.
+    cell.2017.05.035.                                                           Extrachromosomal amplification of human papillomavirus epi-
+35. Zheng L, Qin S, Si W, Wang A, Xing B, Gao R, Ren X, Wang L,                 somes is a mechanism of cervical carcinogenesis. Cancer Res.
+    Wu X, Zhang J, et al. Pan-cancer single-cell landscape of tumor-            2023;83(11):1768–81.           https://doi.org/10.1158/0008-5472.
+    infiltrating T cells. Science. 2021;374(6574):abe6474. https://doi.         Can-22-3030.
+    org/10.1126/science.abe6474.                                          45.   Fan J, Fu Y, Peng W, Li X, Shen Y, Guo E, Lu F, Zhou S, Liu
+36. Komi DEA, Redegeld FA. Role of mast cells in shaping the tumor              S, Yang B, et al. Multi-omics characterization of silent and
+    microenvironment. Clin Rev Allergy Immunol. 2020;58(3):313–                 productive HPV integration in cervical cancer. Cell Genomics.
+    25. https://doi.org/10.1007/s12016-019-08753-w.                             2023;3(1):100211. https://doi.org/10.1016/j.xgen.2022.100211.
+37. Majorini MT, Colombo MP, Lecis D. Few, but efficient: the role        46.   Chen H, Song A, UL Rehman F, Han D. Multidimensional
+    of mast cells in breast cancer and other solid tumors. Cancer               progressive single-cell sequencing reveals cell microenviron-
+    Res. 2022;82(8):1439–47. https://doi.org/10.1158/0008-5472.                 ment composition and cancer heterogeneity in lung cancer.
+    CAN-21-3424.                                                                2024;39(2):890–904. https://doi.org/10.1002/tox.24018
+38. Peng Z, Lv X, Huang S. Recent progress on the role of fibronectin     47.   Han G, Sinjab A, Rahal Z, Lynch AM, Treekitkarnmongkol W,
+    in tumor stromal immunity and immunotherapy. Curr Top Med                   Liu Y, Serrano AG, Feng J, Liang K, Khan K, et al. An atlas
+    Chem. 2022;22(30):2494–505. https://doi.org/10.2174/15680266                of epithelial cell states and plasticity in lung adenocarcinoma.
+    22666220615152647.                                                          Nature.     2024;627(8004):656–63.          https://doi.org/10.1038/
+39. Ou Y-C, Li J-R, Wang J-D, Chang C-Y, Wu C-C, Chen W-Y,                      s41586-024-07113-9.
+    Kuan Y-H, Liao S-L, Lu H-C, Chen C-J. Fibronectin promotes            48.   Lin J-b, Feng Z, Qiu M-l, Luo R-g, Li X, Liu B. KRT 15 as a prog-
+    cell growth and migration in human renal cell carcinoma cells. Int          nostic biomarker is highly expressed in esophageal carcinoma.
+    J Mol Sci Vol. 2019;20:E2792.                                               Future Oncol. 2020;16(25):1903–9. https://doi.org/10.2217/
+40. Cords L, Tietscher S, Anzeneder T, Langwieder C, Rees M, de                 fon-2019-0603.
+    Souza N, Bodenmiller B. Cancer-associated fibroblast classifi-        49.   Liao G, Dai N, Xiong T, Wang L, Diao X, Xu Z, Ni Y, Chen D,
+    cation in single-cell and spatial proteomics data. Nat Commun.              Jiang A, Lin H et al. Single-cell transcriptomics provides insights
+    2023;14(1):4294. https://doi.org/10.1038/s41467-023-39762-1.                into the origin and microenvironment of human oesophageal
+41. Klemm SL, Shipony Z, Greenleaf WJ. Chromatin accessibility                  high-grade intraepithelial neoplasia. 2022;12(5):e874. https://doi.
+    and the regulatory epigenome. Nat Rev Genet. 2019;20(4):207–                org/10.1002/ctm2.874
+    20. https://doi.org/10.1038/s41576-018-0089-8.
+42. Ranzoni AM, Tangherloni A, Berest I, Riva SG, Myers B,                Publisher’s Note Springer Nature remains neutral with regard to juris-
+    Strzelecka PM, Xu J, Panada E, Mohorianu I, Zaugg JB, et al. Inte-    dictional claims in published maps and institutional affiliations.
+    grative single-cell RNA-Seq and ATAC-Seq analysis of human
+
+
+
+
+                                                                                                                                       13
+

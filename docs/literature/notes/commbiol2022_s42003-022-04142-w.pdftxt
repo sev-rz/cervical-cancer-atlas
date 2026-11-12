@@ -1,0 +1,489 @@
+                  ARTICLE
+                  https://doi.org/10.1038/s42003-022-04142-w               OPEN
+
+                  Single-cell transcriptomics reveals cellular
+                  heterogeneity and molecular stratiﬁcation
+                  of cervical cancer
+                  Chunbo Li1,5, Hao Wu2,3,5, Luopei Guo1, Danyang Liu4, Shimin Yang1, Shengli Li                                    2 ✉ & Keqin Hua           1✉
+
+
+
+
+                  Cervical cancer (CC) is the most common gynecological malignancy, whose cellular het-
+                  erogeneity has not been fully understood. Here, we performed single-cell RNA sequencing
+                  (scRNA-seq) to survey the transcriptomes of 57,669 cells derived from three CC tumors with
+
+1234567890():,;
+                  paired normal adjacent non-tumor (NAT) samples. Single-cell transcriptomics analysis
+                  revealed extensive heterogeneity in malignant cells of human CCs, wherein epithelial sub-
+                  population exhibited different genomic and transcriptomic signatures. We also identiﬁed
+                  cancer-associated ﬁbroblasts (CAFs) that may promote tumor progression of CC, and further
+                  distinguished inﬂammatory CAF (iCAF) and myoﬁbroblastic CAF (myCAF). CD8+ T cell
+                  diversity revealed both proliferative (MKI67+) and non-cycling exhausted (PDCD1+) sub-
+                  populations at the end of the trajectory path. We used the epithelial signature genes derived
+                  from scRNA-seq to deconvolute bulk RNA-seq data of CC, identifying four different CC
+                  subtypes, namely hypoxia (S-H subtype), proliferation (S-P subtype), differentiation (S-D
+                  subtype), and immunoactive (S-I subtype) subtype. The S-H subtype showed the worst
+                  prognosis, while CC patients of the S-I subtype had the longest overall survival time.
+                  Our results lay the foundation for precision prognostic and therapeutic stratiﬁcation of CC.
+
+
+
+
+                  1 Department of Obstetrics and Gynecology, Obstetrics and Gynecology Hospital of Fudan University, Shanghai, China. 2 Precision Research Center for
+
+                  Refractory Diseases, Institute for Clinical Research, Shanghai General Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, China.
+                  3 Laboratory of Molecular Neural Biology, School of Life Sciences, Shanghai University, Shanghai 200444, China. 4 Department of Pathology, Obstetrics and
+
+                  Gynecology Hospital of Fudan University, Shanghai, China. 5These authors contributed equally: Chunbo Li, Hao Wu. ✉email: shengli.li@sjtu.edu.cn;
+                  huakeqinjiaoshou@163.com
+
+                  COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio                                           1
+ARTICLE                                                             COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w
+
+
+
+
+C
+        ervical cancer (CC) is one of the most frequent female             features with those from normal samples (Fig. 1d). Compared to
+        malignancies around the world1. CC ranked the fourth of            those in NAT samples, both non-immune (Supplementary Fig. 2)
+        incidence and the fourth of mortality across all cancer types      and immune cell types (Supplementary Fig. 3) showed hundreds of
+in women2. According to the World Health Organization (WHO),               differentially expressed genes that were enriched in speciﬁc path-
+an estimated 604,000 new cases and 342,000 deaths of CC were               ways. All epithelial cells were further classiﬁed into seven different
+reported around the world in 2020. A large proportion of CC cases          subclusters (Fig. 1e). Cells in subcluster C1, C2, C3, C4, and C5
+are reported to be related with the human papillomavirus (HPV)3.           were mainly from tumor samples, whereas those in the C6 and
+Accompanying the HPV infections, some genetic factors contribute           C7 subclusters were from normal samples. Cells in subcluster C1
+a lot to the development of CC4. Although patients with early CC           were characterized by high expression levels of MMP1, SPRR1B,
+can survive for years after surgery or radiation therapy, those            KRT16, CSTA, and S100A9 (Fig. 1f, Supplementary Table 2). Cells
+diagnosed with advanced or metastasized CC is incurable. Ther-             in subcluster C2 exhibited high expression levels of immune-
+apeutics against advanced or recurrent CC are available, such as           associated genes, such as CD74, and IL32. The C3 subcluster
+anti-angiogenesis and immunotherapy, but the response rate is still        showed high expression of CCDC80, IER5, and MAFB. The
+low5,6, which is mainly due to the inter-tumor and intra-tumor             C4 subcluster showed high expression of UBE2C, TOP2A, and
+heterogeneity of CC. Therefore, understanding the heterogeneity of         ANLN. Subcluster C5 exhibited high expression levels of normal
+CC in high resolution is crucial for the development of personalized       epithelial markers, such as CLU, SCGB3A1, and MUC5B. In
+therapeutic strategies.                                                    summary, our single-cell transcriptomics analysis revealed cellular
+   The Cancer Genome Atlas (TCGA) group reported a compre-                 heterogeneity of cervical epithelial cells.
+hensive molecular characterization of CC by proﬁling genomics,
+transcriptomics and proteomics in 288 CC samples7. They revealed
+highly heterogenous molecular proﬁles across samples and iden-             CC epithelial subpopulations exhibited genomic and tran-
+tiﬁed three subtypes, i.e., the keratin-low squamous, keratin-high         scriptomic differences. To further investigate the distinctions
+squamous and adenocarcinoma-rich subtype. Zhu et al. identiﬁed             between the identiﬁed epithelial subpopulations, we inferred the
+two subtypes of HPV+ CC based on the most varied 50 genes                  copy number aberration (CNA) of each cell based its gene
+across CC samples8. Furthermore, an increasing number of studies           expression proﬁle (see Methods). To evaluate the malignancy of
+have identiﬁed molecular units (including DNA, RNA, and pro-               identiﬁed epithelial subclusters, analysis of CNA levels in each cell
+teins) as biomarkers for the diagnosis and treatment of CC9–11. But        population were performed according to average expression
+these studies were based on bulk sequencing data, thus overlooking         patterns across intervals of the genome. Remarkably, subcluster
+the extensive cellular heterogeneity of CC. Recently, our study            C1, C2, C3, and C4 exhibited copy number gains in chromosome
+based on single-cell RNA sequencing (scRNA-seq) provided a                 3q and 18, whereas they showed copy number loss in chromo-
+glimpse into the phenotypic diversity and ecosystems of CC                 some 3p, 5, and 13 (Fig. 2a). Overall, cells from subcluster C5, C6,
+microenvironment12. In this study, we presented a comprehensive            and C7 showed low CNA levels, while those from cluster C1, C2,
+characterization of CC cellular heterogeneity by utilizing scRNA-          C3, and C4 showed relatively high CNA levels (Fig. 2b, Supple-
+seq. We identiﬁed subpopulations of epithelial cells, ﬁbroblasts, and      mentary Data 1). The low CNA level in subcluster C5, which is
+CD8+ T cells, illustrating the cellular heterogeneity of CC. Based on      mainly from tumor samples, might indicate a well differentiated
+the signature genes derived from scRNA-seq analysis, we identiﬁed          state (Fig. 1d–f). Our enrichment analysis of high expression
+four different CC subtypes that exhibited clinical signiﬁcance. Our        genes revealed the enrichment of response to stimulus, response
+study shed light on the cellular heterogeneity and promoted the            to hypoxia, regulation of angiogenesis and positive regulation of
+personalized treatment of CC.                                              mesenchymal stem cell migration, suggesting that cells in cluster
+                                                                           C1 acquired a malignancy behavior (Fig. 2c and Supplementary
+                                                                           Fig. 4a). Highly expressed genes in subcluster C2 were enriched in
+Results                                                                    negative regulation of epithelial stem cell proliferation, regulation
+Single-cell transcriptomics analysis reveals extensive hetero-             of cell cycle process and regulation of cell population proliferation
+geneity of malignant cells in human CC. To investigate the                 (Fig. 2c and Supplementary Fig. 4b). The C3 and C4 subclusters
+cellular diversity and distinct molecular signatures in CC, scRNA-         shared similar enrichment of DNA repair, cell cycle, regulation of
+seq was performed in three CC cancer and paired NAT samples                cell cycle phase transition and DNA damage checkpoint (Fig. 2c,
+(Supplementary Fig. 1a). A total of 57,669 cells were obtained after       Supplementary Fig. 4c, d). Highly expressed genes in subcluster
+stringent ﬁltering, with speciﬁc cell groups of tumor or NAT               C5 were enriched in the regulation of stem cell division and cell
+samples (Supplementary Fig. 1b). These cells were further classiﬁed        differentiation (Fig. 2c and Supplementary Fig. 4e). The C6 and
+into 16 different clusters (Supplementary Fig. 1c). Marker genes in        C7 subclusters shared the same enriched biological process of
+each cluster were then compared to known markers of cervical               normal epithelial biology, such as epithelial to mesenchymal
+cells to determine known cell types (see “Methods”). These 16 cell         transition (EMT) and positive regulation of epithelial cell pro-
+clusters were assigned to seven different cell types (Fig. 1a),            liferation (Fig. 2c, Supplementary Fig. 4f, g). Next, we employed
+including epithelial cells (20,547 cells, 35.6%, marked with               the single-cell regulatory network inference and clustering
+CDKN2A, EPCAM, CD24, and CDH1), endothelial cells (8617 cells,             (SCENIC) method to identify transcription factors that play
+14.9%, marked with PECAM1, CDH5, and ENG), ﬁbroblasts                      important regulatory roles in malignant epithelial subclusters.
+(15,304 cells, 26.5%, marked with COL1A2, DCN, and APOD),                  Our analysis revealed many transcription factors in epithelial
+smooth muscle cells (7429 cells, 12.9%, marked with ACTA2 and              subclusters, such as HIF1A, TFDP1, and GRHL1 in subcluster C1,
+ACTG2), lymphocytes (4490 cells, 7.8%, marked with CD3E,                   STAT1 and FOSL1 in subcluster C2, and XBP1 and NFKB1 in
+CD3D, and CD2), macrophage (571 cells, 1.0%, marked with CD68,             subcluster C5 (Fig. 2d, Supplementary Table 3). Hypoxia-induced
+CD163, and LYZ), and neutrophils (741 cells, 1.3%, marked with             factor-1 (HIF-1) is the most critical gene in hypoxic response and
+CSF3R) (Fig. 1b). In our scRNA-seq data, the majority of smooth            is responsible for the upregulation of many downstream effector
+muscle cells (6463 cells, 87.0%) and endothelial cells (7118 cells,        genes that were collectively known as hypoxia-responsive genes
+82.6%) were derived from normal samples, while most epithelial             (such as VEGFA, EGF, p53, GLUT1, and GLUT3). These genes
+cells (18,362 cells, 89.4%) were from tumor samples (Fig. 1c).             govern multiple key biological pathways such as proliferation,
+Epithelial cells from tumor samples showed distinct transcriptional        energy metabolism, invasion, and metastasis. For example, as
+
+2                        COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio
+COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w                                                                    ARTICLE
+
+
+
+
+Fig. 1 Tumor heterogeneity of CC at single-cell resolution. a UMAP dimensionality reduction of all cells. b Heatmap shows the relative expression of top
+marker genes in each cell type. c The cell numbers in CC tumor and NAT samples for each cell type. d UMAP shows epithelial cells in CC tumor and NAT
+samples. e UMAP shows seven different clusters of epithelial cells. f Heatmap shows the top marker genes in each epithelial subcluster.
+
+
+the key member of interferon signaling, STAT1 modulates the                   RAMP1 (Fig. 3d, Supplementary Data 2). Functional enrichment
+response to intracellular and extracellular stimulation13. STAT1              analysis revealed that ﬁbroblasts in tumor tissue were associated
+has been demonstrated to act as a tumor suppressor in many                    with IL-17 signaling pathway, antigen process and presentation
+cancer types14,15. Collectively, our analysis revealed genomic and            and INF-signaling pathway, indicating a potential role in immune
+transcriptomic distinctions among epithelial subpopulations.                  regulation (Fig. 3e). More importantly, we identiﬁed several
+                                                                              DEGs in ﬁbroblasts that were signiﬁcantly associated with
+Tumor-derived ﬁbroblasts exhibited transcriptional alterations                patient prognosis, such as CXCL8 and IGF1. The CXCL8 gene
+in CC. We next investigated the non-immune cells within the                   was upregulated in tumor ﬁbroblasts and the high expression
+tumor microenvironment (TME), including ﬁbroblasts and                        was associated with poor prognosis (Fig. 3f). The IGF1 gene was
+smooth muscle cells (SMCs). We identiﬁed a total of 22,451                    downregulated in tumor ﬁbroblasts and the low expression was
+ﬁbroblasts and SMCs. Most of these cells were from the cervical               associated with poor prognosis (Fig. 3g). The CXCL8 gene
+NAT samples (Fig. 3a). These cells were then re-clustered based               showed oncogenic, while IGF1 exhibited tumor suppressor fea-
+on gene expression proﬁles, which generated 13 different clusters             tures in tumor ﬁbroblasts.
+(Fig. 3b). These cell clusters showed different expression of                    In our scRNA-seq dataset, cluster C4, C5, C6, C11, and C12
+marker genes DCN, COL1A2, and ACTA2 (Fig. 3c). According to                   ﬁbroblasts had high expression of gene IL6, IL8, CXCL1, CXCL2,
+the speciﬁc cell markers, we assigned cluster C1, C4, C5, C6, C11,            CCL2, and CXCL12, and was identiﬁed as inﬂammatory cancer-
+and C12 as ﬁbroblasts and cluster C2, C3, C7, C8, C9, C10, and                associated ﬁbroblasts (iCAFs). Cluster C1 ﬁbroblasts was identiﬁed
+C13 as SMCs. To further explore how ﬁbroblasts impact CC                      as myoﬁbroblastic CAFs (myCAFs) with the high levels of SMA
+tumor progression, we examined the transcriptional alterations of             (encoded by gene ACTA2). To explore the functional differences
+tumor-derived ﬁbroblasts. Compared to ﬁbroblasts from normal                  between these two ﬁbroblast types, we identiﬁed a set of signiﬁcant
+tissues, the top upregulated genes in tumor-derived ﬁbroblasts                DEGs between iCAFs and myCAFs, including the top upregulated
+were CXCL8, CXCL2, CCL2, CXCL3 and CXCL1, and the top                         genes, such as CXCL14, IFGBP7, PTGDS, CFD and CCN5, and top
+downregulated genes were IGFBP5, PTGDS, CCN5, CFD, and                        downregulated genes, such as LEFTY2, MT1X, CLU, MYH11, and
+
+COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio                                          3
+ARTICLE                                                               COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w
+
+
+
+
+Fig. 2 Molecular differences among epithelial cell subclusters. a Inferred CNA levels in each epithelial cell cluster across 22 chromosomes.
+b Comparisons of overall CNA levels among different epithelial subclusters. c Heatmap shows the relative activity scores of biological processes in each
+epithelial subcluster. d Heatmap shows the relative expression of differential transcription factors in each cancer epithelial cell subcluster.
+
+
+RHOB (Fig. 3h, Supplementary Data 3). Functional enrichment                  represented the most prevalent cell type in our scRNA-seq data
+analysis revealed upregulated activities of immune-related biologi-          (Fig. 4a). Our re-clustering analysis revealed eight T cell sub-
+cal processes, including cytokine-cytokine receptor interaction,             clusters, which were designated as CD8+ T cells (CD8A+, cluster
+primary immunodeﬁciency, and intestinal immune network for                   C2, C3 and C8), natural killer T cells (NKG7+, cluster C4) and
+IgA production (Fig. 3i). We further compared the gene expression            memory T cell (IL7R+, cluster C1), plasma cells (IGHG1+, cluster
+between cancer cells and tumor-derived ﬁbroblasts. Differential              C7), regulatory T cells (TNFRSF4+, cluster C6) and mast cell
+gene analysis revealed 319 genes upregulated in tumor-derived                (TPSB2+, cluster C5) (Fig. 4b, c, Supplementary Data 4). We
+ﬁbroblasts, such as DCN and SFRP4, and 214 genes upregulated in              observed that CD8+ T cells highly expressed CD8+ T cell mar-
+cancer cells, such as SPRR1B and SLURP2 (Supplementary Fig. 5a).             kers, but they had almost no expression of the CD4+ T cell
+We then performed pathway enrichment of these dysregulated                   markers. Then, we analyzed the difference between CD8+ T cell
+genes. Cell proliferation-related functions were more enriched in            clusters, which represented a large proportion of CD8+ T cells in
+tumor-derived ﬁbroblasts, such as “epithelial cell migration” and            both tumor and normal tissues. The C3 cluster CD8+ T cells
+“response to ﬁbroblast proliferation”, whereas cell communication-           (CXCR4+) were characterized by the high expression of the
+related functions showed high enrichment in cancer cells, such as            GZMK, CXCR2 and CX3CR1 gene, commonly associated with
+“cell-cell junction assembly” and “positive regulation of leukocyte          effective T cells and the low expression of check point genes
+cell-cell adhesion” (Supplementary Fig. 5b). These results indicated         (PDCD1, TIGIT, CTLA4, HAVCR2, LAG3 and CD274), suggest-
+that ﬁbroblasts from tumor promoted the tumor progression.                   ing that these cells are precursors of cytotoxic T cells (Fig. 4d,
+                                                                             Supplementary Data 4). In addition, our analysis also revealed the
+CD8+ T cells showed high diversity and developed exhausted                   high expression of some CD8+ T cell migration regulators, such
+intra-tumoral subtypes in CC. With 24,911 cells detected, T cells            as chemokine receptors (CX3CR1, CXCR4, and CXCR2), S1P
+
+4                          COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio
+COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w                                                                   ARTICLE
+
+
+
+
+Fig. 3 Cellular and molecular heterogeneity of ﬁbroblasts in CC. a tSNE plot showing ﬁbroblasts and SMCs in tumor and NAT cervical samples. b tSNE
+plot showing ﬁbroblast subclusters. c Relative expression levels of the DCN, COL1A2, and ACTA2 gene across 13 ﬁbroblast/SMC subclusters. d Volcano plot
+showing gene expression differences between tumor and NAT ﬁbroblasts. e Bar plots showing the relative activities of upregulated and downregulated
+biological processes in tumor ﬁbroblasts. f The Kaplan–Meier survival curve of CXCL8 in the TCGA cervical cancer cohort. g The Kaplan–Meier survival
+curve of IGF1 in the TCGA cervical cancer cohort. h Heatmap shows differential genes between iCAF and myCAF cells. i Bar plots showing the relative
+activities of upregulated and downregulated biological processes.
+
+receptors (S1PR1 and S1PR5), and integrins (ITGA5 and ITGAL).                   The C2 cluster CD8+ T cells (PDCD1+) were characterized by
+High expressed genes of the C3 cluster CD8+ T cells (CXCR4+)                  the high expression of immune checkpoint genes (such as
+were found to be enriched with such pathways as NK cells                      PDCD1, TIGIT, CTLA4, HAVCR2, LAG3, and CD274). Mean-
+medicated cytotoxicity, T cells receptor signaling and Toll-like              while, the DEG analysis also revealed higher expression of HLA-
+receptor signaling pathway, which was related to the cytotoxic                DPA1, HLA-DRA, and HLA-DRB1, which is beneﬁcial to the
+function (Fig. 4e).                                                           antigen presentation and the activation of cytotoxicity T cells.
+
+COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio                                         5
+ARTICLE                                                                COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w
+
+
+
+
+Fig. 4 The heterogeneity of CD8+ T cells in cervical cancer samples. a tSNE plot showing CD8+ T cells in tumor and NAT cervical samples. b tSNE plot
+showing subclusters of CD8+ T cells. c The relative expression levels of the CD4, CD8A, NKG7, IGHG1, IL7R, TNFRSF4, and MS4A2 gene across
+8 subclusters of CD8+ T cells. d Heatmap showing the relative expression of top marker genes in the C2, C3, and C8 subcluster. e Heatmap showing the
+relative activities of signiﬁcant biological processes in the C2, C3, and C8 subcluster. f Pseudo-time trajectory of the C2, C3, and C8 subcluster. g The
+expression patterns of genes in the identiﬁed modules. h The expression levels of the gene HLA-DRA, CXCR4, MKI67, PDCD1, CD44, and TOP2A along the
+pseudo-time trajectory across C2, C3 and C8 subclusters.
+
+
+6                           COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio
+COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w                                                               ARTICLE
+
+Functional analysis revealed the enrichment of the immune-                    showed signiﬁcantly different overall survival times (Fig. 5d). The
+related pathways, such as cell-adhesion molecular, ABC-trans-                 S-I showed the longest survival time, while the S-H subtype
+ports, Th17 cell differentiation, and complement cascades. The                exhibited the worst prognosis. To further explore the differences
+C8 cluster CD8+ T cells (MKI67+) presented proliferative cells as             between the four CC subtypes, we performed GSVA analysis to
+they expressed high levels of gene MKI67, TOP2A, and CCNB1,                   evaluate scores of 50 hallmarks in each sample (see Supplementary
+and low levels of gene TIGIT, CTLA4, PDCD1, HAVCR2, LAG3,                     methods). Different subtypes were speciﬁcally enriched in different
+and LAYN. Functional enrichment analysis revealed that these                  hallmarks (Supplementary Fig. 7a). In particular, the S-D subtype
+cells were enriched with pathways related to cell proliferation (cell         was speciﬁcally enriched in “MYC targets v1” and “protein secre-
+cycle, oocyte-meiosis, DNA replication and base excision repair),             tion”-related hallmark gene sets. The S-P subtype was highly
+suggesting limited effective ability of these cells.                          enriched in “Wnt β catenin signaling”, “HEME metabolism” and
+   To further investigate how different CD8+ T cell subtypes                  “myogenesis”-related hallmark gene sets. The S-I subtype showed
+developed in CC, we performed pseudo-time trajectory analysis                 high scores of “IL6 JAK STAT3 signaling”, “oxidative phosphor-
+of all CD8+ T cells (see “Methods”). Our analysis showed that the             ylation”, and “IL2 STAT5 signaling”-related hallmark gene sets.
+C3 cluster CD8+ T cells (CXCR4+) cells were at the beginning of               The S-H subtype speciﬁcally high enrichment of “reactive oxygen
+the trajectory path, whereas the C2 cluster CD8+ T cells                      species pathway” and “hypoxia”-related hallmarks. We also per-
+(PDCD1+) and the C8 cluster CD8+ T cells (MKI67+) were at                     formed CIBERSORT analysis to infer the relative abundance of
+a terminal state (Fig. 4f). This was accompanied by the increased             immune cells in each sample (see Supplementary methods). The
+expression of exhaustion markers PDCD1, LAG3, and TIM3, and                   four CC subtypes showed distinct inﬁltration of different immune
+the decrease of effector markers, such as CX3CR1, CXCR4, and                  cell types (Supplementary Fig. 7b). For example, the S-I subtype
+CXCR2 (Fig. 4g). Meanwhile, we found that MKI67, TOP2A and                    showed higher inﬁltration of CD8+ T cells and regulatory T cells.
+CCNB1 increased at one end of the pseudo-temporal trajectory                  In addition, we compared the expression levels of immune
+(Fig. 4h), and demonstrated that cell populations with both                   checkpoint genes between different CC subtypes. The S-I subtype
+proliferative and exhausted states were present. The observation              showed signiﬁcantly high expression of many immune check-
+suggested that some cells might be reserved to have proliferative             points, such as BTLA, CD27, and TIGIT (Supplementary Fig. 7c).
+ability before being terminally exhausted.
+
+                                                                              Discussion
+Deconvolution of bulk RNA-seq data revealed four different                    In this study, we employed scRNA-seq to comprehensively
+CC subtypes. Our single-cell transcriptomics analysis revealed                delineate the cellular heterogeneity of human CCs. By using the
+highly different subpopulations in many cell types, suggesting a              signature genes derived from scRNA-seq data analysis, we identiﬁed
+more precision heterogenous property of CC. In CC, three subtypes             four molecular subtypes of CCs, namely the hypoxia, proliferative,
+have been identiﬁed largely based on mRNA expression of certain               differentiated, and immunoactive subtype. The stratiﬁcation of CC
+genes, including two squamous subtypes (Keratin-high and Kera-                tumors not only promotes our understanding of its etiologies, but
+tin-low), and an adenocarcinoma-rich subtype (adenocarcinoma).                also accelerates the development of personalized therapeutic stra-
+However, these subtypes did not reﬂect the heterogenous TME                   tegies for CC patients.
+compositions and the prognostic differences. We further classiﬁed                We calculated the percentages of the subpopulations of epithelial
+CC subtypes by using cell type-speciﬁc genes that were highly                 cells, ﬁbroblasts, and T cells in CC tumor and paired NAT samples
+expressed by the malignant cells. Our classiﬁcation strategy                  (Supplementary Fig. 8). Some cell subpopulations showed accep-
+reduced the effect of non-malignant cells in CC. We used the 705              table variations in different tumor or NAT samples, such as the C1,
+marker genes of epithelial cells between normal and tumor tissues             C3, and C5 T cells in NAT samples, while some showed large
+(log FC > 1.5 and P < 0.05) from scRNA-seq data and divided                   variations in different tumor or NAT samples, such as the C1, C2,
+253 samples of the TCGA CESC cohort into four major subtypes                  and C3 epithelial cells in tumor samples. The large percentage
+(Fig. 5a), namely the hypoxia (S-H subtype), proliferation (S-P               variations of some cell subpopulations might be due to hetero-
+subtype), differentiation (S-D subtype), and immunoactive (S-I                geneity between different patients and sample collections. Cell
+subtype) subtype. The S-H subtype expressed 10 signiﬁcant genes               subpopulations are cells with speciﬁc status under speciﬁc condi-
+(MMP1, IGFBP3, ITGA5, CDH3, ICAM1, FLOD2, TGFB1, PLAU,                        tions, some of which showed great heterogeneity between different
+FSCN1, and ITGB4) (Fig. 5b), and presented the enrichment of                  patients17–19. Samples used for scRNA-seq are randomly chosen
+hypoxia (Fig. 5c). Hypoxia is one of most common tumor char-                  from pathological or related areas, but cells are not uniformly dis-
+acteristics, which is mainly caused by insufﬁcient vascularization16.         tributed. Increasing the number of samples could, to some extent,
+The hypoxic TME condition impedes immune response by                          reduce the bias induced by these limitations, but also enlarges the
+recruiting immunosuppressive cells and genes. The S-P subtype                 volume of cell subpopulations. Cell subpopulations identiﬁed from
+expressed 10 signiﬁcant genes (TUBB, UBE2C, NUSAP1, CKD1,                     limited number of samples might show large variations between
+PSMC4, PCNA, DLG1, ATP2C1, MKI67, and TOP2A) and pre-                         samples, but reﬂect the existence of speciﬁc cell status.
+sented enrichment of cell proliferation. The S-D subtype expressed               One signiﬁcant advantage of our CC classiﬁcation was that our
+10 signiﬁcant genes (KRT6A, SPRR1B, KRT16, AQP3, PERP, CSTA,                  strategy was based on the epithelial cell markers from scRNA-seq
+DSG3, SPRR2D, CAPN1 and CDKN2A) that showed enrichment of                     data. The strategy could eliminate the inﬂuence of other cells such
+cell differentiation. The S-I subtype expressed 10 signiﬁcant genes           as, stromal and immune cell markers in the categorizing process.
+(HLA-DMA, CD74, HLA-DMA, HLA-C, CXCL10, PSMB3, IFI6,                          For example, in early phase, HGS-OvCa was identiﬁed as four
+CXCL17, CST6 and HLA-DQA1), and presented enrichment of                       molecular subtypes: immunoreactive, differentiated, proliferative
+immune-related biological processes. Furthermore, we obtained                 and mesenchymal according to the TCGA data. However, a recent
+gene expression proﬁles of 340 cervical cancer samples from the               study from scRNA-seq data found that the HGSOC classiﬁcation of
+GEO database (GSE15166, GSE29617, and GSE68335) and divided                   immunoreactive and mesenchymal reﬂected the inﬁltration of
+them into four subtypes using the same gene marker set (Supple-               immune cells and ﬁbroblasts, but ignored malignant cells. The
+mentary Fig. 6a). These subtypes expressed similar signature genes            scRNA-seq data had the advantage over the bulk RNA-seq in
+and biological processes (Supplementary Fig. 6b–f). Then, we                  focusing on the tumor cells. Another advantage is that the scRNA-
+compared the prognosis of different subtypes. These four subtypes             seq data could help understand the potential mechanism of tumor
+
+COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio                                    7
+ARTICLE                                                               COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w
+
+
+
+
+Fig. 5 Differences among the four CC subtypes. a Subclusters of CC samples based on signature genes from scRNA-seq data. b Bar plots showing the
+comparisons of expression levels of representative subcluster markers genes across different subclusters. c GSEA enrichment of signature genes in each
+CC subtype. d Survival differences among the four subclusters in CC samples. *P < 0.05, *P < 0.01, ***P < 0.001.
+
+
+progression. EMT plays key roles in the development and patho-               different status in CC samples, including proliferative and
+logical biology of tumor, and understanding its regulation is                exhausted status, and activated CD8+ T cells were in low abun-
+important for developing new therapeutic intervention for tumor              dance. In the TME, CD8+ T cells are the major effector to kill
+patients20. In addition, emerging evidence has shown that hypoxia            tumor cells24. The immunosuppressed state of CD8+ T cells
+could affect EMT by regulating the expression of EMT-related                 indicated the lack of sufﬁcient activated T cells to kill tumor cells in
+transcription factors and signaling genes21,22.                              the TME of CC. We found that both inhibitory receptors (IRs) and
+   Accumulating evidence has demonstrated that immune cells in               activation markers of T cell exhaustion were expressed in some
+TME, such as tumor-associated macrophages and T cells, are clo-              CD8+ T cells. Whether these CD8+ T cells turn into effective or
+sely involved in the progression of tumor. The TME, including                exhausted state was determined by the expression modulation of
+immune cells with malleable states and their communications with             IRs. We further revealed the differentiation trajectory of different
+other cells, is a major contributor to regulating immune response            CD8+ T cells in CC wherein CX3CR1+ CD8+ T cells transformed
+against tumor cell behaviors23. To our best knowledge, our study             to the PDCD1+ CD8+ T cells.
+presented the ﬁrst single-cell landscape of inﬁltrating immune cells            We found that different subtypes presented various inﬁltration
+in CC. We observed that CD8+ T cells were inﬁltrating with                   of immune cells, especially for CD8+ T cells. CC patients of the
+
+8                          COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio
+COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w                                                                                           ARTICLE
+
+immunoactive subtype might respond to immune checkpoint                                  transcriptomic datasets of pure cell types. Then the annotated cell clusters were
+blockade (ICB) therapy, but patients of other subtypes may not.                          checked by manually curated gene markers retrieved from the CellMarker
+                                                                                         database30 and published papers31,32. The differential genes were then identiﬁed in
+Recently, novel ICB targets beyond CTLA4 and PD-1 have been                              each cell type with the following criteria: expressed in at least 20% of cells in either
+identiﬁed, such as LAG3, TIM3, HAVCR2, and TIGIT25.                                      sample groups; |log2FoldChange| >0.585; adjusted p value < 0.01.
+Numerous clinical trials of these emerging ICB targets are under-
+way. Overall, CD8+ T cells showed high expression level of LAG3                          Copy number alteration inference. The inferCNV software (https://github.com/
+and TIM3 in our scRNA-seq data. Our analysis suggest that LAG3                           broadinstitute/infercnv) was applied to infer copy number alterations (CNAs) in
+and TIM3 might be potential ICB targets that are worth further                           our scRNA-seq data. CNAs were computed according to a previous study33.
+                                                                                         Brieﬂy, genes were sorted by their chromosomal locations to evaluate initial CNAs
+investigation for the ICB therapy of CC patients.                                        from expression levels. A sliding window of 100 genes was used to calculate moving
+   In conclusion, our study characterized the single-cell landscape of                   averages of relative expression values in each chromosome. In each epithelial cell,
+TME in CC. Then, we ﬁrstly classiﬁed all CESCs patients into four                        the relative CNAs were calculated from the inferCNV outputs. For each bin of 30
+subtypes, which may present different response to immune check-                          genes, an average value of CNA was estimated in nonoverlapping genomic regions.
+point inhibitors. Although more datasets and experimental valida-                        Average CNA values were rounded to the closest integers.
+tion are needed, our results shed lights on T cell inﬁltration and
+response in CC, which might promote the development of more                              Pseudo-time trajectory analysis. The pseudo-time trajectory was inferred by
+                                                                                         utilizing the Monocle2 package (version 2.8.0)34 to reveal the cell-state transitions.
+personalized diagnostic and therapeutic strategies in clinical practice.                 The following parameters were adopted: average expression R0.125, num_cell-
+                                                                                         s_expressed R10, qval < 0.01 (differentialGeneTest function). The DDRTree
+                                                                                         function was applied to reduce the dimensions with default settings. The expression
+Methods                                                                                  and variance levels were used to determine the ordering genes.
+Clinical specimen collection. Human cervical samples were collected from three
+different patients in the Obstetrics and Gynecology Hospital of Fudan University,
+including three cancer samples and paired adjacent non-tumor (NAT) samples. All          Functional enrichment analysis. Functional enrichment analyses in this study
+patients gave informed consent. The clinical information, including age, menstrual       were conducted using the clusterProﬁler R package (version 4.1)35. Differential
+status, FIGO stage, histological type, HPV status, and treatment, are provided in        genes in each cell type or cluster were used to compute enriched GO biological
+Supplementary Table 1. The estrogen hormone of all included patients was at low          processes or KEGG pathways. The GSEA analysis was performed by using the gsea
+levels. This study was approved and supervised by the ethics committee of the            function. GO terms or KEGG pathways with adjusted p value < 0.05 were con-
+Obstetrics and Gynecology Hospital of Fudan University.                                  sidered as signiﬁcantly enriched by the gene sets of interest.
+
+Sample preparation and single-cell isolation. Collected fresh cervical samples           Gene regulatory network analysis. The Single-Cell rEgulatory Network Inference
+were washed with 1× PBS three times. Then tissue samples were cut into 1 mm3             and Clustering (SCENIC) method was employed to perform gene regulatory net-
+pieces and incubated in the same dispase solution at 37 °C for half an hour. Pieced      work analysis in different cell types or clusters. The SCENIC analysis was realized
+tissue was gently dissociated with a pipette and incubated in trypsin 0.05% solution     by the pySCENIC (version 0.10.2) software36. Brieﬂy, the processing consists of
+diluted with PBS for 10 min. Single-cell samples were ﬁltered out with a 70 mm           three major steps37. First, co-expression modules of transcription factors (TFs) and
+ﬁlter after the trypsin was deactivated by RPMI 1640 medium (Gibco), supple-             targets were inferred by using the gradient boosting machine regression imple-
+mented with 10% FBS and 1% penicillin/streptomycin (Invitrogen). The trypan              mented in GRNBoost238. Second, these modules were optimized to remove indirect
+blue microscopy was used to determine the percentage of active cells, and only           targets by using the i-cisTarget software39. Third, enrichment scores for the reg-
+samples with no less than 85% of active cells were used for scRNA-seq. Single cells      ulons’ targets were calculated by the AUCell algorithm36 to estimate the activity of
+were then counted with a hemocytometer and live cells were sorted for the pre-           these regulons. The TFs and target motifs were collected by the SCENIC group.
+paration of 10X Genomics scRNA-seq library.
+                                                                                         Statistics and reproducibility. Statistical analysis and data visualization in the
+Single-cell RNA sequencing. The single-cell suspension was loaded onto a 10X             present study was performed by using the R software (version 4.0.2, R Foundation
+Chromium Single-Cell instrument to generate single-cell Gel Beads-in-emulsion            for Statistical Computing, Vienna, Austria; http://www.r-project.org). Unless spe-
+(GEMs). The single-cell RNA library was then constructed and estimated by using          ciﬁcally stated, p or FDR values < 0.05 were considered as statistically signiﬁcant.
+10X Genomics Chromium Single-cell 30 Library, Gel Bead & Multiplex Kit. The
+scRNA-seq was performed on the Illumina NextSeq500. All procedures were                  Reporting summary. Further information on research design is available in the Nature
+performed according to the standard manufacturer’s protocol.                             Portfolio Reporting Summary linked to this article.
+
+ScRNA-seq data processing. The raw scRNA-seq reads were ﬁrst processed for
+sample demultiplexing, barcode processing, and genome mapping by using the Cell
+Ranger (version 3.0.1)26 software. The GRCh38 human reference genome was uti-
+                                                                                         Data availability
+                                                                                         Single-cell RNA sequencing gene expression data generated in this study has been
+lized in the read alignment process. The unique molecular identiﬁers (UMIs) were
+                                                                                         deposited in the ArrayExpress database with accession of E-MTAB-11948. Any other
+counted in each single cell. Low-quality cells were ﬁltered as previously described12.
+                                                                                         data are available from the corresponding author on reasonable request. Software and
+Speciﬁcally, cells with UMI number <200, gene number <200, or percentage of
+                                                                                         resources used for analysis and plotting are described in each method section.
+mitochondrion-derived UMI counts >10% were discarded as low-quality cells. The
+Seurat R package (version 4.0)27 was applied in the quality control procedure. In
+addition, the Scrublet software (version 0.2.2)28 was employed to identify and remove
+potential doublets. After removing low-quality and doublet cells, data of all samples
+was normalized and merged. The feature expression measurements for each cell were
+                                                                                         Code availability
+                                                                                         The R scripts used for analysis and visualization are available upon reasonable request to
+normalized by the total expression by using the “LogNormalize” method imple-
+                                                                                         the corresponding author.
+mented in the NormalizeData function. Then normalized counts were then multi-
+plied by a scale factor (10,000) and log-transformed.
+                                                                                         Received: 24 March 2022; Accepted: 20 October 2022;
+Dimension reduction and unsupervised clustering. The normalized data was
+used to identify gene features with high cell-to-cell variations by utilizing the
+FindVariableFeatures function. The top 2000 highly variable genes were used to
+scale the data by using the ScaleData function. Then the principal component
+analysis (PCA) was adopted to reduce data dimensions. The FindNeighbors and
+FindClusters functions were consecutively used to perform a graph-based clus-            References
+tering and ﬁnd the optimal cluster resolution. The RunTSNE function was applied          1.   Siegel, R. L., Miller, K. D. & Jemal, A. Cancer statistics, 2020. CA Cancer J.
+for appropriate visualization. Differentially expressed gene markers in each cluster          Clin. 70, 7–30 (2020).
+were identiﬁed by the FindAllMarkers function, which compares gene expression            2.   Sung, H. et al. Global cancer statistics 2020: GLOBOCAN estimates of
+with those in all other cell clusters.                                                        incidence and mortality worldwide for 36 cancers in 185 countries. CA Cancer
+                                                                                              J. Clin. 71, 209–249 (2021).
+Cell type annotation. The unbiased cell type recognition was performed by                3.   Schiffman, M. et al. Human papillomavirus testing in the prevention of
+applying the SingleR package (version 1.4.1)29, which leverages reference                     cervical cancer. J. Natl Cancer Inst. 103, 368–383 (2011).
+
+COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio                                                                     9
+ARTICLE                                                                            COMMUNICATIONS BIOLOGY | https://doi.org/10.1038/s42003-022-04142-w
+
+
+4.    Moody, C. A. & Laimins, L. A. Human papillomavirus oncoproteins: pathways            33. Wang, R. et al. Single-cell dissection of intratumoral heterogeneity and lineage
+      to transformation. Nat. Rev. Cancer 10, 550–560 (2010).                                  diversity in metastatic gastric adenocarcinoma. Nat. Med. 27, 141–151 (2021).
+5.    Stryker, Z. I., Rajabi, M., Davis, P. J. & Mousa, S. A. Evaluation of angiogenesis   34. Trapnell, C. et al. The dynamics and regulators of cell fate decisions are
+      assays. Biomedicines 7, 37 (2019).                                                       revealed by pseudotemporal ordering of single cells. Nat. Biotechnol. 32,
+6.    Minion, L. E. & Tewari, K. S. Cervical cancer - state of the science: from               381–386 (2014).
+      angiogenesis blockade to checkpoint inhibition. Gynecol. Oncol. 148, 609–621         35. Yu, G., Wang, L. G., Han, Y. & He, Q. Y. clusterProﬁler: an R package for
+      (2018).                                                                                  comparing biological themes among gene clusters. OMICS 16, 284–287
+7.    Cancer Genome Atlas Research, N. et al. Integrated genomic and molecular                 (2012).
+      characterization of cervical cancer. Nature 543, 378–384 (2017).                     36. Aibar, S. et al. SCENIC: single-cell regulatory network inference and
+8.    Zhu, X. et al. Subtyping of human papillomavirus-positive cervical cancers               clustering. Nat. Methods 14, 1083–1086 (2017).
+      based on the expression proﬁles of 50 genes. Front. Immunol. 13, 801639              37. Van de Sande, B. et al. A scalable SCENIC workﬂow for single-cell gene
+      (2022).                                                                                  regulatory network analysis. Nat. Protoc. 15, 2247–2276 (2020).
+9.    Wang, X., Xu, C. & Sun, H. DNA damage repair-related genes signature for             38. Moerman, T. et al. GRNBoost2 and Arboreto: efﬁcient and scalable inference
+      immune inﬁltration and outcome in cervical cancer. Front. Genet. 13, 733164              of gene regulatory networks. Bioinformatics 35, 2159–2161 (2019).
+      (2022).                                                                              39. Imrichova, H., Hulselmans, G., Atak, Z. K., Potier, D. & Aerts, S. i-cisTarget
+10.   de Geus, V. et al. Identifying molecular changes in early cervical cancer                2015 update: generalized cis-regulatory enrichment analysis in human, mouse
+      samples of patients that developed metastasis. Front. Oncol. 11, 715077 (2021).          and ﬂy. Nucleic Acids Res. 43, W57–W64 (2015).
+11.   Wang, S. et al. SERPINB3 (SCCA1) inhibits cathepsin L and lysoptosis,
+      protecting cervical cancer cells from chemoradiation. Commun. Biol. 5, 46
+      (2022).                                                                              Acknowledgements
+12.   Li, C., Guo, L., Li, S. & Hua, K. Single-cell transcriptomics reveals the            This study was supported by the National Natural Science Foundation of China
+      landscape of intra-tumoral heterogeneity and transcriptional activities of ECs       (82173188), the Clinical Research Plan of SHDC (SHDC2020CR1045B and
+      in CC. Mol. Ther. Nucleic Acids 24, 682–694 (2021).                                  SHDC2020CR6009), the Shanghai Municipal Health Commission (20194Y0085), the
+13.   Zhang, Y. & Liu, Z. STAT1 in cancer: friend or foe? Discov. Med. 24, 19–29           Shanghai “Rising Stars of Medical Tale 2nt” Youth Development Program
+      (2017).                                                                              (SHWSRS2020087) and Shanghai General Hospital Startup Funding (02.06.01.20.06).
+14.   Adamkova, L., Souckova, K. & Kovarik, J. Transcription protein STAT1:
+      biology and relation to cancer. Folia Biol. 53, 1–6 (2007).                          Author contributions
+15.   Zhang, X., Li, X., Tan, F., Yu, N. & Pei, H. STAT1 inhibits MiR-181a                 K.H. and S.L. conceived and designed this project. C.L., L.G., D.L., and S.Y. collected
+      expression to suppress colorectal cancer cell proliferation through PTEN/Akt.        clinical samples and performed scRNA-seq library construction. C.L., H.W., and S.L.
+      J. Cell. Biochem. 118, 3435–3443 (2017).                                             performed data analysis and visualization. S.L., C.L., and K.H. wrote the manuscript with
+16.   Hanahan, D. Hallmarks of cancer: new dimensions. Cancer Discov. 12, 31–46            comments from all the other authors. All authors reviewed the manuscript and con-
+      (2022).                                                                              sented for publication.
+17.   Hu, Z. et al. The repertoire of serous ovarian cancer non-genetic heterogeneity
+      revealed by single-cell sequencing of normal fallopian tube epithelial cells.
+      Cancer Cell 37, 226–242.e227 (2020).                                                 Competing interests
+18.   Ma, L. et al. Tumor cell biodiversity drives microenvironmental                      The authors declare no competing interests.
+      reprogramming in liver cancer. Cancer Cell 36, 418–430.e416 (2019).
+19.   Jackson, H. W. et al. The single-cell pathology landscape of breast cancer.
+      Nature 578, 615–620 (2020).
+                                                                                           Additional information
+                                                                                           Supplementary information The online version contains supplementary material
+20.   Brabletz, T., Kalluri, R., Nieto, M. A. & Weinberg, R. A. EMT in cancer. Nat.
+                                                                                           available at https://doi.org/10.1038/s42003-022-04142-w.
+      Rev. Cancer 18, 128–134 (2018).
+21.   Hapke, R. Y. & Haake, S. M. Hypoxia-induced epithelial to mesenchymal
+                                                                                           Correspondence and requests for materials should be addressed to Shengli Li or Keqin
+      transition in cancer. Cancer Lett. 487, 10–20 (2020).
+                                                                                           Hua.
+22.   Chen, X. J. et al. Hypoxia-induced ZEB1 promotes cervical cancer progression
+      via CCL8-dependent tumour-associated macrophage recruitment. Cell Death
+                                                                                           Peer review information Communications Biology thanks Twana Alkasalias and the
+      Dis. 10, 508 (2019).
+                                                                                           other, anonymous, reviewer(s) for their contribution to the peer review of this work.
+23.   Zhao, J. et al. Single cell RNA-seq reveals the landscape of tumor and
+                                                                                           Primary Handling Editors: Margareta Wilhelm and Christina Karlsson Rosenthal.
+      inﬁltrating immune cells in nasopharyngeal carcinoma. Cancer Lett. 477,
+      131–143 (2020).
+                                                                                           Reprints and permission information is available at http://www.nature.com/reprints
+24.   Liu, Y. et al. Tumour heterogeneity and intercellular networks of
+      nasopharyngeal carcinoma at single cell resolution. Nat. Commun. 12, 741             Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in
+      (2021).                                                                              published maps and institutional afﬁliations.
+25.   Qin, S. et al. Novel immune checkpoint targets: moving beyond PD-1 and
+      CTLA-4. Mol. Cancer 18, 155 (2019).
+26.   Zheng, G. X. et al. Massively parallel digital transcriptional proﬁling of single
+      cells. Nat. Commun. 8, 14049 (2017).                                                                   Open Access This article is licensed under a Creative Commons
+27.   Hao, Y. et al. Integrated analysis of multimodal single-cell data. Cell 184,                           Attribution 4.0 International License, which permits use, sharing,
+      3573–3587.e3529 (2021).                                                              adaptation, distribution and reproduction in any medium or format, as long as you give
+28.   Wolock, S. L., Lopez, R. & Klein, A. M. Scrublet: computational identiﬁcation        appropriate credit to the original author(s) and the source, provide a link to the Creative
+      of cell doublets in single-cell transcriptomic data. Cell Syst. 8, 281–291.e289      Commons license, and indicate if changes were made. The images or other third party
+      (2019).                                                                              material in this article are included in the article’s Creative Commons license, unless
+29.   Aran, D. et al. Reference-based analysis of lung single-cell sequencing reveals a    indicated otherwise in a credit line to the material. If material is not included in the
+      transitional proﬁbrotic macrophage. Nat. Immunol. 20, 163–172 (2019).                article’s Creative Commons license and your intended use is not permitted by statutory
+30.   Zhang, X. et al. CellMarker: a manually curated resource of cell markers in          regulation or exceeds the permitted use, you will need to obtain permission directly from
+      human and mouse. Nucleic Acids Res. 47, D721–D728 (2019).                            the copyright holder. To view a copy of this license, visit http://creativecommons.org/
+31.   Yao, T. et al. Cervical cancer stem cells. Cell Prolif. 48, 611–625 (2015).          licenses/by/4.0/.
+32.   Patterson, A. L. et al. Putative human myometrial and ﬁbroid stem-like cells
+      have mesenchymal stem cell and endometrial stromal cell properties. Hum.
+      Reprod. 35, 44–57 (2020).                                                            © The Author(s) 2022
+
+
+
+
+10                               COMMUNICATIONS BIOLOGY | (2022)5:1208 | https://doi.org/10.1038/s42003-022-04142-w | www.nature.com/commsbio
+

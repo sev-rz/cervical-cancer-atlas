@@ -1,0 +1,961 @@
+Journal of Medical Virology
+
+
+
+
+    RESEARCH ARTICLE
+
+
+
+Tumor Core‐Edge Divergence in T‐Cell Exhaustion and
+Clonal Expansion in HPV‐Related Cervical Squamous Cell
+Carcinoma Unveiled by Simultaneous Single‐Cell RNA
+and TCR Sequencing
+Tianyu Lei1 | Fuhao Wang2 | Shuomin Zhang3 | Liang Zhang1 | Hongfu Wei1 | Yixuan Li1 | Qingyu Huang1 | Xiang Liu4 |
+Liangbin Xia5 | Cong Wang6 | Chao Liu2 | Qinyong Hu1
+1
+ Department of Oncology, Renmin Hospital of Wuhan University, Wuhan, China | 2Department of Radiation Oncology, Shandong Cancer Hospital and
+Institute, Shandong First Medical University and Shandong Academy of Medical Sciences, Jinan, China | 3Department of General Surgery, Chinese PLA
+General Hospital, Beijing, China | 4Department of Radiation Oncology, The Affiliated Cancer Hospital of Gannan Medical University, Ganzhou Institute and
+Hospital, Jiangxi, China | 5Department of Gynecology, Renmin Hospital of Wuhan University, Wuhan, China | 6Department of Gynecologic Oncology,
+Shandong Cancer Hospital and Institute, Shandong First Medical University and Shandong Academy of Medical Sciences, Jinan, China
+
+
+Correspondence: Cong Wang (wangcongsdu@163.com) | Chao Liu (charles.liu@whu.edu.cn) | Qinyong Hu (rm001223@whu.edu.cn)
+
+Received: 5 November 2025 | Revised: 19 March 2026 | Accepted: 30 March 2026
+
+Funding: National Natural Science Foundation of China, Grant/Award Numbers: 82573442, 82403773; China Postdoctoral Science Foundation,
+Grant/Award Numbers: 2025T180600, 2024M760140; Postdoctoral Fellowship Program of CPSF, Grant/Award Number: GZB20230041
+
+Keywords: cervical squamous cell carcinoma | scRNA‐seq | spatial heterogeneity | T cell exhaustion | TCR clonality
+
+
+    ABSTRACT
+    Tumor spatial architecture significantly influences immune responses, but the impact of regional variations on T cell exhaustion and
+    clonality in human papillomavirus (HPV)‐related cervical squamous cell carcinoma (CESC) remains poorly understood. Using single‐
+    cell RNA sequencing (scRNA‐seq, n = 13) and TCR sequencing (scTCR‐seq, n = 9), this study profiled T cells from paired tumor core
+    and edge samples of patients with CESC. This was supplemented by bulk RNA‐seq data (n = 41), TCGA datasets from three cancer
+    types (CESC, head and neck squamous cell carcinoma, and lung squamous cell carcinoma), and scRNA‐seq data from colorectal
+    cancer for broader validation. We found that CD8+ T cells, natural killer T (NKT) cells, and γδ T cells in the tumor core exhibited
+    higher inhibitory and cytotoxicity scores, while CD4+ T cells showed increased regulatory T (Treg) and cytotoxic features in the tumor
+    core. Bulk RNA‐seq data confirmed elevated inhibitory and cytotoxic scores in the tumor core relative to the edge. Additionally, four
+    subsets of exhausted CD8+ T cells (CD8+ Tex) were identified, including a stress‐associated subset characterized by heat shock protein
+    (HSP) family gene expression, which was validated by immunofluorescence and inversely correlated with survival in patients with
+    CESC undergoing radiotherapy. TCR analysis revealed clonal expansion and reduced clonal diversity in the tumor core. Notably,
+    CD8+ Teff‐CD160 cells displayed substantial clonal sharing across regions and were associated with a favorable prognosis. Overall, our
+    findings highlight distinct T cell states between the tumor core and edge in HPV‐related CESC, offering insights into prognostic
+    biomarkers and potential therapeutic targets.
+
+
+Abbreviations: Bulk RNA sequencing, bulk RNA‐seq; CD4+ Tn, naïve CD4+ T; CD8+ Teff, effector CD8+ T; CD4+ Tcm, CD4+ central memory T; CD8+ Tex, exhausted
+CD8+ T; CESC, cervical squamous cell carcinoma; DEGs, differentially expressed genes; GO, Gene Ontological; GSVA, Gene Set Variation Analysis; HNSCC, head and
+neck squamous cell carcinoma; HPV, human papillomavirus; HSP, heat shock protein; HTO, hashtag oligonucleotide; IF, immunofluorescence; IFN, interferon; KEGG,
+Kyoto Encyclopedia of Genes and Genomes; NKT, natural killer T; scRNA‐seq, single‐cell RNA sequencing; scTCR‐seq, single‐cell T cell receptor sequencing; TCGA, The
+Cancer Genome Atlas; Treg, regulatory T cells.
+Tianyu Lei, Fuhao Wang, and Shuomin Zhang contributed equally to this work.
+
+
+
+© 2026 Wiley Periodicals LLC.
+
+
+
+Journal of Medical Virology, 2026; 98:e70912                                                                                                              1 of 18
+https://doi.org/10.1002/jmv.70912
+                                                                                                                                              10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+1 | Introduction                                                      between these regions were identified, revealing that T cells in
+                                                                      the tumor core exhibited a more exhausted phenotype with
+Cervical cancer is the fourth leading cause of both incidence
+                                                                      greater clonal expansions, while those in the tumor edge dis-
+and mortality among women worldwide [1]. The development
+                                                                      played a more naïve phenotype with higher clonal diversity. A
+of cervical squamous cell carcinoma (CESC) is predominantly
+                                                                      subset of CD8+ Tex cells was associated with poorer survival in
+driven by persistent infection with high‐risk human papillo-
+                                                                      patients with CESC receiving radiotherapy, while CD8+ Teff‐
+mavirus (HPV) subtypes, which is attributable to the majority of
+                                                                      CD160 cells, with a unique large‐clonal phenotype, correlated
+cases [2]. Accordingly, public HPV vaccination programs are
+                                                                      with better survival outcomes. Finally, this study identified a
+expected to markedly reduce the future cervical cancer inci-
+                                                                      population of natural killer T (NKT) cells that also exhibited an
+dence and mortality [3–5]. However, because vaccine coverage
+                                                                      exhausted phenotype in the tumor core, potentially serving as a
+remains incomplete and many women are currently
+                                                                      predictive marker and therapeutic target in CESC. Collectively,
+unvaccinated or already infected, CESC, particularly locally
+                                                                      these findings delineate the spatial T cell heterogeneity in HPV‐
+advanced cases requiring radiotherapy, will continue to impose
+                                                                      related CESC and highlight potential targets to enhance treat-
+a substantial clinical burden [6]. Treatment for CESC has tra-
+                                                                      ment efficacy.
+ditionally relied on surgery, chemotherapy, and radiotherapy,
+while immune checkpoint inhibitors, targeted therapies, and
+antigen‐specific immunotherapies have recently garnered
+attention [2, 7]. Despite these advancements, most patients with      2 | Materials and Methods
+locally advanced cervical cancer experience recurrence within         2.1 | Sample Collection
+2 years following complete treatment, and the prognosis for
+recurrent or metastatic cases remains poor due to the limited         This study was approved by the Ethical Committees of Renmin
+efficacy and options of available treatments [8]. A major             Hospital, Wuhan University (WDRY2022‐K238), and Shandong
+obstacle to improving outcomes lies in the insufficient under-        Cancer Hospital and Institute (SDTHEC201906009). Paired
+standing of the mechanisms driving CESC progression, partic-          multi‐regional biopsies were collected from the same surgical
+ularly the role of T cell heterogeneity. This highlights the need     specimen. The tumor core was defined as tissue sampled from
+to explore T cell diversity in CESC to identify biomarkers that       the central tumor mass on the endocervical side, away from the
+facilitate patient stratification and enable personalized therapy.    tumor‐normal interface, whereas the tumor edge was defined as
+                                                                      tissue obtained from the peripheral invasive margin on the
+Our previous work identified key T cell subsets, such as Th17 and
+                                                                      ectocervical side adjacent to the tumor‐normal interface. The
+TNFRSF9high Treg, associated with the progression of CESC
+                                                                      two sampling sites were spatially separated by > 1 cm. All
+through single‐cell RNA sequencing (scRNA‐seq) of normal, high‐
+                                                                      specimens were obtained intraoperatively by the attending
+grade squamous intraepithelial lesion, early CESC, and advanced
+                                                                      surgeon and processed separately to avoid cross‐contamination.
+CESC samples [9] Additionally, CESC samples before and after
+                                                                      Regional identity and tumor content were independently con-
+chemoradiotherapy were analyzed, revealing an increase in CD4+
+                                                                      firmed by at least two experienced pathologists based on H&E
+naïve T (CD4+ Tn) cells and a decrease in exhausted CD8+ T
+                                                                      and immunohistochemistry, and representative images were
+(CD8+ Tex) cells following treatment [10]. Another study on cer-
+                                                                      provided to document minimal admixture between regions. A
+vical cancer highlighted the transcriptomic and T cell receptor
+                                                                      total of 51 HPV‐related CESC tumor and normal cervical sam-
+(TCR) characteristics of T cells in both CESC and cervical ade-
+                                                                      ples were collected, with 13 undergoing single‐cell sequencing
+nocarcinoma, demonstrating that T cells within the tumor
+                                                                      (tumor core, n = 4; tumor edge, n = 5; normal, n = 4) and 38
+microenvironment exhibit an immunosuppressive state [11].
+                                                                      undergoing bulk RNA‐seq, consisting of 19 patient‐matched
+Moreover, Cao's study found that CD8+ T cells in CESC display a
+                                                                      tumor core–edge pairs (tumor core, n = 19; tumor edge, n = 19).
+cytotoxic‐exhausted phenotype with local expansion. Cytotoxic
+                                                                      Of the single‐cell sequencing samples, all nine tumor samples
+large‐clone T cells within this subset expressed higher levels of
+                                                                      were subjected to both scRNA‐seq and scTCR‐seq, while the
+cytotoxic and chemokine genes, which are crucial for the anti-
+                                                                      four normal cervical samples were analyzed by scRNA‐seq only.
+tumor immune response, suggesting potential strategies to en-
+                                                                      Notably, the scRNA‐seq data of NC1, NC2, and NC3 have been
+hance treatment efficacy and reduce recurrence. In other tumors,
+                                                                      published in our previous study [9], and the scRNA‐seq data of
+Wang et al. analyzed T cell subpopulations in the tumor core of
+                                                                      NC4 have also been published in another study [14]. None of
+lung adenocarcinoma, focusing particularly on CD4+ Tn and
+                                                                      the patients had received any treatment prior to enrollment,
+CD8+ Tex cells. These cells exhibited high levels of immune
+                                                                      and all provided written informed consent. Biopsies were col-
+checkpoint molecules and a downregulation of T cell activity in
+                                                                      lected by a surgeon, including multi‐regional tumor biopsies
+the tumor core through scRNA‐seq [12]. Another lung cancer
+                                                                      from the tumor core and tumor edge (adjacent to the tumor‐
+study found that tumor core samples contained more cancer cells
+                                                                      normal interface), when available. Four normal cervical tissue
+and were more hypoxic than edge samples [13]. This study also
+                                                                      samples were obtained from the ectocervix of patients with
+identified that a CD8+ T‐cell cluster (cluster 8), characterized by
+                                                                      endometrial cancer during surgery.
+high granzyme, IFN, and LAG3 expression, increased in hypoxic
+tumors, with markers of this subset positively correlated with
+tumor mutational load [13]. However, due to the limited research
+on spatial heterogeneity in CESC, the role and characteristics of T   2.2 | Sample Processing and scRNA‐Seq/
+cells in the tumor core and edge remain unclear.                      scTCR‐Seq
+In this study, single‐cell transcriptomic and TCR profiling of T      Fresh tissue samples were immediately immersed in MACS
+cells from paired tumor core and edge regions of patients with        Tissue Storage Solution (Miltenyi Biotec) and transported to the
+HPV‐related CESC were conducted. Distinct T cell states               laboratory in a refrigerated container for single‐cell suspension
+
+2 of 18                                                                                                   Journal of Medical Virology, 2026
+                                                                                                                                             10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+generation. Tumor tissues were digested separately following         using the “FindIntegrationAnchors” function. Using these an-
+established protocols [15]. After centrifugation (400 g for 5 min)   chors, a batch‐corrected expression matrix for all cells was
+and removal of the cell supernatant, cells were resuspended in       generated with the “IntegrateData” function.
+cell staining buffer (BioLegend) and incubated with an Fc            In addition, SCTransform‐based normalization and integration
+receptor blocking solution (Cat# 422301, BioLegend) for 10 min.      were performed as an independent assessment of residual
+Cells from distinct tumor regions were separately labeled with       technical effects related to library chemistry. Each dataset was
+hashtag antibodies (Supporting Information Table S1) (30 min,        normalized using SCTransform, followed by feature selection,
+4°C), followed by incubation with BV421‐conjugated anti‐             anchor identification, and data integration with normal-
+human CD45 (BD, Cat#563879) and BV605‐conjugated anti‐               ization.method = “SCT.” The SCTransform‐integrated data
+human CD3 (BioLegend, Cat# 317322) for 15 min at 4°C in the          were used to evaluate whether cells segregated by sample or
+dark. Cells were then washed with staining buffer, resuspended       library chemistry in low‐dimensional space and to assess the
+in 100 μL PBS containing 1% BSA, and treated with 5 μL 7‐AAD         association between chemistry and major principal components
+Viability Staining Solution (eBioscience). Live CD45+CD3+ T          or signature scores.
+cells were sorted using a BD FACSAria III (BD) and processed
+with the Chromium Single Cell 5′ mRNA kit with TCR library
+(10× Genomics, Pleasanton, CA, USA) according to the man-
+                                                                     2.6 | Dimension Reduction and Clustering
+ufacturer's protocol. For normal cervical squamous tissue
+samples, cells were resuspended in 100 μL PBS containing 1%          Normalization and subsequent analysis of the single‐cell RNA
+BSA, treated with 5 μL 7‐AAD Viability Staining Solution             data were conducted using the Seurat R package (version 4.0.6).
+(eBioscience), and sorted using a BD FACSAria III. These cells       First, a logarithmic transformation was applied to the UMI
+were then processed with the Single‐Cell 3′ Library Kit v3 (10×      count matrix. Highly variable genes were identified using the
+Genomics), following the manufacturer's instructions for single‐     “FindVariableFeatures” function and were used for Principal
+cell transcriptome amplification and library preparation. The        Component Analysis (PCA) to reduce dimensionality. To visu-
+libraries were sequenced on the Illumina NovaSeq. 6000 plat-         alize the cells, Uniform Manifold Approximation and Projection
+form (Illumina, San Diego, USA).                                     (UMAP) was applied in 2D space. Clusters were identified using
+                                                                     the “FindClusters” function based on graph‐based clustering,
+                                                                     and the clusters were annotated according to the expression of
+2.3 | Processing of Raw scRNA‐Seq Data                               canonical cell‐type‐specific markers.
+
+FASTQ files containing distinct hashtag oligonucleotide (HTO)
+barcodes were pooled and processed as per the manufacturer's
+protocols. Raw reads were aligned to the GRCh38 reference            2.7 | Differential Expression Analysis
+genome, and both gene expression and HTO counts were                 Differentially expressed genes (DEGs) between clusters were iden-
+quantified using CellRanger (Supporting Information Table S2).       tified using nonparametric Wilcoxon rank‐sum tests. Genes with an
+TCR repertoires were reconstructed with the “vdj” pipeline of        adjusted p < 0.01 and an absolute log2 fold change (|log2FC | ) ≥ 0.5
+CellRanger.                                                          were considered significantly differentially expressed.
+
+
+2.4 | Quality Control                                                2.8 | Gene Regulatory Network Inference
+A total of 13 scRNA‐seq samples were generated and underwent         Transcription factor activity and regulatory networks were inferred
+multiple quality control steps. First, tumor tissue samples were     using pySCENIC. The workflow included co‐expression module
+demultiplexed into individual datasets based on their HTO bar-       detection (GRNBoost2), motif enrichment analysis (cisTarget), and
+codes. HTO counts were normalized using the “NormalizeData”          regulon activity scoring (AUCell). The resulting regulons were used
+function with the “CLR” method in the Seurat package (version        for downstream cell‐type‐specific regulatory analysis.
+4.0.6, implemented in R), and each cell was assigned to its sample
+of origin. Singlets were identified using the “HTODemux” function
+following the Seurat tutorial (https://satijalab.org/) and were
+                                                                     2.9 | Trajectory Analysis
+retained for downstream analysis. Cells expressing between 600
+and 6000 genes, with no more than 20 000 unique molecular            Pseudotime trajectories were constructed using Monocle 2
+identifiers (UMIs), and fewer than 10% of UMIs derived from          software (version 2.20.0) [17], following the methodologies de-
+mitochondrial genes, were kept. Additionally, genes expressed in     tailed in the official documentation (http://coletrapnell-lab.
+fewer than three cells were excluded from further analysis.          github.io/monocle-release). DEGs exhibiting significant tem-
+                                                                     poral dynamics along the pseudotime axis were identified and
+                                                                     visualized through a heatmap generated using the “plot_pseu-
+2.5 | Multiple Dataset Integration                                   dotime_heatmap” function in Monocle 2.
+
+The 13 samples were integrated using a method implemented in
+Seurat 4.0.6 [16], as outlined in the Seurat documentation
+                                                                     2.10 | Slingshot
+(https://satijalab.org/seurat/articles/integration_introduction.
+html). Initially, 2000 highly variable genes were identified.        Trajectory inference was conducted using Slingshot (v2.8.0) to
+Integration “anchors” were then determined between datasets          reconstruct putative developmental lineages and estimate
+
+Journal of Medical Virology, 2026                                                                                                 3 of 18
+                                                                                                                                             10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+pseudotemporal progression. Lineage structures were inferred         depth. Unless otherwise stated, results were consistent between
+in reduced‐dimensional space based on UMAP embeddings,               AddModuleScore and UCell and are reported using Ad-
+where clusters were connected using a minimum spanning tree          dModuleScore for primary analyses. For gene‐level differential
+constructed from cluster centroids. Smooth principal curves          expression, effect sizes are reported as log2FC. For gene ex-
+were subsequently fitted along the inferred lineages to model        pression visualizations, values represent log‐normalized ex-
+continuous cellular transitions. Initial states were defined ac-     pression unless otherwise stated. For module/signature‐
+cording to the expression of established progenitor‐associated       based comparisons, effect sizes are reported as Δscore
+markers, while terminal states were determined from cluster          (score_core − score_edge; unitless), defined as the difference in
+annotations. For trajectories exhibiting branching patterns, cells   the mean or median module score between groups at the cho-
+were assigned pseudotime values together with lineage‐specific       sen aggregation level (see below).
+weights to quantify their position along each branch. All
+analyses were performed in R using the slingshot package.
+                                                                     2.14 | Pseudo‐Bulk Differential Analysis
+                                                                     To address potential cell‐level pseudoreplication, all inferential
+2.11 | Monocle 3
+                                                                     analyses of module/pathway activity were performed at the
+Trajectory analysis was also performed using Monocle 3 (v1.3.4)      level of biological replicates rather than individual cells. Spe-
+to infer cellular differentiation dynamics. Following normal-        cifically, cells belonging to the same patient‐region (core vs.
+ization and UMAP‐based dimensionality reduction, a principal         edge)‐cell type combination were aggregated by calculating the
+graph was learned using the learn_graph function to capture          mean (alternatively median, when indicated) module/pathway
+the global and branching structure of cell state transitions. Root   activity score, yielding one patient‐level aggregated value per
+nodes were designated based on known lineage marker ex-              patient‐region per cell type and per signature. Only patients
+pression. Pseudotime ordering of cells was obtained using the        with matched tumor core and edge samples were included in
+order_cells function, enabling the identification of genes whose     paired analyses to preserve the within‐patient design. Differ-
+expression varied along the inferred trajectories. Genes showing     ential comparisons between tumor core and edge were then
+significant pseudotime‐associated expression changes were            conducted on these aggregated values using linear models im-
+detected using the graph_test function, with spatial auto-           plemented in limma (v3.58.1), explicitly accounting for both
+correlation assessed by Moran's I statistic.                         regional effects and patient‐specific factors to control inter‐
+                                                                     patient variability (e.g., design including region and
+                                                                     patient terms). Effect sizes were reported as Δscore
+2.12 | Gene Functional Annotation Analysis                           (score_core − score_edge; unitless) with 95% confidence inter-
+                                                                     vals, and statistical significance was assessed using moderated
+The biological roles of DEGs were investigated using the             t‐statistics with empirical Bayes shrinkage. Resulting p‐values
+ClusterProfiler package (v4.0.5) in R [18] for GO term enrich-       were adjusted for multiple testing using the Benjamini–
+ment and Kyoto Encyclopedia of Genes and Genomes (KEGG)              Hochberg FDR procedure (FDR < 0.05). For visualization,
+pathway analysis. These analyses were performed with the             individual pseudo‐bulk data points for each patient‐region
+package's default settings to identify enriched functional cate-     combination were plotted to reflect inter‐patient heterogeneity.
+gories and pathways.
+                                                                     For gene‐level comparisons, pseudobulk profiles were gener-
+                                                                     ated by summing raw counts across cells within each patient‐
+                                                                     region‐cell type combination, yielding one count profile per
+2.13 | Defining Feature Scores
+                                                                     biological replicate. Differential expression between tumor core
+Four sets of feature genes were identified based on previous         and edge was then assessed under paired designs using count‐
+studies [19, 20], representing distinct T cell‐related signatures.   based or voom‐based frameworks, with patient included as a
+These included four genes associated with naïve T cells (CCR7,       blocking factor where appropriate. Gene‐level effect sizes are
+TCF7, LEF1, and SELL), 12 genes linked to cytotoxic T cells          reported as log2FC.
+(PRF1, IFNG, NKG7, GNLY, GZMA, GZMB, GZMH, KLRK1,                    For selected descriptive sample‐level visualizations, group dif-
+KLRB1, KLRD1, CTSW, and CST7), five genes with inhibitory            ferences shown directly in the plots were annotated using two‐
+functions (PDCD1, TIGIT, LAG3, HAVCR2, and CTLA4), and               sided Wilcoxon tests on sample‐level aggregated scores or
+three genes associated with Treg cells (FOXP3, IL2RA, and            transformed expression values, as specified in the correspond-
+IKZF2) (Supporting Information Table S3). Using the Ad-              ing figure legends.
+dModuleScore function in Seurat or the UCell algorithm im-
+plemented in R, module scores or UCell scores were calculated
+to quantify the activity of predefined gene sets [20, 21]. For
+                                                                     2.15 | Gene Set Enrichment Analysis (GSEA)
+AddModuleScore, scores were calculated on log‐normalized
+expression values (log1p of library‐size‐normalized counts)          Fast pre‐ranked GSEA was performed using the fgsea R package
+using the default binning strategy, where the score is defined as    (v1.24.0). Gene sets were obtained from MSigDB (v7.5.1)
+the average expression of genes in the target set minus the          (including C5: GO Biological Process when specified). Differ-
+average expression of matched control genes sampled from the         ential expression statistics were derived either from cell‐level
+same expression bins. For UCell, scores were computed based          comparisons or from per‐patient pseudobulk analyses to avoid
+on within‐cell gene expression ranks and area‐under‐the‐curve        pseudoreplication. For the per‐patient framework, raw UMI
+statistics, which are less sensitive to differences in sequencing    counts were summed within each patient × region (core/edge)
+
+4 of 18                                                                                                  Journal of Medical Virology, 2026
+                                                                                                                                               10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+to generate pseudobulk profiles. Differential expression was             (core/edge) labels were shuffled within each patient while
+performed using voom‐limma with a paired design                          preserving the observed clonotype assignments and sample si-
+(~ patient + condition) implemented in edgeR (v3.40.2) and               zes; for transition, cluster labels were shuffled within each
+limma (v3.58.1). The region contrast was defined as C − E                patient under the same constraints. In each permutation,
+(baseline = E; coefficient = condC), and gene‐level effect sizes         STARTRAC indices were recomputed using Startrac.run, and
+were reported as log2 fold‐change (C − E) with BH‐adjusted               this procedure was repeated 1000 times to generate empirical
+FDR (adj.P.Val). GSEA was then run using fgseaMultilevel on              null distributions. Empirical p‐values were derived from the
+the MSigDB C5: GO: BP collection, with genes ranked by the               permutation‐based null distributions, and Benjamini–Hochberg
+moderated t‐statistic for the core–edge contrast (condC, C − E).         FDR was applied across all tests within each analysis. Given the
+Pathway effect sizes were reported as normalized enrichment              limited cohort size, we additionally performed a leave‐one‐
+scores (NES), and pathway‐level multiple testing correction was          patient‐out analysis to assess the robustness of the observed
+performed using Benjamini–Hochberg FDR (fgsea padj). Path-               cluster‐level migration/transition patterns. In each iteration, all
+ways with FDR < 0.05 were considered significantly enriched.             cells from one patient were excluded, STARTRAC indices
+Positive NES indicates enrichment in the tumor core, whereas             (particularly migr and tran) were recomputed on the remaining
+negative NES indicates enrichment in the tumor edge.                     patients, and the resulting cluster‐level indices were compared
+                                                                         with those obtained from the full dataset.
+
+2.16 | scTCR‐Seq Data Processing
+Raw scTCR‐seq reads were processed using the Cell Ranger                 2.17 | Bulk RNA‐Seq
+VDJ pipeline (10× Genomics) with reference‐guided alignment
+to the GRCh38 genome to reconstruct TCR sequences. Only                  Fresh tissue samples were washed thoroughly with pre‐chilled
+productive, full‐length CDR3 sequences were retained, and                PBS immediately after resection, blotted dry with lint‐free pa-
+each TCR sequence was linked to a unique cellular barcode.               per, placed into 1.5‐mL centrifuge tubes, snap‐frozen in liquid
+Cells with ambiguous or incomplete chain assignments were                nitrogen, and stored at −80°C for subsequent RNA extraction
+excluded. For cells with multiple candidate α‐β pairs, the pair          and sequencing. Total RNA was extracted and purified from
+with the highest UMI count was retained to ensure a single,              fresh frozen tissues using Life‐Trizol reagent according to the
+unambiguous pairing per cell. TCR sequencing data were ana-              manufacturer's protocol. RNA concentration was measured
+lyzed using Scirpy (v0.3, Python) [22]. TCR chains were paired           using the Qubit 4.0 Fluorometer (Thermo Scientific), and RNA
+using “ir.tl.chain_pairing.” Cells annotated as “No TCR,”                purity was assessed with a NanoDrop spectrophotometer. RNA
+“Orphan beta,” “Orphan alpha,” “Two full chains,” or “Multi-             integrity was evaluated using the Agilent 2100 Bioanalyzer
+chain” were excluded, whereas cells classified as “Single pair,”         (Agilent Technologies). Only RNA samples of sufficient quan-
+“Extra alpha,” or “Extra beta” were retained for downstream              tity and quality were used for transcriptome library preparation.
+analyses.                                                                For library construction, 500 ng of total RNA per sample was
+                                                                         used as input. cDNA synthesis, end‐repair, A‐base addition, and
+Primary clonotype definition (used for all clone counting and            ligation of the Illumina index adapters were performed using
+expansion metrics): clonotypes were defined based on exact               the Hieff NGS Ultima Dual‐mode mRNA Library Prep Kit for
+paired TCRαβ CDR3 nucleotide sequences, such that cells                  Illumina (Yeasen Biotechnology). Library quality was assessed
+carrying identical α‐β CDR3 nucleotide pairs were assigned to            using the Qseq. 100 system to check product size and concen-
+the same clonotype. Clonal expansion was defined as clono-               tration. Qualified libraries were sequenced on the DNBSEQ‐T7
+types with ≥ 2 cells, and clonotypes were further categorized as         platform (Geneplus), generating 150 bp paired‐end reads. For
+single (1 cell), small (2–9 cells), or large (≥ 10 cells). Similarity‐   bulk RNA‐seq analyses, only patient‐matched tumor core–edge
+based clonotype clustering (exploratory only): to assess reper-          pairs were included. Unpaired samples resulting from quality
+toire relatedness/convergence, we additionally constructed a             control exclusion were removed prior to statistical analysis.
+TCR similarity graph based on amino acid‐level CDR3 simi-                TPM‐normalized expression values were used for visualization
+larity using “ir.pp.tcr_neighbors” and identified clonotype              and comparison.
+clusters using “ir.tl.define_clonotype_clusters.” Importantly,
+these similarity‐based clusters were used only for exploratory
+repertoire similarity analyses and were not combined with the
+exact αβ nucleotide clonotypes for clone‐size counting, thereby          2.18 | Single‐Sample Gene Set Enrichment
+avoiding double counting. Repertoire overlap across clusters             Analysis (ssGSEA)
+was assessed using “ir.tl.repertoire_overlap” by computing a             For each signature (CD8+ Tex‐HSP, NKT, γδ T, and CD8+ Teff‐
+Jaccard distance matrix followed by hierarchical clustering, and         CD160), sample‐level enrichment scores were computed using
+the distance matrix was visualized as a heatmap with clusters            single‐sample GSEA (ssGSEA) implemented in the GSVA R
+reordered according to the dendrogram structure [23]. To                 package (v1.40.1). Gene expression matrices were transformed
+quantify clonal expansion and repertoire diversity, STARTRAC             to log2(TPM + 1) prior to scoring. ssGSEA computes an en-
+metrics were calculated using the R package Startrac (v0.1.0),           richment score for each gene set within each sample by rank‐
+with the STARTRAC‐expa index computed using the “Star-                   transforming genes per sample and evaluating whether the
+trac.run” function.                                                      genes in the signature are coordinately enriched at the top (or
+To assess whether the observed STARTRAC migration and                    bottom) of the ranked list, yielding one continuous score per
+transition indices deviated from chance expectation, we per-             sample per signature. All signatures were unweighted (equal
+formed a permutation‐based calibration. For migration, region            weights for all genes). For each cohort, genes absent from the
+
+Journal of Medical Virology, 2026                                                                                                   5 of 18
+                                                                                                                                               10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+expression matrix were omitted from scoring; the final gene lists    gene‐level core–edge comparisons, pseudobulk profiles were
+used for each cohort are provided in Supporting Information          generated by summing raw counts across cells within each
+Table S4.                                                            patient‐region‐cell type combination, and differential expres-
+                                                                     sion was assessed using count‐based or voom‐based frameworks
+                                                                     with patient included as a blocking factor where appropriate;
+2.19 | The Cancer Genome Atlas (TCGA) Data                           gene‐level effect sizes are reported as log2FC. For GSEA, genes
+                                                                     were pre‐ranked by patient‐aware differential statistics and
+Clinical data and RNA‐seq gene expression profiles for patients      enrichment was summarized by NES with pathway‐level
+with CESC, HNSCC, and LUSC receiving radiotherapy were               Benjamini–Hochberg FDR (q values). For TCR/clonotype
+obtained from TCGA (Genomic Data Commons). Gene ex-                  analyses, clonotypes were defined by exact paired TCRαβ CDR3
+pression values were downloaded as HTSeq‐FPKM (or HTSeq‐             nucleotide sequences and diversity/expansion metrics were
+FPKM‐UQ) and converted to transcripts per million (TPM)              summarized per region and compared under paired settings
+using:                                                               where applicable. For bulk RNA‐seq gene‐set summaries, sig-
+                                                                     nature scores were calculated as the mean log2(TPM + 1) ex-
+          TPM_ i = (FPKM_ i / FPKM)                                  pression of predefined gene sets, and paired core–edge
+                  × 10ˆ6(performed within each sample)               differences were assessed using paired tests. For selected
+                                                                     descriptive sample‐level visualizations, exact p‐values displayed
+                                                                     in the figures were obtained using two‐sided Wilcoxon tests.
+For each gene signature, a signature score was calculated at the
+sample level (ssGSEA score as specified). Patients were              All statistical analyses were performed using R (version 4.1.0). The
+dichotomized into high and low groups based on the optimal           statistical methods for each analysis are provided with the results
+cutoff value of the signature score, determined by the surv_-        or detailed in the figure legends or Materials and Methods sections.
+cutpoint function within the survminer R package (v0.4.9). This      For bulk RNA‐seq comparisons between tumor core and edge,
+approach identifies the threshold that yields the maximum Log‐       analyses were restricted to patient‐matched pairs (n = 19 pairs).
+rank statistic to provide the most significant separation in sur-    Paired comparisons were performed using the paired Wilcoxon
+vival outcomes. Analyses were performed using the R packages         signed‐rank test, treating each patient as one biological replicate.
+survival (v3.2–11).                                                  p < 0.05 was considered statistically significant, unless otherwise
+                                                                     indicated. To ensure patient‐level inference, we did not treat indi-
+                                                                     vidual cells as independent biological replicates. Where applicable,
+                                                                     cell‐level comparisons were performed in an exploratory manner,
+2.20 | Immunofluorescent Labeling
+                                                                     and patient identity was accounted for by using either patient‐
+Formalin‐fixed paraffin‐embedded tumor tissues were subjected to     aggregated pseudobulk profiles (aggregating cells within each
+immunofluorescent labeling using the following primary anti-         patient and region for a given cell type) or mixed‐effects models,
+bodies (Supporting Information Table S1): anti‐CD8 (1:500,           including patient as a random effect when analyzing continuous
+ab245118, Abcam), anti‐PD‐1 (1:150, TA806806, Origene), anti‐        scores or binary cellular states. Because the number of paired
+HSP70 (1:3000, ab181606, Abcam), anti‐CD3 (1:250, ab243903,          multi‐regional specimens was limited, pseudobulk and mixed‐
+Abcam), anti‐CD56 (1:200, 99764, CST), anti‐GZMB (1:3000,            effects analyses were primarily used to evaluate the direction and
+ab255598, Abcam), and anti‐LAG3 (1:200, 15372, CST). Slides were     consistency of regional trends rather than to establish definitive
+washed with PBS 3 times and incubated with fluorescence‐labeled      significance. Key observations from the single‐cell discovery
+secondary antibodies (goat anti‐mouse HRP (1:400, PV‐6002,           analyses were further validated using independent paired bulk
+ZSGB‐BIO) or goat anti‐rabbit HRP (1:400, PV‐6001, ZSGB‐BIO))        RNA‐seq data, which provided adequate statistical power for
+for 1 h at room temperature (Supporting Information Table S1).       patient‐level confirmation.
+Following incubation, slides were washed 3 times in PBS and
+stained with DAPI for 15 min. Whole slide scans were acquired
+using a 3DHISTECH slide scanner (Pannoramic 250 Flash II).
+                                                                     3 | Results
+                                                                     3.1 | A Single‐Cell Transcription Profile of T Cells
+2.21 | Statistical Analysis                                          From Patients With CESC in Tumor Core and
+                                                                     Tumor Edge
+Overview of statistical frameworks. Unless otherwise stated, we
+avoided treating single cells as independent biological replicates   To investigate the T cell composition and heterogeneity between
+for inferential testing. For gene‐level differential expression,     tumor core and edge regions in patients with HPV‐related CESC,
+cluster markers were identified using Wilcoxon rank‐sum tests        scRNA‐seq and scTCR‐seq were performed on T cells isolated from
+as exploratory analyses, whereas core–edge comparisons em-           four tumor core and five tumor edge samples from three patients
+phasizing patient‐level inference were performed using paired        with CESC, along with scRNA‐seq data from T cells in four normal
+designs with patient‐aware frameworks. For module/signature          tissue samples (Supporting Information Figure S1A). After rigorous
+and pathway activity analyses, scores were first computed at the     quality control, data were obtained for 35 704 T cells from
+single‐cell level and then aggregated within each patient‐region‐    tumor tissues and 2607 T cells from normal tissues
+cell type combination to obtain one biological‐replicate value       (Figure 1A,B, Supporting Information Figure S1B–D). To assess
+per signature, followed by patient‐level statistical testing using   residual technical/sample effects and the robustness of our
+limma‐based linear models. Effect sizes for such analyses are        findings to normalization/integration choices, we reprocessed
+reported as Δscore (score_core − score_edge; unitless). For          the tumor‐only dataset using an SCTransform (SCT)‐based
+
+6 of 18                                                                                                    Journal of Medical Virology, 2026
+                                                                                                                                                      10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+
+FIGURE 1 | T cell landscape of tumor core and tumor edge in HPV‐related CESC. (A) Overview of the sample processing workflow and scRNA‐
+seq analysis of CESC samples from the tumor core (C group, n = 4) and tumor edge (E group, n = 5). (B) UMAP visualization of 14 T cell subsets,
+colored by cell type (upper panel) and sample group (lower panel); C, tumor core; E, tumor edge. (C) Violin plot depicting the expression of marker
+genes across defined T cell subsets. (D) Heatmap showing the average expression of the top 10 genes for each T cell subset, generated from scaled
+gene expression data. (E) Scenic analysis of T cell subsets. (F) Pie chart illustrating the distribution of T cell subsets in the C and E groups.
+
+
+Journal of Medical Virology, 2026                                                                                                          7 of 18
+10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+                                                                                                                                                                                                                                                                                                                                                Journal of Medical Virology, 2026
+                                                                                                                                                                                                                                                                                                               | Legend on next page.
+                                                                                                                                                                                                                                                                                                               FIGURE 2                         8 of 18
+                                                                                                                                                            10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+workflow as an independent assessment and quantified residual                  expressed genes (DEGs) analysis revealed upregulation of
+sample structure. We measured the median k‐nearest‐neighbor                    immune activation‐related genes, such as GZMK and NKG7, in
+(kNN) same‐sample fraction (k = 50) in low‐dimensional em-                     CD8+ T cells from the tumor core (Figure 2A). A comparison of
+beddings, where higher values indicate stronger sample‐driven                  cytotoxicity and exhaustion scores [19] between the tumor core
+clustering. In PCA space, substantial residual sample structure                and edge revealed higher scores in CD8+ T cells from the tumor
+remained under both the three‐step RNA workflow and SCT                        core (Figure 2B,C). These cells exhibited increased expression of
+normalization (median kNN same‐sample fraction ~0.38–0.44).                    cytotoxic markers (NKG7, CST7, CTSW, PRF1, and GZMB), as
+Importantly, Harmony integration consistently reduced this                     well as inhibitory genes (LAG3, CTLA4, TIGIT, HAVCR2, and
+residual structure to ~0.26 (dashed line indicates the expected                PDCD1; Figure 2B,C). Consistent with these findings, pathway
+value under ideal mixing), indicating that integration attenu-                 analysis showed enrichment of hypoxia and glycolysis pathways
+ated sample‐associated effects. The remaining sample structure                 in CD8+ T cells from the tumor core (Supporting Information
+likely reflects a combination of residual technical variation and              Figure S3A).
+biologically meaningful intra‐tumor heterogeneity across                       Similarly, CD4+ T cells in the tumor core exhibited upregula-
+regions/replicates (Supporting Information Figure S1E,F).                      tion of genes such as GZMA, alongside downregulation of SELL,
+Finally, four main T cell types were identified: CD4+ T (marked                CCR7, and KLF2 (Figure 2D). GO enrichment analysis revealed
+by CD3D and CD4), CD8+ T (marked by CD3D and CD8A),                            that CD4+ T cells in the tumor core were enriched in pathways
+NKT (marked by CD3D and FCGR3A), and γδ T cells (marked                        related to the positive regulation of leukocyte activation, lym-
+by CD3D and TRDC). Additionally, three CD4+ T cell subsets                     phocyte activation, T cell activation, and leukocyte cell–cell
+and nine CD8+ T cell subsets were identified through                           adhesion, while pathways associated with lymphocyte and T
+unsupervised clustering based on established marker gene ex-                   cell differentiation were suppressed (Figure 2E). Further eva-
+pression (Figure 1B–D, Supporting Information Figure S2A).                     luation of naïve, cytotoxicity, and regulatory T (Treg) scores
+Gene Ontology (GO) term analysis revealed distinct pathways                    showed a higher naïve T cell score at the tumor edge, whereas
+enriched in these 14 subclusters (Supporting Information Fig-                  both cytotoxicity and Treg scores were elevated in the tumor
+ure S2B). SCENIC analysis further identified several transcrip-                core (Figure 2F,G). Specifically, feature scores of naïve, cyto-
+tion factors associated with each T cell subset (Figure 1E). The               toxic, and inhibitory markers across three CD4+ T cell subsets
+distribution of these subclusters across normal, tumor core, and               revealed that the CD4+ Tn subset exhibited an elevated naïve
+tumor edge groups was also demonstrated (Figure 1F, Sup-                       score, with the highest levels detected within the tumor edge
+porting Information Figure S2C,D).                                             (Supporting Information Figure S3B). Both CD4+ Tn and CD4+
+                                                                               central memory T (CD4+ Tcm) cells showed higher cytotoxic
+                                                                               scores in the tumor core (Supporting Information Figure S3B).
+3.2 | The More Exhausted Phenotype of T Cells in
+                                                                               In contrast, Tregs exhibited a marked increase in inhibitory
+Tumor Core and the More Naïve State of T Cells in
+                                                                               scores, most pronounced in the tumor edge (Supporting Infor-
+Tumor Edge
+                                                                               mation Figure S3B). Additionally, metabolic heterogeneity
+To characterize the transcriptional features of CD8+ and CD4+                  between CD4+ T cells in the tumor core and edge was explored.
+T cells between the tumor core and edge, differentially                        In line with trends observed in CD8+ T cells, CD4+ T cells in the
+
+
+
+FIGURE 2 | Tumor core T cells exhibit an exhausted phenotype, while tumor edge T cells are more naïve. (A) Volcano plot highlighting DEGs in
+CD8+ T cells between the C and E groups, with red dots representing genes with an adjusted p < 0.01 and |log2FC | ≥ 0.5. (B) Violin plots showing the
+cell‐level distributions of cytotoxicity scores (AddModuleScore; unitless) and log‐normalized expression levels of representative cytotoxic genes in
+CD8+ T cells between the C (n = 4) and E (n = 5) groups. Sample‐level analyses are shown in Supporting Information Figure S4A. ****p < 0.0001
+(two‐sided Wilcoxon rank‐sum test). Inner boxplots show the median (middle dot), with the upper and lower hinges representing the 25th and 75th
+percentiles, respectively. Whiskers indicate extremum values within 1.5× the interquartile range. (C) Violin plots showing the cell‐level distributions
+of inhibitory scores (AddModuleScore; unitless) and log‐normalized expression levels of representative inhibitory genes in CD8+ T cells between the
+C (n = 4) and E (n = 5) groups. Sample‐level analyses are shown in Supporting Information Figure S4A. ***p < 0.001; ****p < 0.0001 (two‐sided
+Wilcoxon rank‐sum test). Inner boxplots are as described in Figure 2B. (D) Volcano plot showing DEGs in CD4+ T cells between the C and E groups,
+with red dots representing genes with an adjusted p < 0.01 and |log2FC | ≥ 0.5. (E) GO term analysis of DEGs in CD4+ T cells from the C (left) and E
+(right) groups, with color intensity representing p‐value. (F) Violin plot comparing the cell‐level distributions of naïve, cytotoxicity, and Treg scores
+(AddModuleScore; unitless) in CD4+ T cells between the C (n = 4) and E (n = 5) groups. Sample‐level analyses are shown in Supporting Information
+Figure S4B. *p < 0.05; ****p < 0.0001 (two‐sided Wilcoxon rank‐sum test). Inner boxplots as shown in Figure 2B. (G) Heatmap of the average
+expression of selected T cell feature‐associated genes in CD4+ T cells between the C and E groups, based on scaled gene expression. (H) Bulk RNA‐
+seq comparisons in 19 patient‐matched tumor core–edge pairs. Left panels show cytotoxicity and inhibitory scores calculated as the mean
+log2(TPM + 1) expression; right panels show TPM expression of representative genes. Each dot represents one patient; paired samples are connected.
+Statistical significance was assessed using the paired Wilcoxon signed‐rank test, and p < 0.05 indicates statistical significance. (I) Violin plot
+comparing the cell‐level distributions of cytotoxicity and inhibitory scores (AddModuleScore; unitless) in CD8+ T cells from a colorectal cancer
+scRNA‐seq cohort (E‐MTAB‐8107) between the C (n = 7) and E (n = 7) groups. ****p < 0.0001 (two‐sided Wilcoxon rank‐sum test). Inner boxplots as
+shown in Figure 2B. (J) Paired patient‐level comparisons of cytotoxicity and inhibitory scores in the E‐MTAB‐8107 cohort (n = 7 matched core–edge
+pairs). Signature scores were calculated at the patient‐region level as the mean log‐normalized expression of predefined gene sets. Each dot represents
+one patient, and paired samples are connected by lines. p‐values were calculated using a paired Wilcoxon signed‐rank test, and p < 0.05 indicates
+statistical significance. n denotes the number of tumor samples per region for the CESC and colorectal cancer cohorts, unless otherwise specified.
+
+
+Journal of Medical Virology, 2026                                                                                                               9 of 18
+10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+                                                                                                                                                                                                                                                                                                                                                 Journal of Medical Virology, 2026
+                                                                                                                                                                                                                                                                                                               | Legend on next page.
+                                                                                                                                                                                                                                                                                                               FIGURE 3                         10 of 18
+                                                                                                                                                              10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+tumor core showed significant enrichment in glycolysis and                      enrichment analysis of these subsets revealed that CD8+ Tex‐
+hypoxia‐related signaling pathways (Supporting Information                      HSP was significantly associated with pathways related to
+Figure S3C). This metabolic reprogramming was consistent                        response to unfolded proteins, oxidative stress, and regulation
+across all three CD4+ T cell subsets, with Tregs displaying                     of apoptotic signaling (Figure 3B). CD8+ Tex‐LAYN was en-
+particularly high scores for glycolysis and gluconeogenesis                     riched in pathways involved in positive regulation of T cell
+(Supporting Information Figure S3D,E).                                          activation and TCR signaling, while CD8+ Tex‐MX1 was en-
+To mitigate pseudoreplication and assess the robustness of these                riched in interferon (IFN)‐related pathways, and CD8+ Tex‐
+findings at the patient level, we performed pseudo‐bulk analy-                  XCL2 was associated with regulation of leukocyte differentia-
+ses by aggregating cells within each patient‐region (core/edge)                 tion and natural killer cell‐mediated immunity pathways
+combination and preserving the paired structure. Although                       (Supporting Information Figure S5A). Further pathway com-
+these patient‐aggregated tests were underpowered given the                      parisons showed that CD8+ Tex‐LAYN and CD8+ Tex‐MX1
+limited number of paired patients, the estimated regional effects               were primarily linked to TCR‐ and IFN‐signaling pathways,
+were directionally concordant with the cell‐level observations                  respectively, whereas CD8+ Tex‐HSP was associated with acti-
+for key signatures and representative genes, supporting internal                vation of the TNF‐α signaling pathway (Supporting Information
+consistency rather than contradictory results. Detailed pseudo‐                 Figure S5B). Comparative analysis of chemokine expression,
+bulk effect sizes (Δscore), 95% confidence intervals, and                       precursor exhaustion, and terminal exhaustion scores revealed
+multiple‐testing‐adjusted p‐values are provided in Supporting                   that CD8+ Tex‐HSP displayed features consistent with an early
+Information Table S3, with paired sample‐level visualizations                   exhaustion state (Figure 3C, Supporting Information Figure
+shown in Supporting Information Figure S4A–F.                                   S5C). Pseudotemporal trajectory analysis further supported this
+                                                                                interpretation, positioning CD8+ Tex‐HSP toward an early‐to‐
+Finally, bulk RNA‐seq was performed on 19 patient‐matched                       intermediate differentiation stage (Figure 3D,E, Supporting
+tumor core–edge pairs, which further validated these findings                   Information Figure S5D,E). Importantly, trajectory inference
+by demonstrating significantly higher cytotoxicity and inhibi-                  using two independent frameworks, Monocle3 and Slingshot,
+tory signature scores in the tumor core (All p < 0.05; Fig-                     recapitulated the overall ordering and similarly placed CD8+
+ure 2H). The scRNA‐seq data of CD8+ T cells in colorectal                       Tex‐HSP along the early portion of the inferred lineage, sup-
+cancer also indicated elevated cytotoxicity and inhibitory scores               porting the robustness of this conclusion across methods
+in the tumor core (Both p < 0.05; Figure 2I). Consistently,                     (Supporting Information Figure S5F,G). Elevated expression of
+paired pseudo‐bulk analysis at the patient level (n = 7 matched                 HSP family genes was also observed in CD8+ Tex‐HSP cells
+core–edge pairs) from this data also showed a trend toward                      (Figure 3F), which was validated by immunofluorescence
+higher cytotoxicity in the core (paired Wilcoxon p = 0.27) and a                staining that detected CD8+ Tex‐HSP cells in CESC tumor tis-
+significant increase in inhibitory score in the core (paired Wil-               sues (Figure 3G). Evaluation of T cell feature gene sets indicated
+coxon p = 0.022; Figure 2J). Collectively, these results under-                 increased activity in anti‐apoptotic and cellular stress response
+score the profound spatial heterogeneity of T cell states in                    pathways in CD8+ Tex‐HSP, highlighting its stress‐adapted
+CESC, with the tumor core exhibiting stronger cytotoxic and                     state (Supporting Information Figure S5H).
+inhibitory programs, and the tumor edge enriched in naïve T
+cells.                                                                          To assess whether the gene expression profile of CD8+ Tex‐HSP
+                                                                                represents a tumor‐reactive or bystander T cell population,
+                                                                                CD8+ T cell subsets were scored based on gene signatures
+                                                                                associated with antigen‐specific responses to tumor‐related or
+3.3 | The Transcriptional Characteristic of CD8
+                                                                                virus‐related antigens. The results indicated that CD8+ Tex‐HSP
+Tex‐HSP Cells Correlated With Poor Prognosis
+                                                                                cells expressed higher “tumor‐specific” and “MANA‐TIL”
+Given the observed differences in CD8+ T cell exhaustion                        (mutation‐associated neoantigen‐tumor infiltrating lympho-
+between the tumor core and edge, the heterogeneity of CD8+                      cyte) signature scores, and lower “virus‐specific” and “influ-
+Tex cells was further investigated by extracting four CD8+ Tex                  enza” signature scores compared to CD4+ Tn and CD8+ Tcm
+subsets to illustrate their characteristics (Figure 3A). GO                     cells (Supporting Information Figure S5I) [24]. Intra‐population
+
+
+
+FIGURE 3 | Characteristics of CD8+ Tex‐HSP cells and their association with poor survival. (A) UMAP visualization of four CD8+ Tex subsets,
+colored by cell type. (B) GO term analysis of CD8+ Tex‐HSP cells, with color intensity representing the p‐value. (C) Bubble plot illustrating gene
+expression related to chemokines, precursor exhaustion, and terminal exhaustion in each CD8+ Tex subset. Bubble size reflects the proportion of
+cells expressing the indicated genes in each subset, and color intensity indicates the average expression level of these genes. (D) Monocle 2 trajectory
+analysis of CD8+ T cells, annotated by cell type and T cell feature‐associated scores. (E) Ridge plot displaying the distribution of CD8+ T cells along
+the pseudotime trajectory. (F) Violin plot showing gene expression across T cell subsets for indicated genes. (G) Representative immunofluorescent
+staining of CD8 (yellow), PDCD1 (green), HSP70 (red), and DAPI (blue) in CESC tissue sections. Scale bar: 20 μm. (H) Volcano plot showing DEGs in
+CD8+ Tex‐HSP cells between the C and E groups. Red dots represent genes with an adjusted p < 0.01 and |log2FC | ≥ 0.5. (I) GO term analysis of
+upregulated DEGs in CD8+ Tex‐HSP cells from the C group, with color intensity representing the p‐value. (J) Violin plots showing the cell‐level
+distributions of the indicated scores (UCell; unitless) between the C (n = 4) and E (n = 5) groups. Statistical significance is indicated by p < 0.05 (two‐
+sided Wilcoxon rank‐sum test). Inner boxplots as shown in Figure 2B. (K) Kaplan–Meier curves comparing survival probabilities based on CD8+ Tex‐
+HSP signature score in patients with CESC and HNSCC treated with radiotherapy from TCGA cohorts. Patients were categorized into high or low
+signature score groups using the optimal cut‐off value. p‐values were calculated with log‐rank tests. Scores denote UCell signature scores (unitless)
+unless otherwise specified; n denotes the number of tumor samples per region for single‐cell analyses (core n = 4; edge n = 5).
+
+
+Journal of Medical Virology, 2026                                                                                                                11 of 18
+10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+                                                                                                                                                                                                                                                                                                                                                 Journal of Medical Virology, 2026
+                                                                                                                                                                                                                                                                                                               | Legend on next page.
+                                                                                                                                                                                                                                                                                                               FIGURE 4                         12 of 18
+                                                                                                                                                        10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+heterogeneity within CD8+ Tex‐HSP across different tissue                    PDCD1, and HAVCR2; Figure 4D). Notably, when cytotoxicity
+regions revealed upregulation of HSPA1A, HSPB1, and BAG3 in                  and inhibitory scores were recalculated at the sample level
+the tumor core, along with enrichment of protein folding and                 (mean per sample), the differences between tumor core and
+unfolded protein response pathways (Figure 3H,I). Consistent                 edge did not reach statistical significance in NKT cells (n = 4
+with these findings, the tumor core exhibited higher feature                 core, n = 5 edge), and sample‐level expression of representative
+scores for anti‐apoptotic, stress response, and TNF signaling                cytotoxic (NKG7, GZMB, and PRF1) and inhibitory markers
+pathways in this subset (Figure 3J). Additionally, analysis of               (CTLA4, PDCD1, and HAVCR2) was similarly not significant
+bulk RNA‐seq data from TCGA revealed a negative correlation                  (Supporting Information Figure S7A). This attenuation is con-
+between the signature score of CD8+ Tex‐HSP and the prog-                    sistent with limited power and inter‐patient heterogeneity.
+nosis of patients with CESC and head and neck squamous cell                  GSEA suggested that NKT cells in the tumor core were enriched
+carcinoma (HNSCC) undergoing radiotherapy (Figure 3K;                        for immune‐related pathways, including cytokine‐mediated
+Supporting Information Table S4). To further account for                     signaling, immune system processes, and leukocyte chemo-
+potential clinical confounding, we performed multivariable Cox               taxis (Figure 4E). To mitigate potential cell‐level pseudor-
+proportional hazards models in TCGA‐CESC and TCGA‐                           eplication, we repeated GSEA using per‐patient pseudobulk
+HNSCC incorporating age and pathologic stage together with                   aggregation; in this framework, key immune pathways
+four T‐cell subset signatures (CD8+ Tex‐HSP, CD8+ Teff‐                      remained enriched with significant pathway‐level FDR for a
+CD160, NKT, and γδ T; dichotomized as high vs. low). In these                subset of terms, whereas others showed attenuated significance
+adjusted models, a subset of signature effects remained after                (Figure 4F; Supporting Information Table S5), consistent with
+covariate adjustment, with the CD8+ Tex‐HSP signature                        limited power and inter‐patient heterogeneity. IF staining of
+showing the most consistent association with poorer survival,                CESC samples confirmed the presence of exhausted NKT cells
+whereas other signatures exhibited attenuated or cohort‐                     in tumor tissues (Figure 4G). Moreover, bulk RNA‐seq data
+dependent effects (Supporting Information Figure S6A,B).                     from TCGA revealed a positive correlation between this NKT
+Therefore, targeting stress‐response pathways in CD8+ Tex‐HSP                subset and prognosis in patients with CESC undergoing radio-
+may motivate exploration of stress‐response pathways as a                    therapy, as well as in patients with HNSCC receiving radio-
+candidate combinatorial strategy with radiotherapy.                          therapy (Figure 4H; Supporting Information Table S4).
+                                                                             Additionally, γδ T cells in the tumor core showed upregulation
+                                                                             of genes such as LGALS1 and CTSW (Supporting Information
+3.4 | The Transcriptional Differences of NKT/γδ
+                                                                             Figure S8A). Compared to the tumor edge, γδ T cells in the
+T Cells Between Tumor Core and Edge
+                                                                             tumor core exhibited higher cytotoxicity and inhibitory scores
+This study further analyzed the transcriptional characteristics of           (Supporting Information Figure S8B). Although sample‐level
+NKT cells between the tumor core and edge. Differential ex-                  aggregation did not yield significant differences between
+pression analysis revealed that NKT cells in the tumor core                  regions, core γδ T cells showed a trend toward higher cyto-
+exhibited upregulation of CXCR4, CXCL13, and BHLHE40                         toxicity/inhibitory scores at the cell level (Supporting Informa-
+(Figure 4A). GO enrichment analysis showed that NKT cells in                 tion Figure S8C). Given the similarities in features between
+the tumor core were enriched in pathways associated with                     NKT cells, γδ T cells, and CD8+ T cells, the expression of
+regulation of T cell activation, cell activation involved in                 inhibitory receptors, activated receptors, and chemokines/che-
+immune response, leukocyte activation involved in immune                     mokine receptors was compared. NKT and γδ T cells exhibited
+response, and positive regulation of leukocyte cell–cell adhesion            divergent expression profiles of various immune modulatory
+(Figure 4B). A comparison of cytotoxicity and inhibitory scores              genes (Supporting Information Figure S8D). Conventional
+between the tumor core and edge revealed elevated scores in                  immune checkpoint genes, such as PDCD1 and CTLA4, were
+NKT cells from the tumor core (Figure 4C). Specifically, these               low at the transcript level in NKT and γδ T cells (Supporting
+cells exhibited increased expression of cytotoxic markers                    Information Figure S8D), indicating limited checkpoint‐
+(NKG7, GZMB, and PRF1) and inhibitory markers (TIGIT,                        transcript enrichment in these populations. NKT and γδ T cells
+
+
+
+FIGURE 4 | Characteristics of NKT cells and their higher cytotoxicity and inhibitory scores in the tumor core. (A) Volcano plot showing DEGs in
+NKT cells between the C (n = 4) and E (n = 5) groups. Red dots represent genes with an adjusted p < 0.01 and |log2FC | ≥ 0.5. (B) GO term analysis of
+DEGs in NKT cells from the C group, with color intensity representing the p‐value. (C) Violin plot comparing the cell‐level distributions of
+cytotoxicity scores (AddModuleScore; unitless) and log‐normalized expression levels of representative cytotoxic genes in NKT cells between the C
+(n = 4) and E (n = 5) groups. Sample‐level analyses are shown in Supporting Information Figure S7A. ***p < 0.001; ****p < 0.0001 (two‐sided
+Wilcoxon rank‐sum test). Inner boxplots as shown in Figure 2B. (D) Violin plot comparing the cell‐level distributions of inhibitory scores
+(AddModuleScore; unitless) and log‐normalized expression levels of representative inhibitory‐associated genes in NKT cells between the C (n = 4)
+and E (n = 5) groups. Sample‐level analyses are shown in Supporting Information Figure S7A. ***p < 0.001; ****p < 0.0001 (two‐sided Wilcoxon rank‐
+sum test). Inner boxplots as shown in Figure 2B. (E) Cell‐level GSEA of NKT cells comparing tumor core vs. edge. Representative enriched GO:BP
+terms are shown with NES and nominal p‐values. (F) Per‐patient pseudobulk GSEA of NKT cells (core vs. edge; paired by patient). Representative
+GO:BP terms are shown with NES and pathway‐level BH‐FDR. (G) Representative immunofluorescent staining of CD56 (pink), CD3 (green), GZMB
+(sky blue), LAG3 (red), and DAPI (blue) in CESC tissue sections. Scale bar: 20 μm. (H) Kaplan–Meier curves comparing survival probabilities based
+on NKT signature score in patients with CESC, and HNSCC treated with radiotherapy from TCGA cohorts. Patients were dichotomized into high or
+low signature score groups using the optimal cut‐off value. p‐values were calculated with log‐rank tests. n denotes the number of tumor samples per
+region for the CESC single‐cell cohort (core n = 4; edge n = 5); paired patient‐level analyses use matched patients (n = 3 pairs) where applicable.
+
+
+Journal of Medical Virology, 2026                                                                                                          13 of 18
+10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+                                                                                                                                                                                                                                                                                                                                                 Journal of Medical Virology, 2026
+                                                                                                                                                                                                                                                                                                               | Legend on next page.
+                                                                                                                                                                                                                                                                                                               FIGURE 5                         14 of 18
+                                                                                                                                                               10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+exhibited high expression of distinct activated receptors and                   showed negligible clonal expansion, effector and exhausted T
+chemokines/chemokine receptors (Supporting Information                          cell clusters like CD8+ Teff‐CD160 and CD8+ Tex‐LAYN dem-
+Figure S8D). However, protein‐level expression and functional                   onstrated the highest proportions of clonal cells, consistent with
+responsiveness to checkpoint blockade remain to be deter-                       previous findings [19]. These clusters also contained a signifi-
+mined. Additionally, the role of γδ T cells in radiotherapy was                 cant proportion of inter‐tissue clonal cells (Figure 5F). Further
+examined. Bulk RNA‐seq analysis showed that γδ T cells were                     clonality analysis using the Gini index revealed significantly
+associated with better prognosis in patients with CESC and                      higher clonality in CD8+ Tex‐LAYN compared to all other T cell
+HNSCC undergoing radiotherapy (Supporting Information                           subsets (Supporting Information Figure S9A), with large clones
+Figure S8E; Supporting Information Table S4). Because multiple                  predominantly found in CD8+ Teff‐CD160 (Figure 5G). The
+signatures and cancer types were evaluated, these TCGA sur-                     STARTRAC method [25] was applied to investigate the dynamic
+vival analyses were considered exploratory; complete cohort‐                    relationships among T cell subsets in the tumor core and edge
+wise summaries and cutoffs are provided in Supporting Infor-                    using both scRNA‐seq and scTCR‐seq as lineage‐specific
+mation Figure S6A,B. These findings highlight the need for                      markers. The STARTRAC‐expa index showed that CD8+ Teff‐
+further investigation into the potential significance of NKT and                CD160 had the highest degree of clonal expansion, followed by
+γδ T cells in CESC with lager cohorts.                                          CD8+ Tex‐LAYN (Figure 5H). Additionally, CD8+ Teff‐CD160,
+                                                                                CD8+ Tex‐LAYN, and CD8+ Teff‐GZMK clusters in CESC ex-
+                                                                                hibited the highest percentages of proliferative cells
+3.5 | The T Cells Infiltrating the Tumor Core                                   (Figure 5H). This was consistent with the observation that
+Exhibited Larger Clones and Lower Clone Diversity                               CD8+ Teff‐CD160 cells exhibited a relatively single clonotype
+                                                                                (Figure     5I,    Supporting      Information     Figure S9B–D).
+In addition to transcriptomic features, TCR characteristics                     STARTRAC‐migr and STARTRAC‐tran analyses indicated that
+are crucial indicators of T cell functionality, as tumor                        CD8⁺ Teff‐CD160 cells displayed the highest inferred mobility
+antigen‐specific T cells undergo clonal expansion during anti‐                  but relatively low transition propensity, suggesting preferential
+tumor immune responses. Clonality analysis of T cells in the                    movement between tumor regions with limited transitions into
+tumor core and edge revealed significant expansion, with a                      other transcriptional states. Importantly, the observed transition
+higher presence of large clones in the tumor core                               patterns were supported by STARTRAC global calibration,
+(Figure 5A,B). A comparison of clonal diversity across dif-                     showing that observed transition signals were separated from a
+ferent cell subsets showed a reduction in clonal diversity                      permuted null distribution (Supporting Information Figure
+within the tumor core for most subsets (p = 0.035; Figure 5C).                  S9E). In addition, leave‐one‐patient‐out analyses demonstrated
+Specifically, CD8+ Teff‐CD160, CD8+ Tex‐LAYN, and CD8+                          high concordance of transition indices after removing each
+Tex‐MX1 exhibited a marked decrease in clonal diversity in                      patient in turn, supporting robustness of the transition esti-
+the tumor core (Figure 5C). Furthermore, this study explored                    mates despite the limited cohort size (Supporting Information
+the lineage relationships among clonally expanded T cell                        Figure S9F; Supporting Information Table S6). Bulk RNA‐seq
+phenotypes across various cell types. Significant clonal                        data further showed that this subset was positively associated
+overlap was observed among CD8+ T cell phenotypes,                              with the prognosis of patients with CESC undergoing radio-
+including effector, exhausted, and proliferating T cells, sug-                  therapy, as well as patients with HNSCC receiving radiotherapy
+gesting shared transitional processes between these activa-                     (Figure 5J; Supporting Information Table S4). We further per-
+tion states (Figure 5D). This overlap was more pronounced in                    formed multivariable Cox regression in TCGA‐CESC and
+the tumor core, indicating heightened T cell activity in this                   TCGA‐HNSCC adjusting for age and pathologic stage, which
+region (Figure 5D). In contrast, CD4+ T cell phenotypes                         indicated that signature and survival associations were cohort‐
+displayed limited clonal overlap and were predominantly                         dependent and partly attenuated after covariate adjustment
+restricted to single clonal phenotypes, reflecting reduced                      (Supporting Information Figure S6A,B). These findings high-
+plasticity between CD4+ T cell states (Figure 5D).                              light the distinct clonal architecture of exhausted T cell subsets
+To explore the clonal relationships among individual T cells, the               in CESC, with CD8+ Teff‐CD160 emerging as a proliferative,
+TCR characteristics of each T cell subset were analyzed. The                    migratory, and clonally restricted population with potential as
+clusters exhibited varying degrees of clonal expansion                          both a biomarker and a therapeutic target in the context of
+(Figure 5E). While naïve T cell clusters, such as CD4+ Tn,                      radiotherapy prognostic relevance.
+
+
+FIGURE 5 | T cells in the tumor core exhibit larger clones and reduced clonal diversity. (A) Association between clonotype cell number and the
+total number of T cell clonotypes. The dashed line distinguishes non‐clonal from clonal cells, identified by repeated usage of TCRs. LOESS fitting,
+represented by the solid line, indicates a negative correlation between the two axes. (B) Distribution of clonotypes between the C (n = 4) and E (n = 5)
+groups. (C) Shannon index measuring clonal diversity for each T cell subset between the C (n = 4) and E (n = 5) groups. (D) Heatmap showing shared
+clonotypes between distinct T cell subsets from all (left), C (middle), and E (right) groups. (E) Bar plot displaying average fractions of clonal T cells in
+each cluster. (F) Comparison of the fraction of clonal cells in each cluster (x‐axis) vs. the percentage of cells with TCRs shared between the C and E
+groups (y‐axis). (G) Heatmap of CD8+ T cell subsets, colored by clone size. (H) Frequencies of proliferative T cells (x‐axis) vs. the STARTRAC‐expa
+index (y‐axis). (I) STARTRAC indices quantifying expansion, Gini index, migration, and transition potentials of T cell clusters for each patient. (J)
+Kaplan–Meier curves comparing survival probabilities based on the CD8+ Teff‐CD160 signature score in patients with CESC and HNSCC treated
+with radiotherapy from TCGA cohorts. Patients were categorized into high or low signature score groups using the optimal cut‐off value. p‐values
+were calculated with log‐rank tests. n denotes the number of tumor samples per region with scTCR‐seq (core n = 4; edge n = 5), unless otherwise
+specified.
+
+
+Journal of Medical Virology, 2026                                                                                                                 15 of 18
+                                                                                                                                                10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+4 | Discussion                                                        chemotherapy [39, 40]. The negative correlation between this
+                                                                      HSP‐enriched Tex subset and patient outcomes following
+Both our research and studies from other groups have employed
+                                                                      radiotherapy suggests that stress‐related pathways play a dual
+single‐cell and spatial transcriptomic sequencing technologies
+                                                                      role in both tumor adaptation and immune dysfunction. Simi-
+to uncover the heterogeneity of HPV‐related CESC tumor tis-
+                                                                      larly, a pan‐cancer study of T cell stress response states found
+sues and adjacent normal tissues, the diversity of immune cells
+                                                                      that T cells characterized by heat shock gene expression are
+across different developmental stages, and the dynamic re-
+                                                                      associated with resistance to immunotherapy [41]. Thus, HSP‐
+modeling of the tumor microenvironment before and after
+                                                                      driven exhaustion represents a potential target for combination
+treatment [9, 10, 26–29]. However, a comprehensive charac-
+                                                                      therapies designed to overcome radioresistance and improve
+terization of T cell heterogeneity across distinct intratumoral
+                                                                      immunotherapy efficacy in HPV‐related CESC. However, fur-
+regions remains unexplored. In this study, T cell profiles were
+                                                                      ther studies are necessary to elucidate the underlying
+compared between the tumor core and edge in CESC, revealing
+                                                                      mechanisms.
+that the tumor core is enriched for exhausted CD8+ T cells,
+NKT cells, and γδ T cells, alongside an HSP‐enriched Tex subset       The TCR repertoire analysis revealed reduced clonal diversity
+linked to poor radiotherapy efficacy. In contrast, naïve CD4+ T       and dominance of expanded clones in the tumor core, consist-
+cells were predominantly enriched at the tumor margin, sug-           ent with chronic antigen exposure and limited immune renewal
+gesting that spatially distinct immune niches may underlie            [25]. Notably, CD8+ Teff‐CD160 cells with relatively specific
+differences in immune replenishment and activation. Further-          clones exhibited higher clonal sharing across tumor regions and
+more, TCR analysis showed reduced clonal diversity and ex-            were associated with a favorable prognosis. Similarly, Krishna
+pansion of large clones in the tumor core, while clonotype            et al. found that expanded intratumoral TCR clones were
+sharing of CD8+ Teff‐CD160 cells across regions was associated        common across all tumor regions, while a more specific, im-
+with a favorable prognosis. Collectively, these findings empha-       munodominant T cell response with low sequencing similarity
+size the profound spatial heterogeneity of T cells in HPV‐related     was observed in patients with clear cell renal cell carcinoma
+CESC. Understanding regional T cell exhaustion and clonotype          with a complete response to immune checkpoint blockade [42].
+dynamics not only deepens our understanding of tumor evo-             This further supports our findings. Therefore, maintaining
+lution but also provides a framework for designing spatially          clonotype continuity across spatial compartments may be a
+targeted therapies aimed at specific tumor niches.                    crucial determinant of durable immune responses in HPV‐
+                                                                      related CESC.
+This study indicates that in the tumor core, CD8+ T cells, NKT
+cells, and γδ T cells exhibit marked exhaustion and cytotoxicity,     Several limitations should be noted. First, the number of paired,
+coupled with elevated hypoxia and glycolysis scores, suggestive of    spatially annotated multi‐regional specimens available for
+a microenvironment associated with T‐cell dysfunction. In lung        single‐cell profiling was limited, which constrains statistical
+cancer, inhibitory genes are more highly expressed in T cells         power for patient‐level differential testing when using pseudo-
+from the tumor core, which supports our findings [12, 13].            bulk aggregation or mixed‐effects modeling. Second, while our
+Hypoxia and metabolic stress exacerbate T cell dysfunction by         analyses are primarily based on single‐cell transcriptomics,
+limiting nutrient availability, impairing mitochondrial fitness,      which provide valuable insights, they do not fully capture
+and promoting glycolytic reprogramming [30–32]. Additionally,         protein‐level regulation, functional cytotoxicity, or direct spatial
+NKT and γδ T cell exhaustion has been observed in various             localization. Integrating spatial transcriptomics and multiplex
+tumors [33–36], with hypoxia specifically reported to impair the      imaging could enhance spatial resolution. Finally, although
+function of these cells [37, 38]. Although our transcriptomic         correlations between HSP‐enriched Tex subsets and poor
+profiling suggests that conventional immune checkpoint tran-          prognosis after radiotherapy were observed, causality has yet to
+scripts, such as PDCD1 and CTLA4 are not prominently enriched         be established, and functional validation in vitro and in vivo is
+in NKT and γδ T cells in this cohort, transcript‐level measure-       necessary. Future studies involving larger patient cohorts,
+ments do not necessarily reflect surface protein abundance or         multi‐omics integration, and functional experiments will be
+functional responsiveness to checkpoint blockade. Therefore, our      crucial to validating and extending our findings.
+data should not be interpreted as excluding the potential rele-
+vance of PD‐1/CTLA‐4 pathways in these unconventional T‐cell
+populations. Instead, these results indicate limited checkpoint‐      5 | Conclusion
+transcript enrichment and highlight alternative im-
+munomodulatory receptors/chemokine axes that may contribute           In conclusion, this study utilized scRNA‐seq and scTCR‐seq to
+to NKT/γδ T‐cell states within the tumor core. Future studies         comprehensively characterize T cell profiles across distinct
+incorporating protein‐level validation, such as flow cytometry        regions in patients with HPV‐related CESC. These insights
+and/or multiplex IHC/IF and functional assays will be required        advance our understanding of spatial T cell compartments in
+to clarify checkpoint targetability and therapeutic implications of   CESC and suggest that targeting stress‐related Tex subsets,
+NKT and γδ T cells in HPV‐related CESC. These results highlight       preserving clonal diversity, and modulating NKT/γδ T cell
+the role of metabolic reprogramming in establishing an immu-          responses could enhance therapeutic efficacy.
+nosuppressive microenvironment in the tumor core.
+Beyond exhaustion, this study identified a distinct subset of
+CD8+ Tex cells enriched in HSP family gene expression. Stress‐        Author Contributions
+induced chaperones, such as HSPs, have been implicated in             Qinyong Hu, Chao Liu, and Cong Wang conceived the project. Tianyu
+inhibiting various forms of cell death, enhancing metastatic          Lei contributed to sample collection. Fuhao Wang, Shuomin Zhang, and
+potential, and contributing to resistance to radiotherapy and         Liang Zhang processed the samples for scRNA‐seq and performed the
+
+
+16 of 18                                                                                                    Journal of Medical Virology, 2026
+                                                                                                                                                              10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+data analysis. Tianyu Lei and Shuomin Zhang prepared figures and               Advanced Cervical Cancer Who Underwent Definitive Concurrent
+tables and wrote the manuscript. Hongfu Wei, Yixuan Li, Qingyu                 Chemoradiation,” Reports of Practical Oncology and Radiotherapy 27
+Huang, and Xiang Liu contributed to sample and clinical data collec-           (2022): 615–623.
+tion. Qinyong Hu, Chao Liu, and Cong Wang jointly supervised this
+                                                                               9. C. Liu, M. Zhang, X. Yan, et al., “Single‐Cell Dissection of Cellular and
+work. All authors read and approved the final manuscript.
+                                                                               Molecular Features Underlying Human Cervical Squamous Cell Carcinoma
+                                                                               Initiation and Progression,” Science Advances 9 (2023): eadd8977.
+Acknowledgments
+                                                                               10. C. Liu, X. Li, Q. Huang, et al., “Single‐Cell RNA‐Sequencing Reveals
+The authors gratefully acknowledge Dr. Fangfang Dai and Dr. Hengxing           Radiochemotherapy‐Induced Innate Immune Activation and MHC‐II
+Li for their invaluable assistance in the collection of the cervical cancer    Upregulation in Cervical Cancer,” Signal Transduction and Targeted
+tissue specimens. This work was supported by the following grants:             Therapy 8 (2023): 44.
+National Natural Science Foundation of China (Grant No. 82573442),
+                                                                               11. J. Qiu, X. Qu, Y. Wang, et al., “Single‐Cell Landscape Highlights
+National Natural Science Foundation of China (82403773), China
+                                                                               Heterogenous Microenvironment, Novel Immune Reaction Patterns,
+Postdoctoral Science Foundation (2025T180600 and 2024M760140), and
+                                                                               Potential Biomarkers and Unique Therapeutic Strategies of Cervical
+the Postdoctoral Fellowship Program of CPSF (GZB20230041).
+                                                                               Squamous Carcinoma, Human Papillomavirus‐Associated (HPVA) and
+                                                                               Non‐HPVA Adenocarcinoma,” Advanced Science 10 (2023): 2204951.
+Ethics Statement
+                                                                               12. Y. Wang, X. Li, S. Peng, et al., “Single‐Cell Analysis Reveals Spatial
+The present study was approved by the Ethical Committees of Renmin             Heterogeneity of Immune Cells in Lung Adenocarcinoma,” Frontiers in
+Hospital of Wuhan University (Wuhan, China) and Shandong Cancer                Cell and Developmental Biology 9 (2021): 638374.
+Hospital and Institute (Jinan, China). All patients provided written
+                                                                               13. D. Lambrechts, E. Wauters, B. Boeckx, et al., “Phenotype Molding of
+informed consent.
+                                                                               Stromal Cells in the Lung Tumor Microenvironment,” Nature Medicine
+                                                                               24 (2018): 1277–1289.
+Conflicts of Interest                                                          14. F. Wang, S. Yue, Q. Huang, et al., “Cellular Heterogeneity and Key
+The authors declare no conflicts of interest.                                  Subsets of Tissue‐Resident Memory T Cells in Cervical Cancer,” NPJ
+                                                                               Precision Oncology 8 (2024): 145.
+
+Data Availability Statement                                                    15. X. Li, M. Zhang, T. Lei, et al., “Single‐Cell RNA‐Sequencing Dissects
+                                                                               Cellular Heterogeneity and Identifies Two Tumor‐Suppressing Immune
+All analysis scripts used in this study are publicly available at GitHub       Cell Subclusters in HPV‐Related Cervical Adenosquamous Carcinoma,”
+(https://github.com/WFhoo/scRNA_scTCR). The raw and processed                  Journal of Medical Virology 94 (2022): 6047–6059.
+scRNA‐seq and scTCR‐seq data from nine CESC tumor samples gen-
+erate in this study have been deposited in the Genome Sequence                 16. Y. Hao, S. Hao, E. Andersen‐Nissen, et al., “Integrated Analysis of
+Archive (GSA) at the National Genomics Data Center (PRJCA059199),              Multimodal Single‐Cell Data,” Cell 184 (2021): 3573–3587.e29.e29.
+and are publicly accessible at https://ngdc.cncb.ac.cn/gsa. The raw and        17. C. Trapnell, D. Cacchiarelli, J. Grimsby, et al., “The Dynamics and
+processed scRNA‐seq data from four normal cervical samples had been            Regulators of Cell Fate Decisions Are Revealed by Pseudotemporal
+previously deposited in the GSA under accession numbers                        Ordering of Single Cells,” Nature Biotechnology 32 (2014): 381–386.
+PRJCA008573 and PRJCA026222, and are also publicly available.
+                                                                               18. T. Wu, E. Hu, S. Xu, et al., “clusterProfiler 4.0: A Universal En-
+                                                                               richment Tool for Interpreting Omics Data.” Innovation (Cambridge
+References                                                                     (Mass): (2021). 2, 100141.
+1. H. Sung, J. Ferlay, R. L. Siegel, et al., “Global Cancer Statistics 2020:   19. X. Guo, Y. Zhang, L. Zheng, et al., “Global Characterization of T
+GLOBOCAN Estimates of Incidence and Mortality Worldwide for 36                 Cells in Non‐Small‐Cell Lung Cancer by Single‐Cell Sequencing,”
+Cancers in 185 Countries,” CA: A Cancer Journal for Clinicians 71              Nature Medicine 24 (2018): 978–985.
+(2021): 209–249.
+                                                                               20. J. Qian, S. Olbrecht, B. Boeckx, et al., “A Pan‐Cancer Blueprint of
+2. P. A. Cohen, A. Jhingran, A. Oaknin, and L. Denny, “Cervical Can-           the Heterogeneous Tumor Microenvironment Revealed by Single‐Cell
+cer,” Lancet 393 (2019): 169–182.                                              Profiling,” Cell Research 30 (2020): 745–762.
+3. R. B. Perkins, N. Wentzensen, R. S. Guido, and M. Schiffman,                21. M. Andreatta and S. J. Carmona, “UCell: Robust and Scalable
+“Cervical Cancer Screening: A Review,” Journal of the American                 Single‐Cell Gene Signature Scoring,” Computational and Structural
+Medical Association 330 (2023): 547–558.                                       Biotechnology Journal 19 (2021): 3796–3798.
+4. M. Falcaro, A. Castañón, B. Ndlela, and P. Sasieni, “Association            22. G. Sturm, T. Szabo, G. Fotakis, et al., “Scirpy: A Scanpy Extension
+Between HPV Vaccination and Cervical Screening Policy Changes and              for Analyzing Single‐Cell T‐Cell Receptor‐Sequencing Data,”
+Cervical Cancer Incidence and Grade‐3 Cervical Intraepithelial Neo-            Bioinformatics 36 (2020): 4817–4818.
+plasia Incidence in England, 2006–2020: A Population‐Based Trends
+                                                                               23. C. Liu, Y. Chen, X. Li, et al., “Pre‐Immunotherapy Alters Stereotactic
+Analysis,” Lancet Regional Health ‐ Europe 49 (2025): 101157.
+                                                                               Ablative Radiotherapy‐Induced Systemic T Cell Responses in Early‐Stage
+5. R. L. Siegel, T. B. Kratzer, N. S. Wagle, H. Sung, and A. Jemal,            NSCLC,” Cancer Immunology, Immunotherapy 74 (2025): 80.
+“Cancer Statistics, 2026,” CA: A Cancer Journal for Clinicians 76 (2026):
+                                                                               24. A. Chow, F. Z. Uddin, M. Liu, et al., “The Ectonucleotidase CD39
+e70043.
+                                                                               Identifies Tumor‐Reactive CD8(+) T Cells Predictive of Immune
+6. J. Han, L. Zhang, Y. Chen, et al., “Global HPV Vaccination Programs         Checkpoint Blockade Efficacy in Human Lung Cancer,” Immunity 56
+and Coverage Rates: A Systematic Review,” EClinicalMedicine 84                 (2023): 93–106.e6.
+(2025): 103290.
+                                                                               25. L. Zhang, X. Yu, L. Zheng, et al., “Lineage Tracking Reveals
+7. L. Ferrall, K. Y. Lin, R. B. S. Roden, C. F. Hung, and T. C. Wu,            Dynamic Relationships of T Cells in Colorectal Cancer,” Nature 564
+“Cervical Cancer Immunotherapy: Facts and Hopes,” Clinical Cancer              (2018): 268–272.
+Research 27 (2021): 4953–4973.
+                                                                               26. G. Cao, J. Yue, Y. Ruan, et al., “Single‐Cell Dissection of Cervical
+8. P. Thongkhao, N. Janmunee, and A. Tangkananan, “Prognostic                  Cancer Reveals Key Subsets of the Tumor Immune Microenvironment,”
+Factors for Post‐Recurrence Survival Among Patients With Locally               EMBO Journal 42 (2023): EMBJ2022110757.
+
+
+Journal of Medical Virology, 2026                                                                                                                17 of 18
+                                                                                                                                                        10969071, 2026, 4, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/jmv.70912 by New York University, Wiley Online Library on [21/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+27. T. Zhang, L. Zhuang, M. Muaibati, et al., “Identification of Cervical     Supporting File 1: jmv70912-sup-0001-Supplementary_Figures_caption.
+Cancer Stem Cells Using Single‐Cell Transcriptomes of Normal Cervix,          docx.
+Cervical Premalignant Lesions, and Cervical Cancer,” EBioMedicine 92          Supporting File 2: jmv70912-sup-0002-Table_S1_Antibody_list.xlsx.
+(2023): 104612.                                                               Supporting File 3: jmv70912-sup-0003-Table_S2_scRNA_sequencing.xlsx.
+                                                                              Supporting File 4: jmv70912-sup-0004-Table_S3.xlsx.
+28. C. Guo, X. Qu, X. Tang, et al., “Spatiotemporally Deciphering the
+                                                                              Supporting File 5: jmv70912-sup-0005-Table_S4.xlsx.
+Mysterious Mechanism of Persistent HPV‐Induced Malignant Transi-              Supporting File 6: jmv70912-sup-0006-Table_S5.xlsx.
+tion and Immune Remodelling From HPV‐Infected Normal Cervix,
+                                                                              Supporting File 7: jmv70912-sup-0007-Table_S6.xlsx.
+Precancer to Cervical Cancer: Integrating Single‐Cell RNA‐Sequencing
+and Spatial Transcriptome,” Clinical and Translational Medicine 13
+(2023): e1219.
+29. L. Zhang, J. Ma, D. Zhou, et al., “Single‐Nucleus Transcriptome
+Profiling of Locally Advanced Cervical Squamous Cell Cancer Identifies
+Neural‐Like Progenitor Program Associated With the Efficacy of
+Radiotherapy,” Advanced Science 10 (2023): e2300348.
+30. Y. Xu, A. Chaudhury, M. Zhang, et al., “Glycolysis Determines
+Dichotomous Regulation of T Cell Subsets in Hypoxia,” Journal of
+Clinical Investigation 126 (2016): 2678–2688.
+31. N. E. Scharping, D. B. Rivadeneira, A. V. Menk, et al., “Mitochon-
+drial Stress Induced by Continuous Stimulation Under Hypoxia Rapidly
+Drives T Cell Exhaustion,” Nature Immunology 22 (2021): 205–215.
+32. H. Wu, X. Zhao, S. M. Hochrein, et al., “Mitochondrial Dysfunction
+Promotes the Transition of Precursor to Terminally Exhausted T Cells
+Through HIF‐1α‐Mediated Glycolytic Reprogramming,” Nature
+Communications 14 (2023): 6858.
+33. E.‐A. Bae, H. Seo, B.‐S. Kim, et al., “Activation of NKT Cells in an
+Anti‐PD‐1–Resistant Tumor Model Enhances Antitumor Immunity by
+Reinvigorating Exhausted CD8 T Cells,” Cancer Research 78 (2018):
+5315–5326.
+34. H. Seo, I. Jeon, B.‐S. Kim, et al., “IL‐21‐Mediated Reversal of NK Cell
+Exhaustion Facilitates Anti‐Tumour Immunity in MHC Class
+I‐Deficient Tumours,” Nature Communications 8 (2017): 15776.
+35. C. Rancan, M. Arias‐Badia, P. Dogra, et al., “Exhausted Intratumoral
+Vδ2− γδ T Cells in Human Kidney Cancer Retain Effector Function,”
+Nature Immunology 24 (2023): 612–624.
+36. D. Davies, S. Kamdar, R. Woolf, et al., “PD‐1 Defines a Distinct,
+Functional, Tissue‐Adapted State in Vdelta1(+) T Cells With Implica-
+tions for Cancer Immunotherapy,” Nature Cancer 5 (2024): 420–432.
+37. D. Liu, L. Song, J. Wei, et al., “IL‐15 Protects NKT Cells From
+Inhibition by Tumor‐Associated Macrophages and Enhances Anti-
+metastatic Activity,” Journal of Clinical Investigation 122 (2012):
+2221–2233.
+38. S. K. Sureshbabu, D. Chaukar, and S. V. Chiplunkar, “Hypoxia
+Regulates the Differentiation and Anti‐Tumor Effector Functions of γδT
+Cells in Oral Cancer,” Clinical and Experimental Immunology 201
+(2020): 40–57.
+39. G. Jego, A. Hazoumé, R. Seigneuric, and C. Garrido, “Targeting Heat
+Shock Proteins in Cancer,” Cancer Letters 332 (2013): 275–285.
+40. J. Ischia and A. I. So, “The Role of Heat Shock Proteins in Bladder
+Cancer,” Nature Reviews Urology 10 (2013): 386–395.
+41. Y. Chu, E. Dai, Y. Li, et al., “Pan‐Cancer T Cell Atlas Links a Cel-
+lular Stress Response State to Immunotherapy Resistance,” Nature
+Medicine 29 (2023): 1550–1562.
+42. C. Krishna, R. G. DiNatale, F. Kuo, et al., “Single‐Cell Sequencing
+Links Multiregional Immune Landscapes and Tissue‐Resident T Cells
+in ccRCC to Tumor Topology and Therapy Efficacy,” Cancer Cell 39
+(2021): 662–677.e6.e6.
+
+
+Supporting Information
+Additional supporting information can be found online in the
+Supporting Information section.
+
+
+
+
+18 of 18                                                                                                            Journal of Medical Virology, 2026
+

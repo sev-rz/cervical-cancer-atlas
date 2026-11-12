@@ -1,0 +1,941 @@
+                                                                                                                                           ORIGINAL RESEARCH
+                                                                                                                                           published: 24 June 2022
+                                                                                                                                  doi: 10.3389/fimmu.2022.897366
+
+
+
+
+                                          Dissecting the Single-Cell
+                                          Transcriptome Network of Immune
+                                          Environment Underlying Cervical
+                                          Premalignant Lesion, Cervical
+                                          Cancer and Metastatic Lymph Nodes
+                                          Chunbo Li 1 and Keqin Hua 1,2*
+                                          1 Department of Obstetrics and Gynecology, Obstetrics and Gynecology Hospital of Fudan University, Shanghai, China,
+
+                                          2 Shanghai Key Laboratory of Female Reproductive Endocrine Related Diseases, Shanghai, China
+
+
+
+
+                                          Cervical cancer (CC) is one of the most common malignancy in women worldwide. It is
+                                          characterized by a natural continuous phenomenon, that is, it is in the initial stage of HPV
+                                          infection, progresses to intraepithelial neoplasia, and then develops into invasion and
+                                          metastasis. Determining the complexity of tumor microenvironment (TME) can deepen our
+                           Edited by:     understanding of lesion progression and provide novel therapeutic strategies for CC. We
+                    James L Stafford,
+                                          performed the single-cell RNA sequencing on the normal cervix, intraepithelial neoplasia,
+        University of Alberta, Canada
+                                          primary tumor and metastatic lymph node tissues to describe the composition, lineage,
+                     Reviewed by:
+                     Lachlan Harris,      and functional status of immune cells and mesenchymal cells at different stages of CC
+      Queensland Children’s Medical       progression. A total of 59913 single cells were obtained and divided into 9 cellular clusters,
+         Research Institute, Australia
+                    Simone Minnie,
+                                          including immune cells (T/NK cells, macrophages, B cells, plasma cells, mast cells and
+   Fred Hutchinson Cancer Research        neutrophils) and mesenchymal cells (endothelial cells, smooth muscle cells and
+               Center, United States
+                                          ﬁbroblasts). Our results showed that there were distinct cell subpopulations in different
+                *Correspondence:
+                                          stages of CC. High-stage intraepithelial neoplasia (HSIL) tissue exhibited a low, recently
+                         Keqin Hua
+         huakeqinjiaoshou@163.com         activated TME, and it was characterized by high inﬁltration of tissue-resident CD8 T cell,
+                                          effector NK cells, Treg, DC1, pDC, and M1-like macrophages. Tumor tissue displayed
+                   Specialty section:     high enrichment of exhausted CD8 T cells, resident NK cells and M2-like macrophages,
+         This article was submitted to
+           Comparative Immunology,        suggesting immunosuppressive TME. Metastatic lymph node consisted of naive T cell,
+               a section of the journal   central memory T cell, circling NK cells, cytotoxic CD8+ T cells and effector memory CD8 T
+              Frontiers in Immunology
+                                          cells, suggesting an early activated phase of immune response. This study is the ﬁrst to
+          Received: 16 March 2022
+           Accepted: 20 May 2022
+                                          delineate the transcriptome proﬁle of immune cells during CC progression using single-cell
+          Published: 24 June 2022         RNA sequencing. Our results indicated that HSIL exhibited a low, recently activated TME,
+                            Citation:     tumor displayed immunosuppressive statue, and metastatic lymph node showed early
+Li C and Hua K (2022) Dissecting the      activated phase of immune response. Our study enhanced the understanding of dynamic
+Single-Cell Transcriptome Network of
+     Immune Environment Underlying        change of TME during CC progression and has implications for the development of novel
+Cervical Premalignant Lesion, Cervical    treatments to inhibit the initiation and progression of CC.
+Cancer and Metastatic Lymph Nodes.
+          Front. Immunol. 13:897366.      Keywords: cervical cancer, single-cell sequencing, tumor microenvironment, squamous cell carcinoma,
+    doi: 10.3389/fimmu.2022.897366        immune cell
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                                   1                                         June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                              Single-Cell for CC Progression
+
+
+
+
+INTRODUCTION                                                                 was placed in the 500 µL dissociation medium containing 0.5 mg/
+                                                                             mL collagenase IV (Sigma) and 1 mg/mL DNAse I (Sigma) in
+Cervical Cancer (CC) is one of the most common malignancies in               RPMI-1640 (ThermoFisher Scientiﬁﬁc). The samples were chopped
+women worldwide, accounting for 7.5% of all female cancer deaths             in dissociation medium and then incubated at 37°C for 30 min,
+(1). A large majority (about 85%) of the global burden occurs in the         rotating manually every 10 minutes. Then, 1 mL cold RPMI-1640
+less developed regions, where it accounts for almost 12% of all female       containing 10% fetal bovine serum (FBS, ThermoFisher Scientiﬁﬁc)
+cancers (2). The most common subtype of CC, especially in HPV                was added and each sample was ﬁltered using 70-µm nylon mesh
+infection, is cervical squamous cell carcinoma (SCC) (3). CC is a            (ThermoFisher Scientiﬁﬁc). Followed by another ﬁltration using 40-
+chronic complex disease, which is caused by genetic factors and              µm nylon mesh (ThermoFisher Scientiﬁﬁc). Samples were
+external environmental effects. Human papillomavirus (HPV) has               centrifuged with 300×g for 5 min, and the supernatant was
+been identiﬁed as the main factor leading to CC (4). With the                discarded. Single cells were resuspended in 1 mL ACK lysis buffer
+continuous infection of HPV, various oncogenic genome,                       (ThermoFisher Scientiﬁﬁc) and incubated for 5 min. 5 mL cold
+transcriptome, and epigenetic changes accumulate in epithelial cells         RPMI-1640 containing 10% FBS was added and the cell mixture
+in a stepwise manner, affecting various signal pathways driving CC           was centrifuged at 300×g for 5 min at 4°C. Single-cell particles were
+(5). Therefore, the range of continuous pre-invasive stages before CC        resuspended in PBS without calcium and magnesium ions to
+makes it a feasible model to study the early evolution of cancer.            achieve a density ≤1000 cells/µL.
+    Importantly,CCconsistsofisacomplextumormicroenvironment
+(TME), including cells (tumor-inﬁltrating immune cells and stromal           Single-Cell Sequencing
+cells), chemical (chemokines and cytokines), and physical                    Cell suspensions were loaded on a Chromium Single Cell
+components (extracellular matrix) (6). The regulation of immune              instrument (10x Genomics) to produce single-cell Gel Beads-in-
+response, remodeling of extracellular matrix and tumor angiogenesis          emulsion (GEMs). Then, the single-cell RNA sequence library was
+essentially determine the invasiveness of cancer (7). Therefore, the         estimated using version 1 Chromium Single-Cell 30 Library, Gel
+understanding of comprehensive tumor microenvironment                        Bead & Mutiplex Kit (10x Genomics). Sequencing was performed
+characteristics, can provide more accurate patient stratiﬁcation.            on the Illumina NextSeq500, containing a length of 59 bp. Cell
+Traditional bulk omics analysis has inherent limitations in                  Ranger (version 3.0.1) was used with default parameters to perform
+providing accurate information of individual cells in highly mixed           sample multiplexing, barcode processing, and single-cell gene
+TME (8). Single-cell sequencing of patient tissues is becoming an            unique molecular index counting (https://software.10xgenomics.
+essentialtooltoevaluatetheclinicalrelevanceofindividualcelltypesin           com/single-cell/overview/welcome) (11).
+tumors (9). In the speciﬁc context of the CC, our prior study has
+establishedthetranscriptionalproﬁlesofnormaland tumorcells types             QC and Cell Type Identiﬁcation
+in CC using single-cell approaches (10). However, there is no study to       Seurat (version 3.0.1) was used for the procession QC (12). Cells
+explore the change characteristic of TME during CC progression.              with < 200 unique molecular identiﬁers (UMIs) or mitochondrion-
+    In this study, we ﬁrst analyzed the changes of transcription             derived UMI counts > 10% in a single cell were considered low-
+status of immune cells and stromal cells during CC progression               quality cells and removed. The top 30 principal components, and
+by single-cell RNA transcription, including normal, HSIL, tumor              the ﬁrst 2,000 variable genes, were used in this process. Then, the
+and lymph node metastatic tumor tissues. This study will provide             inﬂow of UMI count and the percentage of mitochondrion-derived
+a deeper understanding of the cellular characteristics of TME                UMI counts were regressed by the ScaleData function.
+during CC progression, and help to develop novel therapies to                Subsequently, Seurat’s ﬁndclusters function was used to identify
+inhibit the initiation and progression of CC.                                the main cell clusters. The Louvain clustering algorithm embedded
+                                                                             in Seurat software was used for clustering, and the t-distributed
+                                                                             stochastic neighbor embedding (t-SNE) method was used to
+                                                                             visualize the clustering results. For any cell cluster, it was mainly
+METHOD                                                                       identiﬁed because of the differences of cell cycle and did not
+                                                                             participate in downstream analysis. To accurately annotate cell
+Enrollment of Patients                                                       types, we manually collated genetic markers for each cell type. In
+The study was approved by the ethics committee of our hospital.              particular, most of the markers used to distinguish different cell
+We have complied with all relevant codes of ethics. Written                  types were retrieved from the Cell Markers database (https://www.
+informed consent was obtained from all patients in this study. All           labome.com/method/Cell-Markers.html) (13). Other marker genes
+patients did not receive anti-tumor treatment before surgery.                came from published papers.
+Samples were collected from patients diagnosed with HSIL or
+tumor. Finally, the tumor stages and grades were ﬁnally                      DEGs and GSVA
+determined by standard histopathology.                                       The speciﬁc markers for each cluster were identiﬁed by
+                                                                             performing the FindAllMarkers function on the standardized
+Tissue Processing for Single-Cell                                            expression data in the Seurat software package (only.pos =T,
+Suspension                                                                   min.pct = 0.25) (14). Genes with adjusted P-value < 0.05 were
+Tissue samples (2-3 mm3) from patients were rinsed with                      considered statistical signiﬁcance for KEGG and GO enrichment
+phosphate-buffered saline (PBS) on ice. Subsequently, each sample            analysis. The ClusterProﬁler package (version 3.14.3) was used to
+
+
+Frontiers in Immunology | www.frontiersin.org                            2                                    June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                             Single-Cell for CC Progression
+
+
+
+enrich and analyze cluster-speciﬁc biomarker genes (15). GSEA              groups according to the median value of the normalized mean
+was performed with MSigDB gene sets to determine the                       expression of strong marker genes (logFC > 2). When there was
+differential pathways (16). The full gene lists of T cells                 no signiﬁcant difference in patients’ age, tumor stage and Grade
+signature (including the cytotoxic, exhausted, regulatory, naive,          between high and low groups, we performed further analysis.
+and costimulatory activity of T cells) were extracted from the             Kaplan–Meier survival curves and P values were generated by R
+published report by Chung et al. (17).                                     package “survminer”.
+
+Trajectory Analysis                                                        Statistical Analysis
+Trajectory analysis of CD8+T cells, and M1 and M2-like                     Statistical analysis was performed using SPSS 20.0 (Chicago, IL,
+macrophages was performed, respectively using Monocle 2                    USA), and statistical signiﬁcance was determined with a t test.
+(version 2.8.0) (18). We then performed differential gene                  The p values were calculated. Unless speciﬁcally stated, p < 0.05
+expression analysis using the differential Gene Test function to           was considered statistically signiﬁcant.
+identify signiﬁcant genes (BH-corrected P < 0.01). Cellular ordering
+of these genes was in an unsupervised manner. Trajectory
+construction was then performed after dimensionality reduction
+and cell sorting with default parameters.                                  RESULT
+
+Calculation of Functional Module Scores                                    scRNA Sequencing Reveals the Unique
+To evaluate the potential functionality of the cell cluster of             Immune Landscape During
+interest, we calculated the scores of functional modules of the            CC Progression
+cell cluster, using the AddModuleScore function in Seurat. The             In order to reveal the changing characteristics of immune
+gene lists for T cells signature and macrophages were listed in            microenvironment during CC progression, we obtained 10 ×
+Tables S1 and S2, respectively. The average expression levels of           Genomics scRNA sequencing datasets from fresh samples, which
+the corresponding cluster were subtracted by controlling the               spanned from normal cervix (n=3), HSIL (n=2), cervical tumors
+aggregated expression of the feature set. All analyzed genes were          (n=4), and metastatic lymph nodes (n=1) (Figure 1A). Then, we
+binned based on average expression, and control characteristics            used t-distributed stochastic neighbor embedding (t-SNE), an
+were randomly selected from each bin.                                      unsupervised nonlinear dimensionality reduction algorithm, to
+                                                                           distinguish cell types according to the relative gene expression
+SCENIC Analysis                                                            values. Overall, after initial quality control, a total of 59913 cells
+Analysis of transcription factors (TF) was implemented using the           were retained and differentiated into 15 different clusters (clusters
+Python package pySCENIC36 (version 0.9.19) (19) Co-                        1~15), which were visualized as a two-dimensional t-SNE map
+expression modules were constructed by GRNBoost, and motif                 (Figures S1A, B). Of these, 30968, 10944, 11660 and 6341 cells were
+datasets (hg19-500bp-upstream-7species.mc9nr.feather,hg19-                 derived from normal cervix, HSIL, tumor and lymph node tissue
+tss-centered-10kb-7species.mc9nr.feather) were used to                     (Figure S1C). By comparing the gene expression characteristics of
+construct regulons. The input data were normalized expression              epithelial/tumor cells, immune cells (T/NK, macrophages,
+matrices from Seurat (R package, version 3.1.1).                           neutrophils, mast cells and B cells) and mesenchymal cells
+                                                                           (endothelial cells, ﬁbroblasts and smooth muscle cells), these cell
+Cell-Cell Interaction Network Analysis                                     clusters were sorted into several main cell types (Figures 1B, C, E).
+The ligand–receptor interactions among immune cells from the               The t-SNE plots showed the expression of cell type speciﬁc marker
+HSIL, tumor and lymph node metastatic were mapped using the                genes. These cell populations were unevenly distributed in patients
+CellPhoneDB algorithm (www.cellphonedb.org) (20). This                     or lesion sites (Figure S1D).
+method determined the potential cellular ligand–receptor                       Then, we analyzed the changing trend of cell number in four
+interactions between the cell clusters based on the gene                   groups (N, H, T and L) (Figure 1D). In normal tissues, most cell
+expression level. The signiﬁcance of the cellular interactions             types were ﬁbroblast (49.4%), endothelial cells (23.8%) and
+was calculated based on the 1000 times permutation test. In                smooth muscle cells (20.3%), while the number of immune
+the current study, we performed the cellular interactions for the          cells including (T/NK cells. Macrophages, B cells, plasma cells
+ligands and receptors expressed in at least 25% of the cell subsets.       and Mast cells) were 5.2% and neutrophils were scarce. In HSIL
+We excluded the cellular interactions within the identical cell            tissue, the most types of immune cells were T/NK cells (49.4%),
+clusters, the interactions between the collagens and between the           macrophages (17.6%) and neutrophils (13.5%), while the
+cell subsets account for less than 0.1% of the total cells. Those          number of mesenchymal cells was decreasing. These results
+ligand–receptor interactions with p < 0.05 from the permutation            indicated that there is signiﬁcant immune inﬁltration in the
+tests was considered statistically signiﬁcant.                             early stage of CC progression. Among the tumors, T/NK cells
+                                                                           (39.4%), endothelial cells (14.9%) and ﬁbroblasts (15.6%) were
+Correlation to Public Datasets                                             the most. However, the proportion of T/NK cells (61.6%) and
+The TCGA-CESC data was used to evaluate the prognostic effect              macrophages (25.8%) in metastatic lymph nodes was higher, but
+of individual genes or gene sets originating speciﬁc cell clusters.        the proportion of other types of cells was lower compared with
+The patient cohorts was divided into high and low expression               other groups.
+
+
+Frontiers in Immunology | www.frontiersin.org                          3                                     June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                           Single-Cell for CC Progression
+
+
+
+
+                 A
+
+
+
+
+                 B                                                            C                             D
+
+
+
+
+                 E
+
+
+
+
+ FIGURE 1 | Single-Cell proﬁling of diverse immune cells from four groups (Normal cervix, HSIL, tumor and metastatic lymph nodes). Overview of the study workﬂow
+ (A). t-SNE plot and proportions of all cells annotated by the ten patients from four groups (B). t-SNE plot of all cell types across samples from four groups
+ (C). Proportions of all cell types in each group (D). Expression of cell-type-speciﬁc marker genes illustrated in t-SNE plots (E).
+
+
+Characterization of Single-Cell Expression                                            compared the number of CD8, CD4, and NK cells between
+Proﬁles for NK/T Cells Across                                                         different groups. The percentage of CD8 T cells in normal, HSIL,
+Different Lesions                                                                     tumor and lymph node were 9.3%, 32.0%, 38.1%, and 20.6%,
+Given the central role of NK/T cells in tumor immunity, we                            respectively. The percentages of CD4 T cells were 12.8%, 30.6%,
+focused on the characterization of this cell type. We subclustered                    19.2%, and 38%, while the percentages of NK cells were 2.0%,
+the transcriptomic proﬁles of 15229 NK/T cells. A total of 12                         51.7%, 33.8% and 12.4% (Figures 2B, C). These results suggested
+stable clusters emerged (Figure 2A). Four clusters (C2, C4, C5,                       that lesion in HSIL stage can activate the immune response.
+and C8), showed high expression of CD8A and CD8B, deﬁned as                           GSVA analysis showed high enrichment of T cell receptor
+CD8+ T, three clusters (C1, C6, and C12) exhibited high                               signaling pathway, leukocyte transendothelial migration, B/NK/
+expression level of CD4, and IL7R. deﬁned as CD4+ T cells                             T cell activation in HSIL tissue. In tumor tissue, cells presented
+and three clusters (C3, C9, and C10) exhibited high expression of                     high enrichment of antigen processing and presentation, NK cell
+NKG7, and CD160, deﬁned as NK cells. Cluster 7 with high                              medicated cytotoxicity, and NK cell activation. In lymphoid
+expression of S100A family was deﬁned as C7-S100A2 T cell, and                        tissue, cells were related to the enrichment of dendritic cell
+cluster 11 with high expression of cycling-genes such as MKI67,                       chemotaxis, mast cell activation and positive regulation of
+TOP2A, and STMN1, was deﬁned as cycling T cells. Then, we                             chemotaxis. In addition, these cells also exhibited high
+
+
+Frontiers in Immunology | www.frontiersin.org                                     4                                       June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                                       Single-Cell for CC Progression
+
+
+
+
+                       A                                           B                              C
+
+
+
+
+                       D                                                                                     E
+
+
+
+
+                       F
+
+
+
+
+ FIGURE 2 | Identifying distinct NK/T cell clusters in all samples. t-SNE projection of 12 subsets of NK/T cells (each dot corresponds to one single cell) (A). Proportions
+ of all cell types clusters in each group (B). Violin plots presenting the distribution module score for selected genes for each group (C). Heatmap indicating the expression of
+ selected gene sets in NK/T subtypes (D). Heatmap indicating the enrichment of signaling pathway in four groups (GSVA KEGG) (E). Violin plots showing the scores of
+ functional modules for four groups, using the AddModuleScore function. Error bars indicated the means ± SD. (***P < 0.001). NS, no signiﬁcant (F).
+
+
+enrichment of ECM-receptor interaction, TGF-beta signaling                                 cytokines. (CD52, CCL5, and IL32), and was resemble with a
+pathway and ABC transporters (Figure 2D and Figure S2).                                    group of dysfunctional CD8 T cells recently identiﬁed in
+We also found that high expression of immune-related genes in                              melanoma, esophageal squamous cell cancer and liver cancer
+HSIL exhibited a protective function, while was associated with                            (21–23). It is reported that extracellular HSPs can trigger
+worse prognosis in tumor tissue (Figure S3).                                               immune responses. Some studies have reported that GRP94, a
+   Then, we analyzed each cluster with speciﬁc characteristics                             member of HSP90, can selectively enhance the production of
+(Figure 2E). The cells of the ﬁrst CD8 clusters (cluster 2)                                cytokines through the indirect action of antigen presenting cells
+expressed resident marker genes such as CD69, EGR1 and                                     (APCs) (24). Earlier studies have also shown that HSPs can carry
+RUNX3 and were deﬁned as tissue-resident CD8 T. Cluster 4,                                 tumor-derived peptides that may induce T-cell mediated
+exhibited high expression levels of exhaustion markers CTLA4,                              immune response, and can stimulate NK cells in the absence
+PDCD1, LAG3, and HAVCR2. Meanwhile, they also presented                                    of antigenic peptides (25). Recently, some studies have reported
+high expression of antigen presentation genes, such as HLA-                                that these cells may be situated between effector function and
+DPA1, HLA-DPB1 and HLA-DRA, and was deﬁned as                                              exhausted function (26). Cluster 8 displayed high expression of
+exhausted CD8 T cells. Cluster 5 uniquely expressed a variety                              effector genes (GZMK, GZMH, NKG7 and CST7), which were
+of heat-shock proteins (HSPA1B, HSPB1, and HSPA1A), and                                    deﬁned as cytotoxic T cells.
+
+
+Frontiers in Immunology | www.frontiersin.org                                          5                                             June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                           Single-Cell for CC Progression
+
+
+
+    Cells in cluster 1 exhibited high expression of naive-related          (Figures 3A, B). Similarly, these cells showed higher effector
+genes such as CCR7, TCF7, LEF1, and SEEL, which were deﬁned                memory, recently activation, and naive score compared to other
+as naive CD4 T cell. Cluster 6 highly expressed CD4, IL2RA, and            groups (Figure 3C and Figure S4). Various studies have
+FOXP3 and was deﬁned as regulatory T cells. Cluster 12 showed              reported that tissue-resident memory CD8+T cells are an
+high expression of LTB and IL7R, which was deﬁned as central               important ﬁrst line of defense from infection in peripheral
+memory T cells. Then, we analyzed the speciﬁc characteristics of           non-lymphoid tissues, such as the mucosal tissues of the
+three NK clusters. Cluster 3 exhibited high expression of effector         respiratory, digestive, and urogenital tracts (28). This memory
+genes (GZMA, GZMB, GNLY and CD160), as well as                             T cell subset is established late during resolution of primary
+chemokines (XCL1, XCL2 and CCL3), deﬁned as effector NK                    infection of those tissues, has a distinct genetic signature (29).
+cells. Cluster 10, had high expression of FGFBP2, CX3CR1 and               C4-exhausted CD8 T cells, were enriched in tumors, and
+FCGR3A, but low expression of resident genes. Due to the high              exhibited high expression levels of immune checkpoint genes,
+expression of FCGR3A, these cells may be recruited from                    antigen presentation and co-stimulatory factors. Meanwhile,
+peripheral blood, suggesting that peripheral NKs are the main              these cells exhibited high exhausted score than other groups
+source of tumor-inﬁltrating NKs. Cluster 9 presented high                  (Figure 3C and Figure S4). C5-effector memory CD8 T cells,
+expression of resident genes (NR4A1, RUNX3 and CD69) and                   were mainly derived from tumors, and exhibited high expression
+secreted different cytokines, which were deﬁned as tissue-                 of CCL1, CCL11, NKG7, GZMB, PRF1, TNFSF10 and KLRB1.
+resident NK cells. Meanwhile, cluster 10 cell highly expressed             They also had high effector and cytotoxicity scores, indicating
+CD63, CD247 and MIF, indicating that these cells were related to           that effector memory CD8 T cell were the main effector cell type
+the function of macrophages. Cluster 7 cells presented a high              in tumors (Figure 3C and Figure S4). C8-cytotoxic CD8 T cells
+expression of the S100A family. The S100A family plays an                  exhibited high expression of GZMA, and CX3CR1 as well as
+important role in the formation and organization of                        immature genes (CCR7, LEF1, SELL and TCF7) and had higher
+immunological synapse between T cells and antigen-presenting               naive scores than other groups, suggesting the early stage of
+cells, which are formed through intercellular binding and                  immune response (Figure 3C and Figure S4). Meanwhile, GSVA
+intracellular signaling transduction (27). Cluster 11 presented            further identiﬁed the biological functional differences of NK/T
+high expression of MKI67, TOP2A, and STMN1, indicating the                 cells among different clusters (Figure 3D and Figure S5).
+enrichment of proliferative immune cells (Figure 2E).                          Then, we performed pseudotime trajectory analysis using
+    In order to evaluate the potential function of each cell cluster       Monocle2 to order each CD8+ T cell along trajectories
+and conﬁrm the immune state of each stage during CC                        according to their expression and transition proﬁles
+progression, we calculated the scores of functional modules for            (Figure 3E). C2 cells were at the beginning of the trajectory,
+the cell cluster, using the AddModuleScore function. It is worth           and differentiated into two directions characterized by C4 cells,
+noting that cluster 4 exhibited higher pre-exhausted and                   or C5/C8 cells, respectively. C4 (fate 1) represented an exhausted
+terminally exhausted scores and cluster 2 exhibited higher                 cell cluster. GSVA analysis showed high enrichment of immune
+effector memory score. Cluster 3, 5, 8, and 10 presented higher            activation signaling pathways, such as T cell-mediated immune
+cytotoxic scores, while cluster 1 exhibited higher naive scores.           response, positive regulation of killing of cells, protection of
+Cluster 6 was associated with a high regulatory score and cluster          complement activation, and immune response to tumor cell
+11 exhibited higher proliferative scores (Figure S4). According to         (Figure 3F). Interestingly, about 43.1% of CD8 T cells in
+the distribution of cell number, we found that HSIL tissue had             tumors were located in the branch. These outcomes indicated
+high enrichment of cluster 2, 3, and 12, indicating the low                that CD8 T cells in tumors underwent an exhausted procedure.
+activation of adaptive or innate immunity, which may be                    C5 and C8 cells represented another fate state (fate 2). C5 cells
+related to persistent HPV infection and abnormal cell                      presented highly expressed chemotactic genes, which can attract
+inﬁltration. The tumor tissue exhibited high inﬁltration of                NK cells, T cells and immature DCs. GSVA analysis showed high
+cluster 4, 5, and 9, which was related to the state of                     enrichment of immune cells-related signaling pathways, such as
+immunosuppressive. However, metastatic lymph node was rich                 regulation of NK cell chemotaxis, mast cell chemotaxis, and
+in naive and effective memory cells, which represented the early           T cells chemotaxis. Meanwhile, these cells were associated with
+stage of immune activation (Figure 2F).                                    NK cell activation, CD8 positive alpha-beta T cell activation and
+                                                                           T cell apoptotic process. These outcomes indicated that these
+Different Immune Status of NK/T Cells in                                   cells can regulate other immune cells function by secreting
+HSIL, Tumor and Metastatic Lymph                                           various cytokines. Thus, cells in cluster 5 can be considered as
+Node Tissue                                                                a transient state between effector function and exhausted
+Immune cell types exhibited different tissue preferences. We               function. Meanwhile, we found that about 36.3% of CD8 T
+quantiﬁed tissue enrichment based on the cell numbers in each              cells in tumors were included in cluster 5. C8 presented a high
+stage and explored the dynamic immune states and cell                      expression of cytotoxic genes such as GZMH, GZMK and
+transitions in tumor-inﬁltrated CD8+ T cells. C2-tissue                    TNFSF10, but low expression of immune checkpoint genes and
+resident memory CD8 T cells, were mainly enriched in HSIL,                 antigen-presentation genes. Meanwhile, it also presented high
+and exhibited high expression level of IL2, IL7R, IL4 and CD69,            expression of naive genes. Interestingly, the majority of CD8 T
+which represented inactivate status of immune response                     cells in lymph node were located in the branch.
+
+
+
+Frontiers in Immunology | www.frontiersin.org                          6                                   June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                              Single-Cell for CC Progression
+
+
+
+
+                     A                                    B                                             C
+
+
+
+
+                     D                                                            E
+
+
+
+
+                                                                                  F
+
+
+
+
+ FIGURE 3 | Difference of immune state among four groups (N, H, T, and L). Proportions of each CD8+ T cell cluster among four groups (A). Violin plots showing the
+ distribution module score for selected genes for each CD8+ T cells cluster. Error bars indicated the means ± SD (B). Violin plots showing the scores of functional
+ modules for each cell CD8+ T cluster, using the AddModuleScore function. (*P < 0.05; ***P < 0.001) (C). Heatmap indicating the enrichment of signaling pathway
+ among four CD8+ T cells cluster (GSVA GO) (D). Trajectory of all CD8+ T cell clusters from all group along pseudotime in a two-dimensional state-space deﬁned by
+ Monocle2. Each point corresponds to a single cell, and each color represents a CD8+ T cell cluster (E). Heatmap indicating the differentially expressed genes (rows)
+ along the pseudotime (F). NS, no signiﬁcant.
+
+
+
+    Overall, our study ﬁrst demonstrated that HSIL was a low                          (Figure 4A). Then, we compared the number of DCs and
+activated immune state (innate immunity), which is                                    macrophages in different lesions. The number of myeloid
+characterized by high inﬁltration of tissue resident memory                           cells in normal tissue was less than that in other groups.
+CD8 T cells. Tumor presented an immunosuppressive state,                              Then, we found that HSIL presented a high percentage of
+which was characterized by inﬁltration of exhausted CD8 T                             macrophages (35.5%) and DCs (47.5%), suggesting the
+cells. Metastatic lymph nodes had low activation of immune                            activation of immune response in HSIL phase. Notably, the
+response, which was characterized by effector memory CD8 T                            percentage of macrophages (33%) and DCs (29.4%) in lymph
+cells and cytotoxic CD8 T cells, indicating early activate stage of                   node were also higher than that in tumors (Figure 4B). GSVA
+immune response.                                                                      showed that HSIL was related to high enrichment of TNF
+                                                                                      signaling pathway, VEGF signaling pathway, T/B cell receptor
+Characterization of Myeloid Cells Across                                              signaling pathway and T cell cytokines production. In tumors,
+Different Lesions                                                                     immune activation-related signaling pathway (innate and
+Next, we performed unsupervised clustering of all myeloid cells.                      adaptive immunity) had been highly enriched, including NK
+A total of 10 clusters emerged within the myeloid lineage,                            cell medicated cytotoxicity, B/T/mast cell activation, toll-like
+including seven clusters (C1, C2, C4, C5, C6, C7, C8) of                              receptor signaling pathway and antigen presentation. Lymph
+macrophages (CD163, MRC1 and CD14) and three clusters                                 node exhibited high enrichment of Th17 cell commitment,
+(C3, C9, C10) of DCs (CD1C, LILRA4 and CLEC10A)                                       IL5 production, Th1 cell cytokines production and ECM
+
+
+Frontiers in Immunology | www.frontiersin.org                                     7                                          June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                                 Single-Cell for CC Progression
+
+
+
+
+                      A                                                B                                C
+
+
+
+
+                      D
+
+
+
+
+                                                                       E
+
+
+
+
+                                                                       F
+
+
+
+
+ FIGURE 4 | Identifying distinct myeloid cell clusters in all samples. t-SNE projection of 10 subsets of myeloid cells (each dot corresponds to one single cell) shown in
+ different colors (A). Proportions of all cell types clusters among four groups (B). Violin plots representing the distribution module score for selected genes for each
+ cluster. Error bars indicated the means ± SD (C). Heatmap indicating the expression of selected gene sets in myeloid cell subtypes (D). Heatmap indicating the
+ differentially expressed genes in seven macrophages subtypes (E). Violin plots showing the scores of functional modules for each macrophages cluster, using the
+ AddModuleScore function. (**P < 0.01; ***P < 0.001) (F). NS, no signiﬁcant.
+
+
+receptor interaction, suggesting immune reconstitution                                  activating IL-1B and regulating the balance of intestinal
+(Figures S6A, B).                                                                       environment. GSVA showed that C1 and C2 were the main
+   Seven macrophage clusters were identiﬁed in our data                                 cell type of macrophages that played an immunomodulatory role
+(Figures 4C, D), of which cluster 1 had high expression levels                          (Figure S7A). C6-Ma-MAFB intriguingly expressed a number of
+of C1QA, MARCO, APOE, and CXCL10, and was enriched in                                   classical monocytic genes such as transcription factors KLF2/4
+tumors and lymph nodes, deﬁned as C1-Ma-C1QA. Meanwhile,                                and NR4A1/2 as well as heat-shock proteins (HSPH1). These
+we found that the up-regulated genes (CD163 and CD68) in C1-                            macrophages speciﬁcally expressed lymphatic vessel endothelial
+Ma-C1QA, were similar to the signatures of TAM, M1 and M2                               hyaluronan receptor 1 (LYVE1) and VEGFA, but the expression
+macrophages. The co-existence of M1 and M2 signatures                                   level of HLA-related genes was low (Figure 4E), which is similar
+indicated that TAMs was more complex than the classical M1/                             to the recently reported LYVE1highMHCIIlow tissue-resident
+M2 model. Cluster 2 had high expression levels of THSB1, FCN1,                          macrophages. Most of these cells resided alongside blood
+VCAN and S100A12, which was deﬁned as C2-Ma-THBS1.                                      vessels and played a critical role in restraining inﬂammation.
+Meanwhile, we found that pro-inﬂammatory cytokines                                      C7-Ma-MKI67 highly expressed cell cycle-associated genes,
+(NLRP3 and IL1B), were expressed in almost all macrophage                               including STMN1, TOP2A, and MKI67. These cells also
+subpopulations, and the C2-Ma-THBS1 was the highest, which                              speciﬁcally expressed the minichromosome maintenance
+was consistent with the role of the NLRP3 inﬂammasome in                                (MCM) protein family genes, including MCM4, MCM5, and
+
+
+Frontiers in Immunology | www.frontiersin.org                                       8                                           June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                         Single-Cell for CC Progression
+
+
+
+MCM7. It is reported that MCMs are mainly expressed in all                antigen, migrate to lymph nodes, prime to T cells (Figure S7B).
+cycling cells throughout the cell cycle, although they are lost in        In addition, we found that most of DC1, DC2 and pDC were
+quiescent and differentiated cells (30). GSVA conﬁrmed that C7            from HSIL tissue or lymph node. cDC1 and cDC2 have been
+cells also played an important role in regulating immune                  used as sources for vaccine immunotherapy and have shown
+activation (similar to C1). C5-Ma-S100A8, expressed cathepsin             encouraging immunological and clinical outcomes. Thus, the
+genes (CSTA, and CSTD) and calcium-binding proteins                       inﬁltrated DCs in HSIL or metastatic lesions may become the
+(S100A8, S100A2 and S100A6) in a tumor-speciﬁc manner,                    target of immunotherapy in the future.
+which were important for ECM remodeling. In fact, cathepsin-
+secreting macrophages have the characteristics of promoting               Difference of Macrophage Types Between
+tumor cell migration and invasion (31). Interestingly, most of            HSIL and Tumor
+C5 macrophages were derived from lymph nodes. In addition,                C1-Ma-C1QA and C2-Ma-THBS1 macrophages are the main
+we found that C5-Ma-S100A8 also exhibited speciﬁcally express             enriched cell types in tumor/lymph node and HSIL, respectively.
+the genes of plasma cell markers (IGHG1, IGHG2, IGHG3,                    Then, we compared the difference between the two macrophages.
+IGHG4 and MZB1), indicating C5 cells and plasma cells play a              C1-Ma-C1QA highly expressed MRC1, APOC1, GPNMB and
+synergistic role in regulating the TME in lymph node. C8-Ma-              CTSD, while C2-Ma-THBS1 highly expressed VCAN, TIMP1,
+SPP1 expressed high levels of TMSB4X, TMSB10 and CSTB. It is              IL1B, EREG, and FCN1(Figures 5A–C). In addition, C1 cells also
+reported that TMSB10 has recently been recognized as being an             presented high expression of antigen-presentation genes such as
+important player in the metastatic cascade including tumor                HLA-DQB1, HLA-DQA1 and HLA-DQA2, indicating the
+angiogenesis, invasion, and metastasis in papillary thyroid               subpopulation was related to immune activation. C2 cells were
+carcinoma (32). CSTB can regulate the polarization of                     associated with adhesion molecular, such as S100A4, S100A9 and
+macrophages in the process of proliferation, migration,                   S100A8. GO analysis conﬁrmed that C1 cells had high enrichment
+invasion and epithelial-mesenchymal transition (EMT) of HCC               of immune effector process, neutrophil activation, cellular
+cells (33). C4-Ma-GZMA also expressed high level of cytotoxicity          response to IF-gamma, and neutrophil activation (Figure S8A),
+genes such as GNLY, FING, NKG7 and GZMA, indicating that                  while C2 cells were associated with lipopolysaccharide response,
+these cells had cytotoxicity (Figure 4D). Macrophages were                neutrophil migration, granulcyte chemotaxis and neutrophil
+signiﬁcantly enriched in HSIL, tumors and lymph node and                  chemotaxis (Figure S8B). Then, we found that C1 cells were the
+displayed different proportions. We could not clearly distinguish         main macrophage type in tumor/lymph tissue, while C2 cells were
+M1 and M2 macrophages using known marker genes such as                    the main type in HSIL (Figure 5D). Interestingly, high expression
+FCGR3A (M1) and CD163 (M2), as they were both expressed in                of C1QA had a better prognosis, but high expression of THBS1
+those cells (Figure 4D), consistent with a previous report (26).          was related to worse prognosis (Figure 5E). Then, we found that
+However, by calculating M1 and M2 signatures and pro- and                 C2-Ma-THBS1 macrophages showed high score of M1 signature
+anti-inﬂammatory scores as well as immune surveillance and                and anti-inﬂammatory score, while C1-Ma-C1QA had high score
+immune escape using related gene sets, we observed a dominant             of M2 polarization signature and pro-inﬂammatory score (Figures
+M2-like phenotype (thought to have a pro-cancer role) in tumor            S9A–D). Meanwhile, we also showed that C1-Ma-C1QA was
+tissue, and a M1-like phenotype in HSIL (thought to have an               associated with high immune surveillance and immune escape
+anti-cancer role). Notably, macrophages in HSIL exhibited                 score (Figures S9E, F). Thus, C1-Ma-C1QA and C2-Ma-THBS1
+higher anti- and pro-inﬂammatory score compared with those                also could be deﬁned as M2-like macrophage and M1-like
+in tumor, indicating the complexity of TME. Importantly, tumor            macrophage, respectively.
+tissue exhibited an immune surveillance and escape scores, which              Then, we used Monocle2 for pseudotime trajectory analysis
+further explained the adverse effects of immunotherapy (Figure 4F).       according to their expression and transition proﬁles. We
+    Then, we deﬁned the DCs subcluster (Figures 4C, D). Three             observed C1-Ma-C1QA and C2-Ma-THBS1 cells were located
+DC subsets, including plasmacytoid DC (pDC), cDC2, and cDC1               at the two ends of trajectory and showed that C2-Ma-THBS1 and
+cells, were characterized by high expression of HLA-DRs and low           C1-Ma-C1QA formed a continuum, but had different expression
+expression of CD14. These cells were further distinguished by             features (Figure 5F). We observed that C2-Ma-THBS1 cells
+speciﬁc expression of LILRA4/BCL11A, CD1C/FCER1A, and                     presented high enrichment of translation initiation, viral
+XCR1/BATF3, respectively. C9-DCs expressed the classical                  transcription, IL-1 signaling pathway, NK-kB signaling
+DC1 marker genes (XCR1 and CLEC9A), representing mature                   pathway, and cytokine-mediated signaling pathway. These
+DCs (CCR7 and LAMP3). Compared with DC1 cells, C3-DC                      results indicated that the activation of these signaling pathways
+(CD1C and FCER1A), also had the unique signatures of DC2.                 imply a progression of tumor. C1-Ma-C1QA presented high
+C3-DC cells also showed a high expression of CD1E in the                  enrichment of neutrophil activation, T cell activation, antigen
+absence of CCR7, HLA-DRA, and CCL19. C10-DC did not                       processing and presentation and IF-gamma mediated signaling
+correspond to any classical DC subset in vivo. They presented             pathway (Figure 5G). In conclusion, these results suggested that
+a high expression of CLEC4C, LILRA4, and LILRA5, namely                   when lesion progressed from HSIL to invasive tumor, the TME
+plasmacytoid DC (pDC). Traditional DCs are classiﬁed into two             underwent a transition from pro-inﬂammatory (M1 signature)
+subsets: cDC1 and cDC2. Their main function is to obtain tumor            to anti-inﬂammatory (M2 signature).
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                         9                                  June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                             Single-Cell for CC Progression
+
+
+
+
+                      A                                         B                                          C
+
+
+
+
+                      D                                         E
+
+
+
+
+                      F                                  G
+
+
+
+
+ FIGURE 5 | The transition of two types of macrophages during tumor progression. Volcano plot showing the top differently genes between two types of
+ macrophages (A). Heatmap indicating differently genes between two types of macrophages (B). Violin plots showing the distribution module score for selected
+ genes for each cluster. Error bars indicated the means ± SD (C). Pie graph showing the proportions of cells among four groups (D). Kaplan–Meier curve showing
+ survival of C1QA, and THBS1 genes in TCGA-SCC patients (E). Trajectory of both two macrophage clusters along pseudotime in a two-dimensional state-space
+ deﬁned by Monocle2. Each point corresponds to a single cell, and each color represents a macrophage cluster (F). Heatmap indicating the differentially expressed
+ genes (rows) along the pseudotime (G).
+
+
+The Transcription Characteristics of                                                  Low quality cluster (C6) will not be discussed further in this
+B Cells Among Different Lesions                                                       article. Notably, we found follicular B cells were mainly
+Some studies have shown that B cells have been a great impact on                      distributed in lymph node (357/518) and plasma B cells were
+the immune regulation of TME and are closely related to the                           distributed in tumor (Figure 6B). Cell reprogramming analysis
+overall survival rate of tumor patients (34, 35). In this study, a                    at the single-cell level revealed the transition path of B cells from
+total of 880 B cells were identiﬁed for further analysis. We re-                      follicular B cells to plasma cells; this demonstrated the complex
+clustered B cells and identiﬁed six sub-clusters (Figures 6A, B).                     functions of B cells in tumor progression (Figure 6D). In
+Then, based on speciﬁc cell markers, we deﬁned clusters 1 as                          addition, we also explored the two types of B cells, and their
+follicular B cells (marked by MS4A1 and CD19), and cluster 2-5                        characteristics and functions during tumor progressive.
+as plasma B cells (marked by IGHG4 and MZB1) (Figure 6C).                             Differential expression analysis revealed high expression of
+
+
+Frontiers in Immunology | www.frontiersin.org                                    10                                         June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                                    Single-Cell for CC Progression
+
+
+
+
+                       A                                                 B                                    C
+
+
+
+
+                       D                                                                       E
+
+
+
+
+                       F
+
+
+
+
+                                                                                               G
+
+
+
+
+ FIGURE 6 | Identifying distinct B cell clusters in all samples. t-SNE projection of three cell types of B cells (each dot corresponds to one single cell) shown in
+ different colors (A). Proportions of all cell types clusters among four groups (B). Violin plots representing the distribution module score for selected genes for each
+ cluster. Error bars indicated the means ± SD (C). Trajectory of all B cell clusters along pseudotime in a two-dimensional state-space deﬁned by Monocle2. Each
+ point corresponds to a single cell (D). Heatmap indicating differently genes among six clusters (E). Heatmap showing the enrichment of biological function in six B
+ cell clusters (GSVA GO) (F). Heatmap showing the enrichment of biological function in six B cell clusters (GSVA KEGG) (G).
+
+
+
+MS4A1, BANK1, CD22, BLK, ARHGAP24, SCIMP, PAX5 and                                        and B cell receptor signaling pathway (Figure S10A).
+FCRL1 in follicular B cells (Figure 6E). Plasma cells were related                        Meanwhile, we found that follicular B also exhibited speciﬁc
+to high expression of IGHG4, XBP1, FKBP11, DERL3 and                                      functional enrichment in tumors, including TNF-signaling
+PRDX4. GSVA showed that follicular B cells were associated                                pathway, IL17 signaling pathway and toll-like signaling
+with immune cells activation and immune effector response.                                pathway, which demonstrated the activation of the natural
+However, plasma cells were related to chemotaxis and cytokines                            immune system. Importantly, follicular B, was mainly enriched
+production and Toll-like receptor signaling pathway                                       in lymph node, and exhibited chemokine signaling, T cell
+(Figures 6F, G).                                                                          receptor signaling pathway and PPAR signaling pathway and
+    Then, we compared the speciﬁc functional characteristics of                           antigen presentation, which can activate adapt immune. These
+follicular B and plasma cells in different lesions. Notably, in HSIL                      results indicated that follicular B mainly came from lymph node.
+tissue, follicular B cells exhibited high functional enrichment of                        Similarly, plasma cells among different lesions had distinct
+chemical carcinogenesis, natural killer cell-medicated cytotocity                         expression programs (Figure S10B). In normal tissue or lymph
+
+
+Frontiers in Immunology | www.frontiersin.org                                        11                                           June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                          Single-Cell for CC Progression
+
+
+
+node, plasma B presented high enrichment of IL-17 signaling              studies have addressed these questions of how TME affects the
+pathway, B cell receptor signaling pathway, TNF signaling                cancer cell during this process. Across multiple studies conducted
+pathway, and antigen presentation. However, in HSIL or                   over the years, including a tentative exploration of chromatin
+tumors, plasma B showed notable complement and                           accessibility during HPV-derive CC, the best description for
+coagulation cascades, chemical carcinogenesis and chemokine-             understanding CC transcriptome diversity at the single-cell level
+cytokine receptor interaction.                                           has not been determined. In this study, we ﬁrst depicted the single-
+                                                                         cell transcriptomic proﬁling of normal cervix, premalignant lesion
+Complex Intercellular Communication                                      (HSIL), primary cervical tumors, and metastatic lymph node, to
+Networks in HSIL, Tumor and Lymph Node                                   reveal the dynamic change of TME subpopulations. Our results
+In order to systematically elucidate the complex cellular                showed that there are signiﬁcant differences in the inﬁltration level
+responses, we attempted to map the ligand-receptor                       of immune cells at different stages of tumor progression. We then
+communication network to better understand the cellular                  found that HSIL exhibited a low, recently activated TME,
+behaviour and the response to neighbouring cells in HSIL,                characterized by an inﬁltration of tissue resident CD8 T cell,
+tumor and lymph node, respectively. We considered the                    effector NK cells, Treg, DC1, pDC, and M1-like macrophages.
+expression levels of ligands and receptors in each cell type and         Tumor tissue showed a notable immunosuppressive TME with
+predicted the molecular interactions between cell populations            high inﬁltration level of exhausted CD8 T cells, resident NK cells
+through speciﬁc protein complexes. We then generated a                   and M2-like macrophages. Interestingly, early immune response
+potential intercellular communication networks among all cells           were observed in metastatic lymph node, characterized by a high
+in the three groups (Figure 7A).                                         inﬁltration of CD4 T cells (naive T cell, and central memory T cell),
+    Then, we compared the interactions of MHC molecules,                 cytotoxic CD8+ T cells, circling NK cells and effector memory CD8
+chemokines, immune receptors, immunostimulators and                      T cells (Figure 8). These results deepen our current understanding
+immune checkpoints among three groups (Figures 7B–D).                    of CC development and progression, and provide a novel
+The results showed that MHC molecules, MIF-CD74/CXCR4,                   therapeutic model for CC in the future.
+and MIF-CD74/CD44 in HSIL and lymph nodes were higher                        Cervical HSIL is a precursor of HPV-associated CC and the
+than those in tumor tissue. However, tumor tissue exhibited              basis of cancer progression, which has not been fully determined.
+higher levels of immune checkpoint-related ligand-receptors,             Growing evidence indicates that the impaired local, rather than
+such as LGALS9-HAVCR2, LAGALS9-CD44, ICOSL-ICOS,                         systemic immune functions plays a key role in the occurrence of
+ICOSL-CTLA4, and ICOSL-CD28. These results further                       cervical carcinogenesis (37). We found a low, recently activated
+proved the existence of immunosuppressive TME of tumor                   TME in HSIL. Dendritic cells are the most effective antigen-
+tissue. Then, we found that CLEC2D/C/E-KLRB1 exhibited                   presenting cells, which have the unique effect of initiating naive T
+strong communication among CD4 T cells, CD8 T cells and                  cells and inducing their functional polarization. Importantly,
+NK cells in HSIL, indicating potential immune activation. Last,          HSIL tissue exhibited high enrichment of DC1 and pDC. It is
+we compared the differences between various signaling pathways           reported that cDC1 excelled in the activation of CTL, which is a
+(Figure 7E). The results showed that HSIL and lymph node                 critical effector cell type of anti-tumor immunity. Regulatory T
+tissue had strong communication in MHC, complement                       cells (CD4+ FOXP3+) are an essential part of balancing the
+activation, and CD46 signaling pathways, which were related              effects of the immune system, so they are very important for
+to immune regulation and activation. However, tumor tissue               immune homeostasis. They can suppress immune responses by
+exhibited strong communication in CCLs, CXCLs, and TIGIT                 ﬁghting various infections and abnormal cells (38). The local
+signaling pathways. These data further demonstrated different            accumulation of activated Tregs in vitally infected tissues has
+immune states in the process of CC development.                          been shown to support immune evasion, resulting in the
+                                                                         persistence of infection (39). Meanwhile, we found HSIL
+                                                                         exhibited high inﬁltration of naive CD4+ and tissue resident
+DISCUSSION                                                               CD8+ T cells. These cells were not anergic, but were inhibited by
+                                                                         inﬁltrated Tregs by secreting IL-10 and TGF-b1. Thus, we
+Recently, CC is considered as a preventable malignant disease,           speculated that HSIL tissue constructed an immune privilege,
+due to the clear etiology of HPV infection and the application of        which is related to persistent HPV infection and lesion
+HPV vaccine (3, 4) With the continuous infection of HPV, various         progression. Similar to lymphocytes, multiple myeloid cell
+oncogenic genome, transcriptome, and epigenetic changes                  subsets were found in the TME of HSIL, and pro-
+accumulate in epithelial cells in a gradual manner, affecting            inﬂammatory and anti-tumor macrophages (M1-like
+various signaling pathways driving CC (3, 4). TME targeting              macrophages) were the dominant cell subpopulations, which
+strategy provides a novel treatment option for cancer treatment          were also suppressed by Tregs. In fact, the outcome of lesion
+(36); however, because the immune microenvironment of CC is              regression or progression will depend on which of two forces
+largely unknown, these protocols have yet been widely applied in         dominate the dialogue.
+CC patients. For example, how HPV infection induces the                      Different from immune microenvironment in HSIL tissue,
+occurrence of HSIL, why HSIL can progress to invasive tumor,             tumor tissue exhibited a notable immunosuppression with high
+and why cervical cancer occurs easily lymph node metastasis. No          inﬁltration of exhausted CD8 T cells, resident NK cells and M2-
+
+
+
+Frontiers in Immunology | www.frontiersin.org                       12                                    June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                              Single-Cell for CC Progression
+
+
+
+
+                         A
+
+
+
+
+                         B                                     C                                      D
+
+
+
+
+                         E
+
+
+
+
+ FIGURE 7 | The dense network and multiple cellular connections. Circos plot showing the interactions between ligands and receptors across cell types in HSIL(left),
+ tumor (middle), and lymph node (right) (A). Bubble diagram showing MHC moleculars, immune receptors, chemokine and immune checkpint among different
+ immune cells in HSIL (B), tumor (C) and lymph node (D). The association of different signaling pathways among different immune cells in HSIL, tumor and lymph
+ node group (E).
+
+
+
+
+ FIGURE 8 | Summary of conclusion.
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                                    13                                          June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                           Single-Cell for CC Progression
+
+
+
+like macrophages, which was consistent with other studies of                component of the immune response to disseminated disease
+lung cancer and liver cancer (40, 41). CD8+ T cells are the most            (48). However, despite the signiﬁcant enhancement of effector
+important immune cells that regulate the tumor                              memory CD8 T cells inﬁltration, the tumor developed, indicating
+microenvironment (42). We observed the continuous evolution                 that these T cells could not prevent the spread of CC.
+of CD8+ T cells in CC at different stages. Unlike the high                      Different immune microenvironment means different
+inﬁltration of tissue-resident CD8+ T cell, tumors exhibited the            immunotherapy strategies. When the lesion develops to the
+most high inﬁltration of exhausted CD8+ T cells, which                      HSIL stage, the tumor environment showed a low, and recently
+represented a dysfunction. Similar to our results, recent studies           activated state. It is well known that cytokines can be used by
+by Gu et al. reported that tumor tissue exhibited high enrichment           tumors to suppress the immune response, or the immune system
+of CD8 T cells with high expression level of immune checkpoint              to induce immune response (49). Therefore, the addition of
+genes such as LAG3, PDCD1 and HAVCR2/TIM3 in CC tissue                      exogenous cytokines is conducive to the clarity of the abnormal
+(43). In this study, we found that these cells also exerted indirect        cells or HPV infection. Among a variety of cytokines, ILs and
+cytotoxicity by secreting chemotaxis, such as CCL1, CCL5,                   IFNs have been the most widely and efﬁciently used in cancer
+CLL11 and CX3CR1, which can attract NK cells, T cells and                   treatment (50). In addition, we found that both HSIL and lymph
+immature DCs to TME lesion. This is partly due to the chronic               nodes presented high inﬁltration of DCs. DCs vaccine is
+stimulation of tumor antigens and the continuous remodeling of              composed of powerful antigen-presenting cells (APCs) (51),
+TME, which may eventually alter the phenotype and function of               which can induce effective immune responses, and may be a
+immune subsets. Similar to previous studies, tumor tissue had               potential method for the treatment of HSIL or metastatic CC.
+more inﬁltration of M2-like macrophages, and it has anti-                   Tumor-associated macrophages (TAMs), are an important
+inﬂammatory and tumor promoting effects, which will further                 component of tumor microenvironment in tumor tissue, which
+dampen the anti-tumor ability of cytotoxic CD8+ T cells (44, 45).           can regulate immune response and promote tumor progression
+In this study, we found that macrophages enriched in tumor                  (52). The researchers also pointed out that macrophage colony-
+tissue exhibited high expression of CD163 and CD68 (M2-like                 stimulating factor (M-CSF) is vital for the shift of microglia/
+macrophages). It is reported that the intraepithelial ﬁltration of          macrophage to M2 subtype, and induces tumor proliferation
+CD68 + and CD163+ macrophages will increase, as the disease                 (51). BLZ945, a CSF inhibitor, has been tested to target TAMs
+evolves from HPV infection and CIN to invasive disease (46). In             with satisfactory survival with elimination of tumor cells and
+addition, these cells contribute to the immune escape of tumors,            decrease of M2 in TAM (53). Thus, therapies targeting the
+and are thus related to tumor progression (46). A recent study              transformation of macrophage may be effect to inhibit lesion
+found that CC expressing higher CCL22, and Foxp3 markers was                from HSIL to tumor. Immunotherapy with immune checkpoint
+more aggressive, resulting in poor overall survival, regardless of          inhibitors (ICIs) has changed the treatment paradigm for various
+FIGO stage or disease subtypes (47). Further, the study also                cancer types and improved outcomes for patients with advanced
+showed that the expression of CCL22 was mainly localized                    or metastatic cancer (54). In this study, we found that some CD8
+majorly to M2-like macrophages carrying CD163 positive (47).                T cells expressed high levels of immune checkpoint genes in
+Meanwhile, these macrophages have regulatory, and can                       tumor or metastatic lymph node, such as PD-1, PD-L1 and
+promote Tregs migration and differentiation.                                CTLA4, suggesting that ICIs can be effective for CC treatment.
+    Interestingly, metastatic lymph node exhibited the early stage          However, our study also had some limitations, such as the
+of immune response, characterized by the inﬁltration of naive               relatively low coverage of 3’ end sequencing and limited
+CD4 T cell, central memory CD4 T cell, circling NK cells,                   sample size. Furthermore, similar to most single-cell studies of
+cytotoxic CD8+ T cells and effector memory CD8 T cells. In                  observational nature, this hypothesis should be tested with more
+addition, macrophages with high expression of IGHG1 and                     research. Regarding the cellular changes found in this study,
+IGHG2 (cluster C5-Ma-S100A8) were enriched in lymph node.                   RNA in situ hybridization and immunohistochemistry can help
+Notably, the early activation marker of immune response CD25                identify changes in speciﬁc cell subsets. Biological functional
+was highly expressed in lymph nodes. Cytotoxic CD8+ T cells are             validations, such as cytokine measurements or cytotoxicity
+a type of immune cell type that can kill abnormal cells. In lymph           assays, was awaited to explore the underlying mechanisms.
+node, cluster 8 was the main CD8+ T cell type, and showed high              Therefor, the results should be interpreted with caution.
+expression of GZMK and KLRG1, which appeared to be distinct                 Nevertheless, unlike published studies (43, 55), to the best of
+from conventional T cell subtype. Compared with conventional                our knowledge, this study ﬁrst provided an important
+effector T cells, these cells expressed lower levels of cytotoxic           understanding of TME at different stages of CC progression.
+markers (GZMB, GZMB, and GNLY) and high levels of naive                         In conclusion, we analyzed the single-cell atlas of normal
+markers (CCR7 and LEF1), and thus may possibly represent cells              cervix, premalignant lesion (HSIL), primary cervical tumors, and
+in a transition state from naive to effector T cells. Meanwhile, we         metastatic lymph node. Our results elucidated the characteristic
+also found that naive CD4 T cells were mainly cell types in                 of TME changes from precancerous lesions to invasive tumor, to
+metastatic lymph node, indicating that these cells were the source          metastatic lymph node. These ﬁndings provide in-depth insights
+of cytotoxic CD8+ T cells. The adaptive immune response of                  into the characteristics of CC and potential therapeutic methods
+effector memory CD8+ T cells (Tem) is considered to be a central            in the future.
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                          14                                  June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                                   Single-Cell for CC Progression
+
+
+
+
+DATA AVAILABILITY STATEMENT                                                         SUPPLEMENTARY MATERIAL
+The datasets presented in this study can be found in online                         The Supplementary Material for this article can be found online
+repositories. The names of the repository/repositories and                          at: https://www.frontiersin.org/articles/10.3389/ﬁmmu.2022.
+accession number(s) can be found below: www.ebi.ac.uk/                              897366/full#supplementary-material
+biostudies/arrayexpress/studies/. accession: E-MTAB-12305.
+                                                                                    Supplementary Figure 1 | The distribution of cells in different groups. t-SNE
+                                                                                    projection of 15 cluster of all myeloid cells (each dot corresponds to one single cell) (A).
+                                                                                    t-SNE showing the distribution of cells in four groups (B). The proportions of all cells
+                                                                                    annotated in each group (C). t-SNE plot of all cell types annotated in each groups (D).
+ETHICS STATEMENT
+                                                                                    Supplementary Figure 2 | The functional enrichment of NK/T cells among
+This study was approved by the institutional ethics review board                    different groups (N, H, T, and L).
+of Shanghai OB/GYN Hospital.
+                                                                                    Supplementary Figure 3 | Violin plots showing the scores of functional modules
+                                                                                    for each cell cluster, using the AddModuleScore function.
+
+                                                                                    Supplementary Figure 4 | Kaplan–Meier curve showing survival of selected
+AUTHOR CONTRIBUTIONS                                                                immune-related genes expressed in H (A) and T samples (B). All patients were from
+                                                                                    TCGA database.
+CL contributed equally to this work. CL collected the data and
+did the statistical analysis, CL and KH organized and                               Supplementary Figure 5 | The difference of functional enrichment among
+submitted the manuscript. KH guided the whole process.                              different clusters (C2, 4, 5, and C8).
+
+All authors contributed to the article and approved the                             Supplementary Figure 6 | Biological difference of all myeloid cells among four
+submitted version.                                                                  groups (N, H, T, and L). Heatmap showing the enrichment of biological function in
+                                                                                    four groups (KEGG) (A). Heatmap showing the enrichment of biological function in
+                                                                                    four groups (GO) (B).
+
+                                                                                    Supplementary Figure 7 | The function of macrophages and DCs among different
+FUNDING                                                                             clusters. Heatmap showing the enrichment of biological function (GO) and (KEGG)
+                                                                                    among seven macrophage clusters (A). Heatmap showing the enrichment of
+This study was supported by the National Natural Science
+                                                                                    biological function in three DC clusters (GO) an (KEGG) among three DCs clusters (B).
+Foundation of China (Grant No. 82173188) to KH, the
+Clinical Research Plan of SHDC (SHDC2020CR1045B,                                    Supplementary Figure 8 | The functional difference between C1-Ma-C1QA and
+SHDC2020CR6009) to KH, the Shanghai Municipal Health                                C2-Ma-THBS1 macrophages. Circle map showing the GO biological function with
+Commission (20194Y0085) to CL, and the Shanghai “Rising                             corresponding genes in C1-Ma-C1QA macrophage (A). Circle map showing the GO
+                                                                                    biological function with corresponding genes in C2-Ma-THBS1 macrophage (B).
+Stars of Medical Talent” Youth Development Program
+(SHWSRS2020087) to CL.                                                              Supplementary Figure 9 | Comparison of immune function between C1-Ma-
+                                                                                    C1QA and C2-Ma-THBS1 macrophages. Violin plots showing the
+                                                                                    AddModuleScore differences of M1-polarization (A), M2-polarization (B), pro-
+                                                                                    inﬂammatory (C), anti-inﬂammatory (D), immune surveillance (E), and immune
+                                                                                    escape (F) between C1-Ma-C1QA and C2-Ma-THBS1 macrophages.
+ACKNOWLEDGMENTS
+                                                                                    Supplementary Figure 10 | The function of follicular B cells and plasma cells
+We thank OE Biotech Co., Ltd (Shanghai, China) for providing                        among four groups (N, H, T and L). Heatmap showing the enrichment of biological
+single-cell RNA-seq, Dr. Yongbing Ba and Qingzhen Zi for                            function in follicular B cells among four groups (A). Heatmap showing the
+assistance with bioinformatics.                                                     enrichment of biological function in plasma cell among four groups (B).
+
+
+
+REFERENCES                                                                           6. Pfaffenzeller MS, Franciosi MLM, Cardoso AM. Purinergic Signaling and
+                                                                                        Tumor Microenvironment in Cervical Cancer. Purinergic Signal (2020) 16
+ 1. Vu M, Yu J, Awolude OA, Chuang L. Cervical Cancer Worldwide. Curr Probl             (1):123–35. doi: 10.1007/s11302-020-09693-3
+    Cancer (2018) 42(5):457–65. doi: 10.1016/j.currproblcancer.2018.06.003           7. Bader JE, Voss K, Rathmell JC. Targeting Metabolism to Improve the Tumor
+ 2. Cohen PA, Jhingran A, Oaknin A, Denny L. Cervical Cancer. Lancet (2019)             Microenvironment for Cancer Immunotherapy. Mol Cell (2020) 78(6):1019–
+    393(10167):169–82. doi: 10.1016/S0140-6736(18)32470-X                               33. doi: 10.1016/j.molcel.2020.05.034
+ 3. Hu Z, Ma D. The Precision Prevention and Therapy of HPV-Related Cervical         8. Serratì S, De Summa S, Pilato B, Petriella D, Lacalamita R, Tommasi S, et al.
+    Cancer: New Concepts and Clinical Implications. Cancer Med (2018) 7                 Next-Generation Sequencing: Advances and Applications in Cancer
+    (10):5217–36. doi: 10.1002/cam4.1501                                                Diagnosis. Onco Targets Ther (2016) 9:7355–65. doi: 10.2147/OTT.S99807
+ 4. Burd EM. Human Papillomavirus and Cervical Cancer. Clin Microbiol Rev            9. Suvà ML, Tirosh I. Single-Cell RNA Sequencing in Cancer: Lessons Learned
+    (2003) 16(1):1–17. doi: 10.1128/CMR.16.1.1-17.2003                                  and Emerging Challenges. Mol Cell (2019) 75(1):7–12. doi: 10.1016/
+ 5. Lin M, Ye M, Zhou J, Wang ZP, Zhu X. Recent Advances on the Molecular               j.molcel.2019.05.003
+    Mechanism of Cervical Carcinogenesis Based on Systems Biology                   10. Li C, Guo L, Li S, Hua K. Single-Cell Transcriptomics Reveals the Landscape
+    Technologies. Comput Struct Biotechnol J (2019) 17:241–50. doi: 10.1016/            of Intra-Tumoral Heterogeneity and Transcriptional Activities of ECs in CC.
+    j.csbj.2019.02.001                                                                  Mol Ther Nucleic Acids (2021) 24:682–94. doi: 10.1016/j.omtn.2021.03.017
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                                  15                                               June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                                    Single-Cell for CC Progression
+
+
+
+11. Dobin A, Davis CA, Schlesinger F, Drenkow J, Zaleski C, Jha S, et al. STAR:            31. Oelschlaegel D, Weiss Sadan T, Salpeter S, Krug S, Blum G, Schmitz W, et al.
+    Ultrafast Universal RNA-Seq Aligner. Bioinformatics (2013) 29(1):15–21.                    Cathepsin Inhibition Modulates Metabolism and Polarization of Tumor-
+    doi: 10.1093/bioinformatics/bts635                                                         Associated Macrophages. Cancers (Basel) (2020) 12(9):2579. doi: 10.3390/
+12. Macosko EZ, Basu A, Satija R, Nemesh J, Shekhar K, Goldman M, et al. Highly                cancers12092579
+    Parallel Genome-Wide Expression Proﬁling of Individual Cells Using                     32. Zhang XJ, Su YR, Liu D, Xu DB, Zeng MS, Chen WK. Thymosin Beta 10
+    Nanoliter Droplets. Cell (2015) 161(5):1202–14. doi: 10.1016/j.cell.2015.05.002            Correlates With Lymph Node Metastases of Papillary Thyroid Carcinoma.
+13. Chen Z, Zhao M, Li M, Sui Q, Bian Y, Liang J, et al. Identiﬁcation of                      J Surg Res (2014) 192(2):487–93. doi: 10.1016/j.jss.2014.05.066
+    Differentially Expressed Genes in Lung Adenocarcinoma Cells Using Single-              33. Lee MJ, Yu GR, Park SH, Cho BH, Ahn JS, Park HJ, et al. Identiﬁcation of
+    Cell RNA Sequencing Not Detected Using Traditional RNA Sequencing and                      Cystatin B as a Potential Serum Marker in Hepatocellular Carcinoma. Clin
+    Microarray. Lab Invest (2020) 100(10):1318–29. doi: 10.1038/s41374-020-                    Cancer Res (2008) 14(4):1080–9. doi: 10.1158/1078-0432.CCR-07-1615
+    0428-1                                                                                 34. Chen J, Tan Y, Sun F, Hou L, Zhang C, Ge T, et al. Single-Cell Transcriptome
+14. Butler A, Hoffman P, Smibert P, Papalexi E, Satija R. Integrating Single-Cell              and Antigen-Immunoglobin Analysis Reveals the Diversity of B Cells in non-
+    Transcriptomic Data Across Different Conditions, Technologies, and Species.                Small Cell Lung Cancer. Genome Biol (2020) 21(1):152. doi: 10.1186/s13059-
+    Nat Biotechnol (2018) 36(5):411–20. doi: 10.1038/nbt.4096                                  020-02064-6
+15. Yu G, Wang LG, Han Y, He QY. Clusterproﬁler: An R Package for Comparing                35. Tokunaga R, Naseem M, Lo JH, Battaglin F, Soni S, Puccini A, et al. B Cell and
+    Biological Themes Among Gene Clusters. OMICS (2012) 16(5):284–7.                           B Cell-Related Pathways for Novel Cancer Treatments. Cancer Treat Rev
+    doi: 10.1089/omi.2011.0118                                                                 (2019) 73:10–9. doi: 10.1016/j.ctrv.2018.12.001
+16. Cillo AR, Kürten CHL, Tabib T, Qi Z, Onkar S, Wang T, et al. Immune                    36. Roma-Rodrigues C, Mendes R, Baptista PV, Fernandes AR. Targeting Tumor
+    Landscape of Viral- and Carcinogen-Driven Head and Neck Cancer.                            Microenvironment for Cancer Therapy. Int J Mol Sci (2019) 20(4):840.
+    Immunity (2020) 52(1):183–199.e9. doi: 10.1016/j.immuni.2019.11.014                        doi: 10.3390/ijms20040840
+17. Chung W, Eum HH, Lee HO, Lee KM, Lee HB, Kim KT, et al. Single-Cell                    37. Gupta S, Kumar P, Das BC. HPV: Molecular Pathways and Targets. Curr
+    RNA-Seq Enables Comprehensive Tumour and Immune Cell Proﬁling in                           Probl Cancer (2018) 42(2):161–74. doi: 10.1016/j.currproblcancer.2018.03.003
+    Primary Breast Cancer. Nat Commun (2017) 8:15081. doi: 10.1038/                        38. Tanaka A, Sakaguchi S. Regulatory T Cells in Cancer Immunotherapy. Cell
+    ncomms15081                                                                                Res (2017) 27(1):109–18. doi: 10.1038/cr.2016.151
+18. Trapnell C, Cacchiarelli D, Grimsby J, Pokharel P, Li S, Morse M, et al. The           39. Visser J, Nijman HW, Hoogenboom BN, Jager P, van Baarle D, Schuuring E,
+    Dynamics and Regulators of Cell Fate Decisions are Revealed by                             et al. Frequencies and Role of Regulatory T Cells in Patients With (Pre)
+    Pseudotemporal Ordering of Single Cells. Nat Biotechnol (2014) 32(4):381–                  Malignant Cervical Neoplasia. Clin Exp Immunol (2007) 150(2):199–209.
+    6. doi: 10.1038/nbt.2859                                                                   doi: 10.1111/j.1365-2249.2007.03468.x
+19. Aibar S, Gonzá lez-Blas CB, Moerman T, Huynh-Thu VA, Imrichova H,                     40. Chong ZX, Ho WY, Yeap SK, Wang ML, Chien Y, Verusingam ND, et al.
+    Hulselmans G, et al. SCENIC: Single-Cell Regulatory Network Inference and                  Single-Cell RNA Sequencing in Human Lung Cancer: Applications,
+    Clustering. Nat Methods (2017) 14(11):1083–6. doi: 10.1038/nmeth.4463                      Challenges, and Pathway Towards Personalized Therapy. J Chin Med Assoc
+20. Sade-Feldman M, Yizhak K, Bjorgaard SL, Ray JP, de Boer CG, Jenkins RW,                    (2021) 84(6):563–76. doi: 10.1097/JCMA.0000000000000535
+    et al. Deﬁning T Cell States Associated With Response to Checkpoint                    41. Heinrich S, Craig AJ, Ma L, Heinrich B, Greten TF, Wang XW. Understanding
+    Immunotherapy in Melanoma. Cell (2018) 175(4):998–1013.e20.                                Tumour Cell Heterogeneity and its Implication for Immunotherapy in Liver
+    doi: 10.1016/j.cell.2018.10.038                                                            Cancer Using Single-Cell Analysis. J Hepatol (2021) 74(3):700–15.
+21. Vento-Tormo R, Efremova M, Botting RA, Turco MY, Vento-Tormo M, Meyer                      doi: 10.1016/j.jhep.2020.11.036
+    KB, et al. Single-Cell Reconstruction of the Early Maternal-Fetal Interface in         42. van der Leun AM, Thommen DS, Schumacher TN. CD8+ T Cell States in
+    Humans. Nature (2018) 563(7731):347–53. doi: 10.1038/s41586-018-0698-6                     Human Cancer: Insights From Single-Cell Analysis. Nat Rev Cancer (2020) 20
+22. Dinh HQ, Pan F, Wang G, Huang QF, Olingy CE, Wu ZY, et al. Integrated                      (4):218–32. doi: 10.1038/s41568-019-0235-4
+    Single-Cell Transcriptome Analysis Reveals Heterogeneity of Esophageal                 43. Gu M, He T, Yuan Y, Duan S, Li X, Shen C. Single-Cell RNA Sequencing
+    Squamous Cell Carcinoma Microenvironment. Nat Commun (2021) 12                             Reveals Multiple Pathways and the Tumor Microenvironment Could Lead to
+    (1):7335. doi: 10.1038/s41467-021-27599-5                                                  Chemotherapy Resistance in Cervical Cancer. Front Oncol (2021) 11:753386.
+23. Zheng C, Zheng L, Yoo JK, Guo H, Zhang Y, Guo X, et al. Landscape of                       doi: 10.3389/fonc.2021.753386
+    Inﬁltrating T Cells in Liver Cancer Revealed by Single-Cell Sequencing. Cell           44. Chen Z, Zhou L, Liu L, Hou Y, Xiong M, Yang Y, et al. Single-Cell RNA
+    (2017) 169(7):1342–1356.e16. doi: 10.1016/j.cell.2017.05.035                               Sequencing Highlights the Role of Inﬂammatory Cancer-Associated
+24. Ueda G, Tamura Y, Hirai I, Kamiguchi K, Ichimiya S, Torigoe T, et al. Tumor-               Fibroblasts in Bladder Urothelial Carcinoma. Nat Commun (2020) 11
+    Derived Heat Shock Protein 70-Pulsed Dendritic Cells Elicit Tumor-Speciﬁc                  (1):5077. doi: 10.1038/s41467-020-18916-5
+    Cytotoxic T Lymphocytes (CTLs) and Tumor Immunity. Cancer Sci (2004) 95                45. Zhang L, Li Z, Skrzypczynska KM, Fang Q, Zhang W, O'Brien SA, et al. Single-
+    (3):248–53. doi: 10.1111/j.1349-7006.2004                                                  Cell Analyses Inform Mechanisms of Myeloid-Targeted Therapies in Colon
+25. Zhou YJ, Messmer MN, Binder RJ. Establishment of Tumor-Associated                          Cancer. Cell (2020) 181(2):442–459.e29. doi: 10.1016/j.cell.2020.03.048
+    Immunity Requires Interaction of Heat Shock Proteins With CD91. Cancer                 46. den Boon JA, Pyeon D, Wang SS, Horswill M, Schiffman M, Sherman M, et al.
+    Immunol Res (2014) 2(3):217–28. doi: 10.1158/2326-6066.CIR-13-0132                         Molecular Transitions From Papillomavirus Infection to Cervical Precancer
+26. Zhang Q, He Y, Luo N, Patel SJ, Han Y, Gao R, et al. Landscape and Dynamics                and Cancer: Role of Stromal Estrogen Receptor Signaling. Proc Natl Acad Sci
+    of Single Immune Cells in Hepatocellular Carcinoma. Cell (2019) 79(4):829–                 U S A (2015) 112(25):E3255–64. doi: 10.1073/pnas.1509322112
+    845.e20. doi: 10.1016/j.cell.2019.10.003                                               47. Wang Q, Schmoeckel E, Kost BP, Kuhn C, Vattai A, Vilsmaier T, et al. Higher
+27. Steiner J, Marquardt N, Pauls I, Schiltz K, Rahmoune H, Bahn S, et al. Human               CCL22+ Cell Inﬁltration is Associated With Poor Prognosis in Cervical
+    CD8(+) T Cells and NK Cells Express and Secrete S100B Upon Stimulation.                    Cancer Patients. Cancers (Basel) (2019) 11(12):2004. doi: 10.3390/
+    Brain Behav Immun (2011) 25(6):1233–41. doi: 10.1016/j.bbi.2011.03.015                     cancers11122004
+28. Topham DJ, Reilly EC. Tissue-Resident Memory CD8+ T Cells: From                        48. Wu X, Wu P, Shen Y, Jiang X, Xu F. CD8+ Resident Memory T Cells and Viral
+    Phenotype to Function. Front Immunol (2018) 9:515. doi: 10.3389/                           Infection. Front Immunol (2018) 9:2093. doi: 10.3389/ﬁmmu.2018.02093
+    ﬁmmu.2018.00515                                                                        49. Dranoff G. Cytokines in Cancer Pathogenesis and Cancer Therapy. Nat Rev
+29. Corgnac S, Boutet M, Kfoury M, Naltet C, Mami-Chouaib F. The Emerging                      Cancer (2004) 4(1):11–22. doi: 10.1038/nrc1252
+    Role of CD8+ Tissue Resident Memory T (TRM) Cells in Antitumor                         50. Wolff JE, Wagner S, Reinert C, Gnekow A, Kortmann RD, Kühl J, et al.
+    Immunity: A Unique Functional Contribution of the CD103 Integrin. Front                    Maintenance Treatment With Interferon-Gamma and Low-Dose
+    Immunol (2018) 9:1904. doi: 10.3389/ﬁmmu.2018.01904                                        Cyclophosphamide for Pediatric High-Grade Glioma. J Neurooncol (2006)
+30. Yu S, Wang G, Shi Y, Xu H, Zheng Y, Chen Y. MCMs in Cancer: Prognostic                     79(3):315–21. doi: 10.1007/s11060-006-9147-8
+    Potential and Mechanisms. Anal Cell Pathol (Amst) (2020) 2020:3750294.                 51. Santin AD, Bellone S, Roman JJ, Burnett A, Cannon MJ, Pecorelli S.
+    doi: 10.1155/2020/3750294                                                                  Therapeutic Vaccines for Cervical Cancer: Dendritic Cell-Based
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                                         16                                           June 2022 | Volume 13 | Article 897366
+Li and Hua                                                                                                                                    Single-Cell for CC Progression
+
+
+
+    Immunotherapy. Curr Pharm Des (2005) 11(27):3485–500. doi: 10.2174/                  Conﬂict of Interest: The authors declare that the research was conducted in the
+    138161205774414565                                                                   absence of any commercial or ﬁnancial relationships that could be construed as a
+52. Singh S, Mehta N, Lilan J, Budhthoki MB, Chao F, Yong L. Initiative Action of        potential conﬂict of interest.
+    Tumor-Associated Macrophage During Tumor Metastasis. Biochim Open
+    (2017) 4:8–18. doi: 10.1016/j.biopen.2016.11.002                                     Publisher’s Note: All claims expressed in this article are solely those of the authors
+53. Pyonteck SM, Akkari L, Schuhmacher AJ, Bowman RL, Sevenich L, Quail DF,              and do not necessarily represent those of their afﬁliated organizations, or those of
+    et al. CSF-1R Inhibition Alters Macrophage Polarization and Blocks Glioma            the publisher, the editors and the reviewers. Any product that may be evaluated in
+    Progression. Nat Med (2013) 19(10):1264–72. doi: 10.1038/nm.3337                     this article, or claim that may be made by its manufacturer, is not guaranteed or
+54. Sherer MV, Kotha NV, Williamson C, Mayadev J. Advances in                            endorsed by the publisher.
+     Immunotherapy for Cervical Cancer: Recent Developments and Future
+     Directions. Int J Gynecol Cancer (2022) 32(3):281–7. doi: 10.1136/ijgc-             Copyright © 2022 Li and Hua. This is an open-access article distributed under the
+     2021-002492                                                                         terms of the Creative Commons Attribution License (CC BY). The use, distribution or
+55. Peng T, Phasouk K, Bossard E, Klock A, Jin L, Laing KJ, et al. Distinct              reproduction in other forums is permitted, provided the original author(s) and the
+    Populations of Antigen-Speciﬁc Tissue-Resident CD8+ T Cells in Human                 copyright owner(s) are credited and that the original publication in this journal is
+    Cervix Mucosa. JCI Insight (2021) 6(15):e149950. doi: 10.1172/jci.insight.           cited, in accordance with accepted academic practice. No use, distribution or
+    149950                                                                               reproduction is permitted which does not comply with these terms.
+
+
+
+
+Frontiers in Immunology | www.frontiersin.org                                       17                                            June 2022 | Volume 13 | Article 897366
+

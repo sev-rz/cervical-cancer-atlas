@@ -1,0 +1,818 @@
+Supplementary Figure
+Figure S1. Heterogeneity of cell composition among patients.
+A) UMAP plot colored by patient identity number. Localized patients: CC1, CC3, and CC6.
+Regional patients: CC4, CC7, CC10 and CC11. Metastatic patients: CC2, CC5, CC8 and
+CC9.
+B) Sankey plot illustrating the proportion of 5 major cell types in 11 CC patients. The cell
+cluster colors are identified in Fig.1B.
+
+
+Figure S2. Analysis of TME landscapes, Related to Figure 1.
+A) UMAP plots showing the TME cell clusters and cell densities across different tissue
+groups with all cells included.
+B) Down-sampling analysis showing the results are reproducible and not influenced by the
+total number of cells from each group.
+
+
+Figure S3. Characterization of epithelial cell subsets.
+A) UMAP plot showing average z-score expression of cell cycle gene signatures.
+B) Heatmap shows CNVs for tumor subsets with the reference of fibroblasts. The results
+were inferred by inferCNVpy.
+C) Dot plots showing the MHC class I and II gene expression of epithelial cell subsets.
+D) Boxplots showing the pEMT score of epithelial cells in 3 groups in external validation
+dataset. Statistical significance was analyzed using Kruskal-Wallis test. The boxplots
+display the median, upper quartile, and lower quartile.
+E) Dot plots showing the chemokine gene expression of epithelial cell in 3 groups in
+external validation dataset.
+
+
+Figure S4. The phenotype diversity of macrophage.
+A) UMAP plot of the macrophage (denoted by colors).
+B) Dot plot showing the expression of marker genes of each macrophage subsets. Dot size
+represents the fraction of cells expressing the given gene, with colors indicating the
+normalized expression levels.
+C) Expression levels and frequencies of genes composing the M1-like, M2-like,
+angiogenesis and checkpoint genes across myeloid cell clusters.
+D) Heatmap showing the ORs of myeloid-derived cell subsets occurring in each group.
+*OR > 1.5 indicates significant enrichment of the subset in the corresponding tissue.
+E) Violin plot showing the expression of cytokines for each macrophage subset. Colors
+represent different cell subsets.
+F) GSEA enrichment plot showing the upregulated pathways (blue) and downregulated
+pathways (green) of Mac_CCL20 compared to other macrophage subsets.
+G) GSEA analysis of Mac_CCL20 subset.
+H) Circle plots show cell-cell interaction number differences of macrophage and neutrophils
+
+                                                                                           1
+in localized, regional and metastatic CC samples.
+
+
+Figure S5. Endothelial cell transcriptomes altered during CC metastasis.
+A) The enriched GO terms of EC subclusters. a. lymph vessel morphogenesis.
+B) GSEA analysis showing the upregulated pathways of capEC2 compared to other EC
+subsets.
+C) GSEA analysis showing the downregulated pathways of capEC2 compared to other EC
+subsets.
+D) Differentially expressed genes of capEC2.
+E) Circle plots showing the VEGF signaling inferred by CellChat among epithelial cell and
+ECs.
+F) Dot plot depicting ligand-receptor interactions between epithelial cell and ECs.
+Communication probability and P values were calculated by CellChat, and were indicated
+by circle colour and size, respectively.
+
+
+Figure S6. Additional analysis of figure 6.
+A) Violin plot showing the expression of OSM for each cell subset. Colors represent
+different cell subsets.
+B) Violin plot showing the expression of OSMR for each cell subset. Colors represent
+different cell subsets.
+C-D) Correlation of OSM (C) and OSMR (D) expression with infiltration level of indicated
+cell types in CC samples. Spearman’s correlation coefficients and P values are shown.
+TPM, transcript count per million reads.
+E) Correlation of TGFBR1 and TGFBR2 levels with CXCL1, CXCL2 and CXCL3 expression
+in CC samples. Spearman’s correlation coefficients and P values are shown. TPM,
+transcript count per million reads.
+
+
+Figure S7. Additional analysis of figure 7.
+A) Circle plots depicting cell-cell interaction strength from CellChat analysis of scRNA-seq
+dataset.
+B) Bubble plots of conserved ligand-receptor pairs shared between scRNA-seq modalities.
+Bubble size indicates interaction probability.
+C) Circle plots depicting cell-cell interaction strength from CellChat analysis of ST dataset.
+D) Bubble plots of conserved ligand-receptor pairs shared between ST modalities. Bubble
+size indicates interaction probability.
+E-F) Heatmaps comparing TGFβ signaling interaction strengths in (E) scRNA-seq and (F)
+ST data.
+
+
+
+
+                                                                                            2
+A                                                   Localized                 Regional              Metastatic
+                                              CC1                      CC4                    CC2
+                                              CC3                      CC7                    CC5
+                                              CC6                      CC10                   CC8
+                                                                       CC11                   CC9
+
+
+
+
+UMAP_2                            UMAP_2
+
+         UMAP_1                            UMAP_1
+
+B 1.00
+
+
+         0.75
+                                                                                                       Cell Type
+                                                                                                            B/Plasma
+                                                                                                            Epithelial
+Ratio    0.50
+                                                                                                            Myeloid
+                                                                                                            Stromal
+                                                                                                            T/NK
+         0.25
+
+
+
+
+         0.00
+                  P1   P3   P6   P4           P7        P10      P11   P2        P5      P8   P9
+                                                      Patients
+A                                                   All cells
+                       Localized                     Regional                  Metastatic
+
+
+
+
+            10
+
+
+
+
+   UMAP_2
+             0
+
+
+
+
+         −10
+
+                 −10               0   10   −10                 0   10   −10            0   10
+
+                                                      UMAP_1
+
+
+
+
+            10
+
+
+
+
+   UMAP_2
+             0
+
+
+
+
+         −10
+
+                 −10               0   10   −10                 0   10   −10            0   10
+
+                                                      UMAP_1
+B                                                 Downsampled
+                       Localized                     Regional                  Metastatic
+
+
+
+
+            10
+
+
+
+
+UMAP_2
+             0
+
+
+
+
+         −10
+
+                 −10               0   10   −10                 0   10   −10            0   10
+
+                                                      UMAP_1
+
+
+
+
+            10
+
+
+
+
+  UMAP_2
+             0
+
+
+
+
+         −10
+
+                 −10               0   10   −10                 0   10   −10            0   10
+
+                                                      UMAP_1
+     A                                                                                                B                                                                                                                                           D
+                                                                                                                                                                                                                          Average
+         6                                                                                                                                                                                                                Expression
+                                                                                                          Mac_MKI67                                                                                                                                                                                                           2
+
+                                                                                                                                                                                                                                       1.0                                                         *         Mac_C1QB
+                                                                                                                                                                                                                                                                                                                              1.5
+         3                                                                                   Mac_APOE Mac_CCL20                                                                                                                        0.5                                                                   Mac_APOE
+                                                                                                                                                                                                                                                                                                                              1
+                                                                                                                                                                                                                                       0.0
+                                                                                                                                                                                                                                                                                  *
+UMAP_2
+                                                                                             Mac_C1QB
+                                                                                                                                                                                                                                    −0.5
+                                                                                                                                                                                                                                                                                                             Mac_CCL20
+                                                                                             Mac_CCL20 Mac_C1QB                                                                                                                                                                                                               0.5
+         0
+                                                                                             Mac_MKI67
+                                                                                                                                                                                                                                    −1.0                                          *                          Mac_MKI67
+                                                                                                                                                                                                                                                                                                                              0
+
+
+
+                                                                                                                                                                                                                                                                  Localized     Metastatic
+                                                                                                                                                                                                                                                                                                  Regional
+                                                                                                       Mac_APOE                                                                                                           Percent
+     −3                                                                                                                                                                                                                   Expressed
+                                                                                                                                                                                                                                      25
+
+
+                                                                                                                                                        rna_FOS
+                                                                                                                                                                                    IL1B
+                                                                                                                           APOE                  EGR1                                              MKI67   TYMS
+                                                                                                                                                                  rna_JUN
+                                                                                                                                  C1QC   CCL18                              CCL20          CXCL3                  TOP2A
+                                                                                                                                                                                                                                      50
+     −6                                                                                                                                                                                                                               75
+                           −4               0                    4               8
+                                           UMAP_1
+
+
+     C                                                      M1                                                       M2                                                                                Angiogenesis                                                Checkpoint
+
+              Mast cell                                                                                                                                                                                                                                                                                           Percent
+                                                                                                                                                                                                                                                                                                                  Expressed
+                                                                                                                                                                                                                                                                                                                     25
+         Mac_MKI67
+                                                                                                                                                                                                                                                                                                                     50
+                                                                                                                                                                                                                                                                                                                     75
+         Mac_C1QB
+                                                                                                                                                                                                                                                                                                                  Average
+     Mac_CCL20                                                                                                                                                                                                                                                                                                    Expression
+                                                                                                                                                                                                                                                                                                                     2
+         Mac_APOE                                                                                                                                                                                                                                                                                                    1
+                                                                                                                                                                                                                                                                                                                     0
+             Neutrophil                                                                                                                                                                                                                                                                                              −1
+                                                                                                                                                                                                                                                                                                                     −2
+                          cDC
+
+             Monocyte
+                                     CD86
+                                       TNF
+                                   CXCL9
+                                     CD40
+                                      IRF5
+                                     KYNU
+                                     IL23A
+                                      IRF1
+                                     CCR7
+                                       IL1B
+                                   VEGFB
+                                     CTSD
+                                     CTSC
+                                    rCTSB
+                                     CTSA
+                                     MSR1
+                                   MMP19
+                                   CCL20
+                                   MMP14FN1
+                                   CCL18
+                                 TNFSF12
+                                   CD276
+                                     CCL4
+                                  CLEC7A
+                                      IL4R
+                                      IRF4
+                                   TGFB1
+                                       FYN
+                                     CD44
+                                    ITGAV
+                                    MMP9
+                                     EZH2
+                                     SPP1
+                                     TYMP
+                                   CXCR4
+                                  TNFAIP6
+                                     VCAN
+                                   VEGFA
+                                   KMT2E
+                                     CD47
+                                     LAG3
+                                     LAIR1
+                                  HAVCR2
+                                  LGALS3
+  E                                                                                           F                                                                                                                                                 G
+                                    SIRPA
+                                TNFRSF14
+                                 NECTIN2
+                                                                                                                                                                                                                                                                                                  滚滚长江东逝水
+                                      VSIR
+
+
+ 5                                                                                                                                                                                                                                                                            Neutrophil migration
+                                                                                                                            GSEA Enriched Pathway
+                                                                                     CCL2
+ 0
+                                                                                                                                                                                                                                                                                                               NES = 1.5683
+ 5                                                                                                                                                                                                                                                                                                             FDR = 9.2e−02
+                                                                                               Positive regulation of vasculature                                                                                                              0.50
+
+
+
+
+                                                                                                                                                                                                                            Enrichment Score
+                                                                                     CCL3      development
+ 0
+ 5                                                                                                Positive regulation of nf kappab
+                                                                                                                                                                                                                                               0.25
+                                                                                     CCL4         transcription factor activity
+ 0
+ 4                                                                                                 Positive regulation of epithelial
+ 2                                                                                   CCL20         to mesenchymal transition                                                                                                                   0.00
+ 0
+ 5                                                                                                   Blood vessel morphogenesis
+                                                                                     CXCL2
+ 0                                                                                                                                                                                                                                                                            Neutrophil chemotaxis
+ 5
+                                                                                                                                                      Adaptive immune response
+                                                                                     CXCL3
+ 0                                                                                                                                                    T cell receptor signaling pathway                                                                                                                        NES = 1.5763
+ 5                                                                                                                                                                                                                                             0.50                                                            FDR = 1.1e−01
+
+
+
+
+                                                                                                                                                                                                                            Enrichment Score
+                                                                                     CCL3L1
+                                                                                                                                                   Lymphocyte mediated immunity
+ 0
+ 5
+                                                                                                                                                                                                                                               0.25
+                                                                                     IL1B                                                          Antigen processing and
+                                                                                                                                                                                                                                                                                                               滚滚长江东逝水
+ 0                                                                                                                                                 presentation
+
+
+
+               Mac_APOE         Mac_C1QB        Mac_CCL20            Mac_MKI67
+                                                                                                                                                                                                                                               0.00
+                                                                                                                −1                                0                                                1
+
+                                                                                                                      Normalized Enrichment Score (NES)
+
+
+
+
+     H                          Number of interactions − Localized                                                        Number of interactions − Regional                                                                                       Number of interactions − Metastatic
+
+                                                        Mac_C1QB                                                                             Mac_C1QB                                                                                                                Mac_C1QB
+
+                                                                                     Mac_APOE                                                                                   Mac_APOE                                                                                                                     Mac_APOE
+                          Mac_CCL20                                                                            Mac_CCL20                                                                                                             Mac_CCL20
+
+
+
+
+                                                                                 5     3      cDC                                                                            19                     cDC                                                                                                 20 16       cDC
+                                                                           4                                                                                      20                  17                                  Mac_MKI67                                                          20
+              Mac_MKI67                                                                                     Mac_MKI67
+                                                                 1                                                                                    18                                                                                                                       20
+
+
+                                                                                                                                                                                      Neutrophil                                                                                                               Neutrophil
+                                                                                       Neutrophil
+                                   Mast cell                                                                              Mast cell                                                                                                                   Mast cell
+                                                             Monocyte                                                                                 Monocyte                                                                                                                 Monocyte
+A                                 GO Terms for artEC                                                                 GO Terms for capEC1                                                                GO Terms for capEC2
+
+                                                                                                         antigen processing and presentation of                                                 epithelial cell migration
+                       regulation of vasculature development
+                                                                                                         exogenous antigen
+
+                                                                                                         antigen processing and presentation of
+                       endothelial cell migration                                                                                                                                               vasculogenesis
+                                                                                                         peptide antigen
+
+                                                                                                                                                                                                VEGFR
+                       leukocyte migration                                                               negative regulation of cell migration
+                                                                                                                                                                                                signaling pathway
+
+                       blood vessel
+                                                                                                         negative regulation of                                                                 stem cell
+                       endothelial cell
+                                                                                                         angiogenesis                                                                           proliferation
+                       migration
+
+                                                                                                         establishment of                                                                       a*
+                       lymphangiogenesis
+                                                                                                         endothelial barrier
+
+                   0                3              6               9                                 0                  2            4            6                                        0.0          2.5       5.0        7.5     10.0         12.5
+
+                                          −log10(p.adjust)                                                                  −log10(p.adjust)                                                                    −log10(p.adjust)
+
+B                                                                                 C                                                                                  D
+                   capEC2 Upregulated Pathways                                                           capEC2 Downregulated Pathways                                                               downregulated
+                                                                                                                                                                                                     non−significant
+                   0.75                                                                                                                                                                              upregulated
+                                                                                                                0           500          1000    1500     2000
+                                                                                                         0.0                                                                               60
+
+
+
+
+Enrichment Score                                                                  Enrichment Score
+                   0.50                                                                              −0.2
+
+
+
+
+                                                                                                                                                                 −log10 Adjusted P−value
+                                                                                                                                                                                           40
+                                                                                                     −0.4
+                                                                                                                                                                                                                                          PLVAP
+                   0.25
+                                                                                                                                                                                                                                             FLT1
+                                                                                                     −0.6
+
+
+                   0.00
+                                                                                                                                                                                           20                                         KDR
+                           0            500       1000       1500      2000                                                                                                                                                            INSR
+                                                                                                     −0.8
+
+                                                                                                                                                                                                      HLA−DQA1                       CD93
+                               Positive regulation of epithelial                                                    Positive regulation of lymphocyte                                                 HLA−DRA
+                               cell migration                                                                       mediated immunity                                                                    IL33
+                                                                                                                                                                                           0         HLA−DPA1
+                               Vascular endothelial growth factor                                                   Antigen processing and presentation
+                               receptor signaling pathway                                                           of peptide antigen                                                                   −2       −1          0       1           2
+
+                               Vasculature development                                                              Adaptive immune response                                                                           Log2 Fold Change
+
+
+
+E                                              VEGF signaling pathway             F                                                                                                                                                   Commun. Prob.
+                                                                                                                                                                                                                                          max
+                                                              capEC2                                           VEGFA − VEGFR1R2
+                                     Epi0_AGR2
+                                                                           capEC1
+                                                                                                                    VEGFA − VEGFR2
+                          Epi1_preEpi0
+                                                                                                                                                                                                                                          min
+                                                                                                                                                                                                                                      p−value
+                                                                                artEC                               VEGFA − VEGFR1                                                                                                          p > 0.05
+                    Epi2_MUC5B                                                                                                                                                                                                              p < 0.01
+                                                                                                                                                 Epi0_AGR2 −> artEC
+                                                                                                                                               Epi0_AGR2 −> capEC1
+                                                                                                                                               Epi0_AGR2 −> capEC2
+                                                                                                                                               Epi1_preEpi0 −> artEC
+                                                                                                                                             Epi1_preEpi0 −> capEC1
+                                                                              Epi6_SPRR3
+                                                                                                                                             Epi1_preEpi0 −> capEC2
+                                                                                                                                               Epi2_MUC5B −> artEC
+                          Epi3_LGALS7B                                                                                                       Epi2_MUC5B −> capEC1
+                                                                                                                                             Epi2_MUC5B −> capEC2
+                                                                                                                                             Epi3_LGALS7B −> artEC
+                                                                                                                                           Epi3_LGALS7B −> capEC1
+                                                                                                                                           Epi3_LGALS7B −> capEC2
+                                                                                                                                                  Epi4_MYC −> artEC
+                                              Epi4_MYC         Epi5_CD74                                                                        Epi4_MYC −> capEC1
+                                                                                                                                                Epi4_MYC −> capEC2
+                                                                                                                                                 Epi5_CD74 −> artEC
+                                                                                                                                               Epi5_CD74 −> capEC1
+                                                                                                                                               Epi5_CD74 −> capEC2
+                                                                                                                                               Epi6_SPRR3 −> artEC
+                                                                                                                                             Epi6_SPRR3 −> capEC1
+                                                                                                                                             Epi6_SPRR3 −> capEC2
+                                                                                                              D                                             OSM Expression Level (log2 TPM)                                C                         Expression Level                    B                                         Expression Level                    A
+                                         OSMR Expression Level (log2 TPM)
+                                                    2             4             6                                                                            0              2           4             6                                          0        2             4                                                      0        2             4
+
+                                                                 CESC                                                                                                             CESC                                            Epi0_AGR2                                                                     Epi0_AGR2
+                                                                                                                                                         0.0
+                                        −0.2                                                                                                                                                                                     Epi1_preEpi0                                                                  Epi1_preEpi0
+
+                                                                                                                                                                                                                                 Epi2_MUC5B                                                                    Epi2_MUC5B
+                                                                                                                                                         0.1
+                                                                                    Cancer associated fibroblast
+                                        0.0                                                                                                                                                                                    Epi3_LGALS7B                                                                  Epi3_LGALS7B
+                                                                                                                                                                                                                                                                            Epithelial                                                                    Epithelial
+                                                                                                                                                         0.2                                      Neutrophil                       Epi4_MYC                                                                      Epi4_MYC
+
+                                                                                                                                                                                                                                   Epi5_CD74                                                                     Epi5_CD74
+                                        0.2
+          Infiltration Level                                                                                                Infiltration Level
+                                                                                                      Rho = 0.286
+                                                                                                                                                         0.3                                               Rho = 0.438           Epi6_SPRR3                                                                    Epi6_SPRR3
+                                                                                                     p = 1.35e−06                                                                                         p = 2.05e−14                Plasma                                                                        Plasma
+                                        0.4                                                                                                              0.4
+                                                                                                                                                                                                                                     Bn_IL4R                                                                       Bn_IL4R
+                                               CXCL1 Expression Level (log2 TPM)                                                                               CXCL1 Expression Level (log2 TPM)
+                                                                                                                                                                                                                           E
+                                                                                                                                                                                                                                  ABC_EGR1                                                                      ABC_EGR1
+                                          0.0       2.5         5.0       7.5       10.0                     12.5                                           0.0       2.5         5.0       7.5   10.0              12.5                                                    B/Plasma                                                                      B/Plasma
+                                                                                                                                                                                                                                  BISG_ISG15                                                                   BISG_ISG15
+
+                                2                                                                                                                        2                                                                        MBC_COCH                                                                      MBC_COCH
+
+                                                                                                                                                                                                                               CD4_Tn_CCR7                                                                   CD4_Tn_CCR7
+
+                                                                                                                                                                                                                           CD4_Tfh_CD40LG                                                                  CD4_Tfh_CD40LG
+                                                                                                                                                         4
+                                4
+                                                                                                                                                                                                                           CD4_Treg_FOXP3                                                                  CD4_Treg_FOXP3
+
+                                                                                                                                                                                                                                    Tisg_MX1                                                                      Tisg_MX1
+                                                                                                                                                         6
+                                                                                                                                                                                                                           CD8_Tpex_GZMK                                                                   CD8_Tpex_GZMK
+                                6
+                                                                                                                                                                                                             rho = 0.171
+                                                                                                  rho = 0.299
+                                                                                                                                                                                                           p = 2.71e−03    CD8_Tex_CXCL13                                                                  CD8_Tex_CXCL13
+                                                                                                   p = 1e−07
+TGFBR2 Expression Level (log2 TPM)                                                                                  TGFBR1 Expression Level (log2 TPM)
+
+
+
+                                                                                                                                                                                                                               CD8_Ttex_LAG3                                T/NK                            CD8_Ttex_LAG3                                 T/NK
+                                               CXCL2 Expression Level (log2 TPM)                                                                                  CXCL2 Expression Level (log2 TPM)
+                                                                                                                                                                                                                           CD8_Trm_ZNF683                                                                  CD8_Trm_ZNF683
+                                                                                                                                                             0.0            2.5         5.0           7.5
+                                           0.0            2.5         5.0                7.5
+                                                                                                                                                                                                                           CD8_Tstr_HSPA1A                                                                 CD8_Tstr_HSPA1A
+                                                                                                                                                                                                                                                                                         OSMR Expression                                                               OSM Expression
+
+                                                                                                                                                         2                                                                       NK_FCGR3A                                                                     NK_FCGR3A
+                                      2
+                                                                                                                                                                                                                                 NK_KIR3DL1                                                                    NK_KIR3DL1
+
+                                                                                                                                                                                                                                    NK_GNLY                                                                       NK_GNLY
+                                                                                                                                                         4
+                                      4
+                                                                                                                                                                                                                                   Mac_APOE                                                                     Mac_APOE
+
+                                                                                                                                                                                                                                   Mac_C1QB                                                                      Mac_C1QB
+                                                                                                                                                         6                                                   rho = 0.226          Mac_CCL20                                                                     Mac_CCL20
+                                      6                                                              rho = 0.434
+                                                                                                                                                                                                           p = 6.41e−05           Mac_MKI67                                                                     Mac_MKI67
+                                                                                                                       TGFBR1 Expression Level (log2 TPM)
+
+
+                                                                                                   p = 1.84e−15
+   TGFBR2 Expression Level (log2 TPM)
+
+
+
+                                                                                                                                                                                                                                    Neutrophil                              Myeloid                               Neutrophil                              Myeloid
+                                               CXCL3 Expression Level (log2 TPM)                                                                               CXCL3 Expression Level (log2 TPM)
+                                                                                                                                                             0              2           4         6                 8               Monocyte                                                                      Monocyte
+                                           0              2           4         6                           8
+                                                                                                                                                                                                                                     Mast cell                                                                     Mast cell
+                                                                                                                                                         2
+                                      2                                                                                                                                                                                               cDC                                                                           cDC
+
+                                                                                                                                                                                                                                      capEC1                                                                        capEC1
+
+                                                                                                                                                         4                                                                            capEC2                                                                        capEC2
+                                      4
+                                                                                                                                                                                                                                        artEC                                                                         artEC
+
+                                                                                                                                                                                                                                        vCAF                                Stromal                                   vCAF                                Stromal
+                                                                                                                                                         6                                                   rho = 0.116               mCAF                                                                          mCAF
+                                      6
+                                                                                                    rho = 0.391
+
+                                                                                                                                                                                                           p = 4.35e−02                  iCAF                                                                          iCAF
+ TGFBR2 Expression Level (log2 TPM)                                                                                 TGFBR1 Expression Level (log2 TPM)
+
+
+                                                                                                  p = 1.22e−12
+                     scRNA-seq dataset                                                                                                                                                                                       ST dataset
+A Interaction weights/strength C TGFb signaling network                                                                                                                                             D Interaction weights/strength   F                                                               TGFb signaling network
+                                                                         0.01
+                                                                        0.005                                                                                                                                                                                                   0.01
+                                                                                                                                                                                                                                                                              0.005
+
+
+
+
+                                                                                                                                                              Communication Prob.
+                                                                            0
+                                                                                                                                                                                    0.004
+                                                                                                                                                                                                          Interaction weights/strength
+
+                                                                                                                                                                                                                                                                                                                                                                                                                        Communication Prob.
+                                                                                                                                                                                                                                                                                    0
+                                                                 Epi4_MYC                                                                                                                                                                                                                                                                                                                                                                     0.003
+                                                                                                                                                                                    0.003                                                                                  Epi4like
+               Neutrophil                                                                                                                                                           0.002                                  DC                                              Epi0like
+                                                                                                                                                                                                                                                                                                                                                                                                                                              0.002
+                               Myeloid                              Myeloid
+                                                                                                                                                                                                             Neutrophil          Fibroblast                              Fibroblast                                                                                                                                                           0.001
+                                                                                                                                                                                    0.001
+
+
+
+
+                                              Sources (Sender)
+                                                                                                                                                                                                                                                                               DC                                                                                                                                                             0
+                                                                  Neutrophil
+                                                                                                                                                                                                    Mono_Macro                         Epi0like
+
+
+                                                                                                                                                                                                                                                    Sources (Sender)
+     Stromal                                                                                                                                                                                                                                                             Neutrophil
+                                                                    Stromal                                                                                                                                                                                            Mono_Macro
+                                   Epi4_MYC                                                                                                                                                                                              Epi4like                           CD8_T
+                                                                       T/NK                                                                                                                          CD8_T
+                                                                                                                                                                                                                                                                         B.Plasma
+
+        T/NK                                                      B/Plasma                                                                                                                                                              Mast                                CD4_T
+
+                              Epi0_AGR2                                                                                                                                                                 B.Plasma                                                               NK
+                                                                 Epi0_AGR2
+                  B/Plasma                                                                                                                                                                                       CD4_T   Endothelial                                    Endothelial
+
+                                                                                                                                                              0
+                                                                                                                                                          0.001                                                        NK                                                     Mast
+
+
+
+                                                                                                                                              Epi0_AGR2
+                                                                                           Myeloid
+                                                                                                     Neutrophil
+                                                                                                                  Stromal
+                                                                                                                            T/NK
+                                                                                Epi4_MYC                                           B/Plasma
+                                                                                                                                                          0.002
+                                                                                                                                                          0.003
+                                                                                                                                                          0.004                                                                                                                                                                                                                                                0
+
+
+                                                                                                                                                                                                                                                                                                                                                                                          Endothelial
+                                                                                                                                                                                                                                                                                        Epi4like   Epi0like
+                                                                                                                                                                                                                                                                                                                                                                                                        Mast
+                                                                                                                                                                                                                                                                                                                                Neutrophil
+                                                                                                                                                                                                                                                                                                                                                          CD8_T
+                                                                                                                                                                                                                                                                                                                                                                  B.Plasma
+                                                                                                                                                                                                                                                                                                                                                                             CD4_T
+                                                                                                                                                                                                                                                                                                                                                                                     NK
+
+
+                                                                                                                                                                                                                                                                                                                                             Mono_Macro
+                                                                                                                                                                                                                                                                                                              Fibroblast
+                                                                                                                                                                                                                                                                                                                           DC                                                                              0.005
+                                                                                                                                                                                                                                                                                                                                                                                                            0.01
+
+
+
+
+                                                                                                                                                                                                    E
+                                       LGALS9_CD44
+
+B
+                                         PROS1_AXL
+                                       LGALS9_CD45                                                                                                                                                                                        LGALS9_CD44
+                                         GRN_SORT1
+                                          GAS6_AXL                                                                                                                                                                                          PROS1_AXL
+                                                                                                                                                                                                                                          LGALS9_CD45
+                                        ANXA1_FPR1
+                                       ADM_CALCRL                                                                                                                                                                                           GRN_SORT1
+                                                                                                                                                                                                                                             GAS6_AXL
+                                    SEMA3C_PLXND1
+                                 SEMA3C_NRP1_NRP2                                                                                                                                                                                          ANXA1_FPR1
+                                                                                                                                                                                                                                          ADM_CALCRL
+                               SEMA3F_NRP2_PLXNA4
+                               SEMA3F_NRP2_PLXNA2                                                                                                                                                                                      SEMA3C_PLXND1
+                                                                                                                                                                                                                                    SEMA3C_NRP1_NRP2
+                               SEMA3C_NRP2_PLXNA4
+                               SEMA3C_NRP2_PLXNA2                                                                                                                                                                                 SEMA3F_NRP2_PLXNA4
+                                                                                                                                                                                                                                  SEMA3F_NRP2_PLXNA2
+                                 POSTN_ITGAV_ITGB5
+                                           PTN_NCL                                                                                                                                                                                SEMA3C_NRP2_PLXNA4
+                                                                                                                                                                                                                                  SEMA3C_NRP2_PLXNA2
+                                          PTN_SDC4
+                                          PTN_SDC2                                                                                                                                                                                  POSTN_ITGAV_ITGB5
+                                                                                                                                                                                                                                              PTN_NCL
+                                          PTN_SDC1
+                                        PTN_PTPRZ1                                                                                                                                                                                           PTN_SDC4
+                                                                                                                                                                                                                                             PTN_SDC2
+                                           MDK_NCL
+                                          MDK_LRP1                                                                                                                                                                                           PTN_SDC1
+                                                                                                                                                                                                                                           PTN_PTPRZ1
+                                   MDK_ITGA6_ITGB1
+                                        MDK_PTPRZ1                                                                                                                                                                                            MDK_NCL
+                                                                                                                                                                                                                                             MDK_LRP1
+                                          MDK_SDC4                                                                                                                                                                                    MDK_ITGA6_ITGB1
+                                                                                                                                                                                    prob
+                                          MDK_SDC2
+                                          MDK_SDC1                                                                                                                                                                                         MDK_PTPRZ1
+                                                                                                                                                                                                                                             MDK_SDC4
+                                      CXCL12_ACKR3
+                                      CXCL12_CXCR4                                                                                                                                                                                           MDK_SDC2
+                                                                                                                                                                                                                                             MDK_SDC1
+                                     PDGFC_PDGFRA
+                                      GDF15_TGFBR2                                                                                                                                                                                       CXCL12_ACKR3
+                                                                                                                                                                                                                                         CXCL12_CXCR4
+                                BMP7_BMPR1B_BMPR2                                                                                                                                                                                       PDGFC_PDGFRA
+                                                                                                                                                                                            0.025
+                                BMP7_BMPR1A_BMPR2
+                                 BMP7_ACVR1_BMPR2                                                                                                                                                                                        GDF15_TGFBR2
+                                                                                                                                                                                                                                  BMP7_BMPR1B_BMPR2
+                              TGFB1_ACVR1B_TGFBR2                                                                                                                                                                                 BMP7_BMPR1A_BMPR2
+                                                                                                                                                                                                                                    BMP7_ACVR1_BMPR2
+                                                                                                                                                                                                                                                                                                                                                                                                               Communication
+                                                                                                                                                                                                                                 TGFB1_ACVR1B_TGFBR2
+    Epi0_AGR2−>Epi0_AGR2                                                                                                                                                                    0.050          Epi0like−>Epi0like                                                                                                                                                                                  Probability
+    Epi0_AGR2−>Epi4_MYC                                                                                                                                                                     0.075          Epi0like−>Epi4like
+                                                                                                                                                                                                                                                                                                                                                                                                                      0.04
+    Epi0_AGR2−>Neutrophil                                                                                                                                                                   0.100        Epi0like−>Fibroblast
+       Epi0_AGR2−>Stromal                                                                                                                                                                                 Epi4like−>Epi0like                                                                                                                                                                                          0.03
+                                                                                                                                                                                            0.125
+    Epi4_MYC−>Epi0_AGR2                                                                                                                                                                                     Epi4like−>Epi4like                                                                                                                                                                                        0.02
+     Epi4_MYC−>Epi4_MYC                                                                                                                                                                                   Epi4like−>Fibroblast
+                                                                                                                                                                                                                                                                                                                                                                                                                      0.01
+     Epi4_MYC−>Neutrophil                                                                                                                                                           Communication        Epi4like−>Neutrophil
+                                                                                                                                                                                    Probability
+        Epi4_MYC−>Stromal                                                                                                                                                                                 Fibroblast−>Epi0like
+                                                                                                                                                                                            0.125
+     Neutrophil−>Epi0_AGR2                                                                                                                                                                                Fibroblast−>Epi4like
+                                                                                                                                                                                            0.100
+                                                                                                                                                                                                        Fibroblast−>Fibroblast                                                                                                                                                                                 prob
+       Stromal−>Epi0_AGR2
+                                                                                                                                                                                            0.075    Fibroblast−>Neutrophil                                                                                                                                                                                           0.01
+        Stromal−>Epi4_MYC
+                                                                                                                                                                                            0.050      Neutrophil−>Epi4like                                                                                                                                                                                           0.02
+        Stromal−>Neutrophil
+                                                                                                                                                                                            0.025    Neutrophil−>Fibroblast
+          Stromal−>Stromal                                                                                                                                                                                                                                                                                                                                                                                            0.03
+                                                                                                                                                                                                     Neutrophil−>Neutrophil
+                                                                                                                                                                                                                                                                                                                                                                                                                      0.04
+  Supplementary Table 1.      Clinical information of patients enrolled in this study
+
+                    Data                                          Age
+Sample   Patient                 Site    Histology     Stage                 HPV        scRNA cells
+                   source                                       (years)
+  1       CC1      In house      CA        SCC          IB2        44       16, 66         743
+  2       CC2      In house      CA        SCC         IIIC1       39         45           3829
+  3       CC3      In house      CA        SCC          IB1        51         16           3944
+  4       CC4      In house      CA        SCC          IIA1       52         16           4502
+  5       CC5      In house      CA        SCC         IIIC2       32         18           4600
+  6       CC6      In house      CA        SCC          IB1        56         31           7888
+  7       CC7      In house      CA        SCC          IIB        59         16           5479
+  8       CC8      In house      CA        SCC          IVB        49         16           3927
+  9       CC9      In house      CA         AC         IIIC2       57         +            3370
+  10      CC10     In house      CA        SCC          IIB        51         +            5507
+  11      CC11     In house      CA        SCC          IIA2       77         +            9095
+  CA: cancer; SCC: Squamous cell carcinoma, AC: Adenocarcinoma;
+
+
+
+
+                                                                                                  1
+Supplementary Table 2. Signature score genes for survival analysis
+  Epi0_AGR2      Neutrophils       CAFs
+
+  SERPINA1          OSM           ACTA2
+    AGR2           CXCR2          MCAM
+    CCL20          CSF3R           RGS5
+    CXCL2         FCGR3B           MT1A
+    CXCL3           IL1B           FAP
+   WFDC2           CXCL8           DCN
+   CLDN10          S100A9          CFD
+    MMP7           PLAUR          TAGLN
+    CXCL1
+     KLF2
+    NR4A1
+
+
+
+
+                                                                     2
+Supplementary Table 3. Information on single-cell RNA sequencing
+      Sample            Number of Reads        Number of Mean_Genes   Number of Cells
+       CC1                  3,719,641                  1708                743
+       CC2                 17,909,403                  1296                3829
+       CC3                 22,305,001                  1387                3944
+       CC4                 16,152,610                  1257                4502
+       CC5                 42,074,586                  2169                4600
+       CC6                 49,664,215                  1981                7888
+       CC7                 46,023,285                  2365                5479
+       CC8                 17,900,865                  1619                3927
+       CC9                 30,196,421                  2702                3370
+       CC10                30,778,771                  1977                5507
+       CC11                58,039,936                  2234                9095
+
+
+
+
+                                                                                  3
+

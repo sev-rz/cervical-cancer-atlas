@@ -1,0 +1,1002 @@
+                                                                                                            TYPE Original Research
+                                                                                                            PUBLISHED 09 December 2022
+                                                                                                            DOI 10.3389/fimmu.2022.966291
+
+
+
+
+                                           Integrated single-cell
+OPEN ACCESS                                transcriptome analysis of the
+EDITED BY
+Bin-Zhi Qian,
+University of Edinburgh,
+                                           tumor ecosystems underlying
+United Kingdom
+
+REVIEWED BY
+                                           cervical cancer metastasis
+Sushil Kumar,
+Oregon Health and Science University,
+United States                              Chunbo Li 1, Danyang Liu 2, Shimin Yang 1 and Keqin Hua 1*
+Bidesh Mahata,
+University of Cambridge,
+                                           1
+                                             Department of Obstetrics and Gynecology, Obstetrics and Gynecology Hospital of Fudan
+United Kingdom                             University, Shanghai, China, 2 Department of Pathology, Obstetrics and Gynecology Hospital of
+                                           Fudan University, Shanghai, China
+*CORRESPONDENCE
+Keqin Hua
+huakeqinjiaoshou@163.com
+
+SPECIALTY SECTION
+                                           Cervical cancer (CC) is one of the most frequent female malignancies
+This article was submitted to
+Cancer Immunity                            worldwide. However, the molecular mechanism of lymph node metastasis in
+and Immunotherapy,                         CC remains unclear. In this study, we investigated the transcriptome proﬁle of
+a section of the journal
+Frontiers in Immunology
+                                           51,507 single cells from primary tumors, positive lymph nodes (P-LN), and
+                                           negative lymph nodes (N-LN) using single-cell sequencing. Validation
+RECEIVED 07 July 2022
+ACCEPTED 21 November 2022                  experiments were performed using bulk transcriptomic datasets and
+PUBLISHED 09 December 2022                 immunohistochemical assays. Our results indicated that epithelial cells in
+CITATION                                   metastatic LN were associated with cell- cycle-related signaling pathways,
+Li C, Liu D, Yang S and Hua K (2022)       such as E2F targets, and mitotic spindle, and immune response-related
+Integrated single-cell transcriptome
+analysis of the tumor ecosystems
+                                           signaling pathways, such as allograft rejection, IL2_STAT5_signaling, and
+underlying cervical cancer metastasis.     inﬂammatory response. However, epithelial cells in primary tumors exhibited
+Front. Immunol. 13:966291.                 high enrichment of epithelial-mesenchymal translation (EMT), oxidative
+doi: 10.3389/fimmu.2022.966291
+                                           phosphorylation, and interferon alpha response. Our analysis then indicated
+COPYRIGHT
+© 2022 Li, Liu, Yang and Hua. This is an
+                                           that metastasis LN exhibited an early activated tumor microenvironment (TME)
+open-access article distributed under      characterized by the decrease of naive T cells and an increase of cytotoxicity
+the terms of the Creative Commons          CD8 T cells, NK cells, FOXP3+ Treg cells compared with normal LN. By
+Attribution License (CC BY). The use,
+distribution or reproduction in other      comparing the differently expressed gene of macrophages between tumor
+forums is permitted, provided the          and metastatic LN, we discovered that C1QA+ MRC1low macrophages were
+original author(s) and the copyright
+                                           enriched in a tumor, whereas C1QA+ MRC1high macrophages were enriched in
+owner(s) are credited and that the
+original publication in this journal is    metastatic LN. Finally, we demonstrated that cancer-associated ﬁbroblasts
+cited, in accordance with accepted         (CAFs) in P-LN were associated with immune regulation, while CAFs in tumor
+academic practice. No use,
+distribution or reproduction is            underwent EMT. Our ﬁndings offered novel insights into the mechanisms of
+permitted which does not comply with       research, diagnosis, and therapy of CC metastasis.
+these terms.
+
+                                           KEYWORDS
+
+                                           cervical cancer, single-cell sequencing, metastatic lymph node, tumor
+                                           microenvironment, tumor heterogeneity
+
+
+
+
+Frontiers in Immunology                                          01                                                            frontiersin.org
+Li et al.                                                                                                         10.3389/ﬁmmu.2022.966291
+
+
+
+
+Introduction                                                               comprehensive and rich landscape of the human CC
+                                                                           transcriptome and provided molecular insights into
+     Cervical cancer (CC) remains one of the most frequent                 CC metastasis.
+female malignant tumors worldwide. The invasion and
+metastasis of CC in different organs represent the major
+challenges to its poor prognosis (1–3). The pelvic lymph node              Methods
+is the main target of CC metastasis, and tumor cells can invade
+the lymphatic system (3). In the process of metastasis, tumor              Enrollment of patients
+cells evolve ﬁtness and show tropism toward speciﬁc organs by
+activating speciﬁc genes and pathways, and tumor-recruited                     A total of four patients were recruited for this study after it
+immune cells also play a pivotal role in promoting the                     was approved by the ethics committee of our hospital. Written
+progress of metastasis (4, 5). Nevertheless, the molecular                 informed consent was signed for all experiments involving
+mechanisms of cervical cancer invasion and lymph node                      patients. All patients did not receive any treatment before
+metastasis have not been elucidated.                                       surgery. Moreover, the histological type of any patient was
+     Advances in single-cell RNA sequencing (scRNA-seq)                    conﬁrmed by standard histopathology. Only cervical
+technology have enabled accurate and in-depth studies of                   squamous cell carcinoma (SCC) was included. Fresh samples
+cellular heterogeneity and the tumor microenvironment                      were obtained at the time of surgery and conﬁrmed by
+(TME) (6, 7). Recently, some studies have provided new                     intraoperative frozen pathology. All tissues were then
+insights into the characteristics of metastatic tumors (8–10). In          immediately placed in tissue protection ﬂuid.
+the speciﬁc context of CC, our previous study has established the
+transcriptional proﬁles of normal and tumor cells in CC using
+scRNA-seq methods (11). Meanwhile, we also elucidated the                  Tissue processing for single-cell
+characteristics of CC TME, from precancerous lesions to                    suspension
+invasive tumors, and then to metastatic lymph nodes.
+However, the mechanism of malignant cell metastasis is still                    All tissue samples from the primary tumor and metastatic
+lacking (11, 12). Previous scRNA-seq studies have reported that            lymph node were washed with phosphate-buffered saline (PBS)
+metastatic cancer cells highly express genes related to epithelial–        three times on ice and then minced into small pieces.
+mesenchymal transition (EMT), oxidative stress, the                        Subsequently, tissue was digested in a 2-ml dissociation
+proteasome, and cancer stem cell biomarkers (13–15). In                    medium containing 0.5 mg/ml collagenase IV (Sigma-Aldrich;
+addition, cancer-associated ﬁbroblasts (CAFs) are also                     St. Louis, MO) and 1 mg/ml DNAse I (Sigma-Aldrich; St. Louis,
+involved in the progression of tumor metastasis (16, 17).                  MO) in RPMI-1640 (ThermoFisher Scientiﬁc) following the
+However, when CC metastatic tumors encounter the immune                    manufacturer’s instructions. Brieﬂy, the samples were then
+system in regional lymph nodes, their interactions have not been           incubated at 37°C for 30 min, rotating manually every 10 min.
+fully determined. This may be a dynamic situation involving                The neutralization reaction was then supplemented with 1 ml of
+persistent mutation and proliferative events in the surviving              cold RPMI-1640 containing 10% fetal bovine serum (FBS,
+metastatic cells and the immune system. In the process, the                ThermoFisher Scientiﬁc). A 40-µm nylon mesh (ThermoFisher
+immune system becomes “tolerant” and fails to further attack               Scientiﬁc) was used to separate cells from impurities after
+the metastatic cells as they grow in place and then continue to            digestion. Samples were centrifuged at 300×g for 5 min, and
+other regional lymph nodes.                                                cell pellets were resuspended in 1 ml of PBS. The supernatant
+     In order to elucidate the transcriptional characteristics of          was discarded. Cell suspensions were counted to determine cell
+tumor cells, immune cells, and stromal cells in metastatic LN              concentration and viability.
+and primary tumors, we performed an scRNA-seq analysis in the
+primary tumor, metastatic LNs, and normal LNs. Our analysis
+indicated that tumor cells from metastatic LN exhibited a high             Single-cell sequencing
+enrichment of cell cycle and immune regulation-related
+signaling pathways compared with tumor cells from primary                      The density of cell suspensions was adjusted in 1 × 105 cells/
+tumors. By comparing the immune characteristics of normal LN               ml in PBS and then loaded on a Chromium Single Cell
+and primary tumors, we found an early activated TME in                     Instrument (10× Genomics) to produce single-cell gel bead-in-
+metastatic LN. We then conﬁrmed that MRC1, as a marker of                  emulsion (GEMs). A single-cell RNA sequence library was
+macrophages in metastatic LN, might be used as a target of                 estimated using version 1 Chromium Single-Cell 30 Library,
+tumor therapy. Meanwhile, we found that CAFs in metastatic                 Gel Bead & Multiplex Kit (10× Genomics) according to the
+LN could regulate the immune response, which might be related              manufacturer’s instructions. The resulting scRNA-seq libraries
+to the immune escape of tumor cells. This study provided a                 were sequenced on an Illumina HiSeq ×10 instrument with 150-
+
+
+
+
+Frontiers in Immunology                                               02                                                        frontiersin.org
+Li et al.                                                                                                            10.3389/ﬁmmu.2022.966291
+
+
+
+
+bp paired-end reads. Cell Ranger (version 3.0.1) was used with              using the differential gene test function to identify signiﬁcant genes
+default parameters to perform sample demultiplexing, barcode                (BH-corrected p < 0.01). The cellular ordering of these genes was
+processing, and single-cell gene unique molecular index                     done in an unsupervised manner. Trajectory construction was then
+counting (https://software.10xgenomics.com/single-cell/                     performed after dimensionality reduction and cell sorting with
+overview/welcome) (18).                                                     default parameters.
+
+
+
+QC and cell- type identiﬁcation
+                                                                            Calculation of functional module scores
+     Seurat (version 3.0.1) was used for the procession QC (19).
+                                                                                To evaluate the potential functionality of the cell cluster of
+Cells with <200 unique molecular identiﬁers (UMIs) or
+                                                                            interest, we calculated the scores of functional modules in the cell
+mitochondrion-derived UMI counts of >10% in a single cell
+                                                                            cluster using the AddModuleScore function in Seurat. The
+were considered low-quality cells and removed. The top 30
+                                                                            average expression levels of the corresponding cluster were
+principal components and the ﬁrst 2,000 variable genes were
+                                                                            subtracted by controlling the aggregated expression of the
+used in this process. The inﬂow of UMI count and the
+                                                                            feature set. All analyzed genes were binned based on average
+percentage of mitochondrion-derived UMI counts were
+                                                                            expression, and control characteristics were randomly selected
+regressed by the ScaleData function. Subsequently, Seurat’s
+                                                                            from each bin.
+“ﬁnd clusters” function was used to identify the main cell
+clusters. The Louvain clustering algorithm embedded in Seurat
+software was used for clustering, and the t-distributed stochastic
+neighbor embedding (tSNE) method was used to visualize the                  CNV analysis
+clustering results. For any cell cluster, it was mainly identiﬁed
+because of the differences in cell cycle and did not participate in             Copy number variation (CNV) analysis based on scRNA-seq
+downstream analysis. To accurately annotate cell types, we                  CNV was estimated by using the R package inferCNV (https://
+manually collated genetic markers for each cell type. In                    github.com/broadinstitute/inferCNV; v1.6.0), which sorts the
+particular, most of the markers used to distinguish different               genes according to their chromosomal location and applies a
+cell types were retrieved from the Cell Markers database (https://          moving average to the relative expression values. For the
+www.labome.com/method/Cell-Markers.html) (20). Other                        grouping information of cells, one is by sample, and the other
+marker genes came from published papers.                                    is by cluster, or cell type. An average value of CNV was estimated
+                                                                            in nonoverlapping genomic regions. Average CNV values were
+                                                                            rounded to the closest integers.
+DEGs and GSVA
+
+    The speciﬁc markers for each cluster were identiﬁed by
+performing the FindAllMarkers function on the standardized
+                                                                            Correlation to public datasets
+expression data in the Seurat software package (only.pos = T,
+                                                                                 To assess the prognostic effect of individual genes or each set
+min.pct = 0.25) (21). Genes with adjusted p-value < 0.05 were
+                                                                            of signature genes, the TCGA-CESC data were used. The patient
+considered statistically signiﬁcant for KEGG and GO
+                                                                            cohorts were divided into high- and low-expression groups
+enrichment analyses. The ClusterProﬁler package (version
+                                                                            according to the median value of the normalized mean
+3.14.3) was used to enrich and analyze cluster-speciﬁc
+                                                                            expression of strong marker genes (logFC>2). Kaplan–Meier
+biomarker genes (22). GSEA was performed with MSigDB
+                                                                            survival curves were generated in R-4.0.3 with the R
+gene sets to determine the differential pathways (23). The full
+                                                                            package “survminer”.
+gene lists of T-cell signatures (including the cytotoxic, exhausted,
+regulatory, naive, and costimulatory activity of T cells) were
+extracted from the published report by Chung et al. (24).
+                                                                            Statistical analysis
+
+Trajectory analysis                                                             Statistical analysis was performed using SPSS 20.0 (Chicago,
+                                                                            IL, USA), and statistical signiﬁcance was determined with a
+     Trajectory analysis was performed using Monocle 2 (version             t-test. The p-values were calculated. Unless speciﬁcally stated,
+2.8.0) (25). We then performed differential gene expression analysis        p < 0.05 was considered statistically signiﬁcant.
+
+
+
+
+Frontiers in Immunology                                                03                                                           frontiersin.org
+Li et al.                                                                                                                     10.3389/ﬁmmu.2022.966291
+
+
+
+
+Results                                                                           from one patient with LN metastasis was deﬁned as a metastatic
+                                                                                  tumor (Figure 1A). After quality control, we obtained 51,507
+Single-cell transcriptomic analysis of                                            cells, including 31,988 from the primary tumor, 9,065 from P-
+primary tumor and metastatic                                                      LN, and 10,454 from N-LN tissue. After gene expression
+lymph node                                                                        normalization, we performed dimensionality reduction and
+                                                                                  clustering using principal component analysis (PCA) and
+    To investigate the cellular diversity and molecular signatures                tSNE, respectively. All cells were divided into 22 clusters
+of CC metastasis, we performed 10× Genomics scRNA-seq                             (clusters 0–21) (Figure 1B). Through the expression of typical
+analysis on three tumor samples (tumors 1, 2, and 3) and one                      marker genes, all clusters could be divided into nine cell lineages
+positive-lymph node (P-LN) and one negative-lymph node                            by canonical marker gene expression (Figures 1C–E;
+(N-LN) from four patients. Tumor 3 and P-LN were from the                         Supplementary Figures S1A, B): epithelial cells (27,641 cells,
+same patient. Tumors 1 and 2 from two patients without LN                         53.66%, marked with EPCAM, CDKN2A, and CDH1);
+metastasis were deﬁned as nonmetastatic tumors, while tumor 3                     macrophages (3,418 cells, 6.64%, marked with CD163, CD68,
+
+
+
+
+                  A                                                                                 B
+
+
+
+
+                  C                                                      E                              F
+
+
+
+
+                  D
+
+                                                                                                                H
+
+
+
+
+                  G                                                                         I
+
+
+
+
+    FIGURE 1
+    Single-cell transcriptome proﬁles of CC primary tumor and metastatic lymph node. Workﬂow depicting the collection and processing of
+    samples for scRNA-seq analysis (A). tSNE of all cells proﬁled here, with each cell color-coded for clusters (B). tSNE of all cells proﬁled here, with
+    each cell color-coded for (left to right) the corresponding samples and the cell types (C). tSNE of representative genes for each cell type (D).
+    Dot plot of signiﬁcant marker genes for each cell type (E). The proportion of each cell type in ﬁve samples (F). Heatmap showing large-scale
+    CNVs of each cell type (G). GSVA of hallmark gene sets between metastatic tumor (tumor 3) and non-metastatic tumors (tumors 1 and 2) (H).
+    The difference in cell type proportion between metastatic tumors (tumor 3) and non-metastatic tumors (tumors 1 and 2) (I).
+
+
+
+
+Frontiers in Immunology                                                      04                                                               frontiersin.org
+Li et al.                                                                                                           10.3389/ﬁmmu.2022.966291
+
+
+
+
+and CD14); mast cells (183 cells, 0.36%, marked with TPSB2,               cell cycle, and regulation of chromosome segregation. We then
+MS4A2, and TPSAB1); B cells (3,963 cells, 7.69%, marked with              compared the percentage of cell subpopulations in different
+CD19, CD79A, and CD79B); ﬁbroblasts (685 cells, 1.33%,                    samples (Figure 2D). Importantly, the majority of cells in
+marked with ACTA2, TAGLN, and COL1A2); endothelial cells                  cluster 5 were from P-LN and tumor 3, and they exhibited
+(305 cells, 0.59%, marked with ENG, PECAM1, and EMCN);                    high expression of GNLY, CD69, and GZMA, indicating that
+neutrophils (429 cells, 0.83%, marked with FCGR3B, AQP9, and              they were closely related to immune cells.
+CSF3R); and plasma cells (979, 1.90%, marked with MZB1 and                     Tumor metastasis occurs when cancer cells leave the primary
+IGHG4). In addition, cells in C2, C3, C9, C12, and C15 highly             tumor and seed metastasis in regional lymph nodes or distant
+expressed CD3E, CD3D and NKG7, so they were deﬁned as NK/                 sites. Before metastasis, tumor cells themselves exhibit cellular
+T cells (13,904 cells, 26.99%) (Supplementary Figure S1A). The            changes involved in this complex process to escape the attack of
+proportion of each cell lineage varied among different samples            immune cells (26). We compared the transcriptional
+(Figure 1F; Supplementary Figure S1C). To distinguish cancer              characteristics of tumor cells in nonmetastatic tumors (tumors
+cells from other cell types, we determined the main copy number           1 and 2) and metastatic tumors (tumor 3). The results showed
+aberration (CNA) events in each cell type according to their              that tumor cells from nonmetastatic tumors expressed high
+transcriptomic proﬁle (Figure 1G). Remarkably, tumor cells                levels of MMP1, KRT1, and MMP13 and low levels of
+presented a high level of CNV and had prominent molecular                 MGST1, FAM133A, and FMO3 (Figure 2E; Supplementary
+intertumor heterogeneity.                                                 Table S1). GO analysis of DEGs (|log2FC|>2) showed that cell
+     In order to explore the characteristic between metastatic            adhesion, extracellular matrix organization, and vasculature
+tumors and non-metastatic tumors, a functional analysis of                development were highly enriched (Supplementary Figure
+hallmark gene sets was performed (Figure 1H). The result                  S3A). However, epithelial cells in metastatic tumors were
+showed that nonmetastatic tumors exhibited high enrichment                associated with high enrichment of immune regulation-related
+of cell-cycle signaling pathways, such as G2M checkpoint, E2F             signals, such as granulocyte chemotaxis, leukocyte-mediated
+targets, MYC targets V2, and mitotic signal, while inﬂammatory-           immunity, and granulocyte action (Supplementary Figure S3B).
+related signaling pathways, such as IL6_JAK_STAT3 signaling,                   Although many studies have reported that tumor cells in
+coagulation, allograft_rejection, compliment, and inﬂammatory             primary tissue and metastatic LN share some similar
+response were upregulated in metastatic tumors. We also found             transcriptional characteristics, these characteristics may change
+that metastatic tumors had higher immune cell inﬁltration, such           during the molecular evolution of tumor cell metastasis (27).
+as macrophages, neutrophils, and NK/T cells, but lower                    Primary tumor, if available, does not always provide sufﬁcient
+epithelial cells than nonmetastatic tumors (Figure 1I). These             information to understand the characteristics of metastasis LN.
+results indicated that once tumor metastasis occurs, tumor cells          Therefore, we compared the transcriptional differences of tumor
+undergo a series of functional changes to adapt to TME, which is          cells in primary tumors and metastatic LN. First, we obtained
+conducive to the immune escape of tumor cells.                            957, 982, and 220 DEGs between P-LN vs. tumor 1, P-LN vs.
+                                                                          tumor 2, and P-LN vs. tumor 3, respectively (Log2FC>2 and
+                                                                          p_val_adj<0.05) (Supplementary Figure S3C; Supplementary
+Characteristics of epithelial cells in                                    Table S1). A Venn diagram showed 120 signiﬁcantly
+primary tumors and metastatic                                             overlapping upregulated genes in P-LN, and GO analysis
+lymph nodes                                                               showed that various immune-related signaling pathways were
+                                                                          highly enriched, such as lymphocyte activation, positive
+    We identiﬁed seven clusters (Epi 0–6) following the                   regulation of immune response, and immune effector process,
+reclustering of 27,641 epithelial cells (Figure 2A). All clusters         which represented a common function (Supplementary Figure
+expressed different epithelial markers, and each subpopulation            S3D). Importantly, tumor 3 and P-LN came from the same
+had speciﬁc markers and different functional states (Figures 2B,          patient, so we focused on the analysis of tumor cell function
+C; Supplementary Figure S2). For example, cells in cluster 0              between tumor 3 and the P-LN sample (Figure 2F). The results
+expressed high levels of epithelial cell markers (KRT15, FABP4,           showed that tumor cells in metastatic LN expressed high levels of
+and KRT16) and were associated with high enrichment of                    IGLC2, IGHG4, and IGKC, and GO analysis showed various
+epithelial cell differentiation, regulation of peptidase activity,        immune-related signaling pathways (Supplementary Figure
+and cell–cell adhesion. Cells in cluster 2 were characterized by          S3E). However, tumor cells in tumor 3 expressed S100A7,
+high expression of HLA-DRB1, HLA-DRA, and CD74. GO                        FABP4, and KRT14, and GO analysis showed that complement
+analysis of upregulated genes showed that cytoplasmic                     activation, epithelial cell differentiation, and negative regulation of
+translation and antigen processing and presentation were                  growth were highly enriched (Supplementary Figure S3F). We also
+highly enriched. Cluster 4 expressed a high level of cell-cycle           observed that tumor cells in P-LN presented higher immune
+genes, such as MKI67, TOP2A, and UBE2C, and functional                    surveillance and escape than those in tumor 3 (Figure 2G).
+analysis showed high enrichment of cell division, regulation of           Among the genes related to immune escape, we observed an
+
+
+
+
+Frontiers in Immunology                                              05                                                           frontiersin.org
+Li et al.                                                                                                                     10.3389/ﬁmmu.2022.966291
+
+
+
+
+               A                                              B
+
+
+
+
+               C                                             D                     E                               F
+
+
+
+
+                                                                   G                     H
+
+
+
+
+               I                                   J
+                                                                                             K
+
+
+
+
+    FIGURE 2
+    Characteristics of epithelial cells in the primary tumor and metastatic lymph node. tSNE of epithelial cells, with each cell color-coded for (left to
+    right) the seven clusters of all cells and the corresponding samples (A). Dot plot of representative genes in each cluster (B). Differences in
+    pathway activity (scored per cell by GSVA) in seven tumor cell clusters (C). The proportion of each cell cluster in four samples (D). Volcano plot
+    showing differentially expressed genes of epithelial cells between metastatic tumors (tumor 3) and non-metastatic tumors (tumors 1 and 2) (E).
+    Volcano plot showing differentially expressed genes of epithelial cells between metastatic LN (P-LN) and primary tumor (tumor 3) (F). Boxplots
+    showing the differences of immune escape and immune surveillance score between P-LN and tumor (***P < 0.001) (G). Violin plot showing the
+    differences of signiﬁcant genes between metastatic LN (P-LN) and primary tumor (tumor 3) (H). Pseudotime analysis of epithelial cells
+    predicated by Monocle 2. Each point corresponds to a single cell, and the color of the dot is distinguished by different times (up), different states
+    (middle), and different samples (down) (I). Heatmap showing dynamic changes in gene expression along the pseudotime (lower panel).
+    Distribution of epithelial cells during the transition along with the pseudotime. Samples were labeled by colors (upper panel) (J). Two-
+    dimensional plots showing the expression scores of genes related to EMT along with the pseudotime (K).
+
+
+
+
+increase in the expression of CD47 and MHC-II molecular in P-LN,                  in each cluster (Supplementary Figure S4). The results showed that
+indicating that DC maturation and antigen presentation might be                   each cluster had speciﬁc enrichments of metabolism-related
+inhibited, as well as resistance to macrophage targeting,                         signaling pathways. However, the metastatic lymph node had a
+accompanied by a decrease in the release of new antigens.                         lower metabolic level compared with that in the tumor.
+Similarly, we observed increased expression levels of HLA/B/C in                       In order to understand the functional difference of tumor
+P-LN, indicating an increased resistance to NK-mediated cell death                cells between the primary lesion and metastatic LN, we then
+(Figure 2H). We then evaluated the metabolism level of tumor cells                utilized Monocle 2 to perform a pseudotime analysis to explore
+
+
+
+
+Frontiers in Immunology                                                      06                                                              frontiersin.org
+Li et al.                                                                                                           10.3389/ﬁmmu.2022.966291
+
+
+
+
+the cell transitions and dynamics of tumor cells. We observed                     We then evaluated the distribution of immune cells
+that cells in the tumor and metastatic LN were located at both               (Figure 3D). A remarkable feature of normal LNs was the high
+ends of the trajectory and formed a continuum but had different              inﬁltration of naive T cells, which reﬂected the basic function of
+expression characteristics (Figures 2I, J). Compared to cells in             LNs. LN is a dynamic organ that can be dramatically remodeled
+tumor 3 that expressed increased epithelial markers like                     under pathological conditions, such as inﬂammation or cancer.
+CDKN2A, CRB3, KRT13, and KRT6, tumor cells in metastatic                     In metastatic LN, the number of central memory T cells,
+LN exhibited high expression of mesenchymal markers like                     exhausted CD8 T cells with cytotoxicity, and Treg cells
+CDH3, ECM1, TGFB1, WARS, and VIM, indicating that                            increased, while the number of naive cells decreased
+tumor metastasis was related to EMT (Figure 2K;                              (Figure 3E). We then performed a differential analysis of all
+Supplementary Table S1). EMT and its reverse mesenchymal-                    cells between P-LN and N-LN (Figure 3F; Supplementary Table
+to-epithelial transition (MET) are considered to play a crucial              S1). The results showed that immune cells in P-LN were
+role in tumor metastasis (28). It has been reported that tumor               associated with various signaling pathways, including
+cells with EMT have strong motility and tend to metastasize                  inﬂammatory response, cell activation, and immune effector
+(29). According to TCGA data, we found that high expression of               process (Figure 3G), whereas immune cells in N-LN exhibited
+classical mesenchymal markers (e.g., CDH2, TGFBI, and                        high enrichment of B-cell receptor signaling pathway, cell
+ITGB1) had a worse prognosis, while the expression of                        activation, and B-cell proliferation regulation (Figure 3H).
+epithelial markers (e.g., CDH1, CRB3, and DSP) had no effect                 Similarly, we also found that P-LN samples were associated
+on the survival, indicating that mesenchymal markers could be                with a higher regulatory score, cytotoxic score, exhausted score,
+used as a predictor of CC metastasis (Supplementary Figure S5).              and proliferative score but a lower naive score compared with
+                                                                             N-LN (Figure 3I; Supplementary Table S2). These results
+                                                                             indicated that in metastatic LN, T cells underwent the
+Immune characteristics of NK/T cells                                         transition from naive T cells to effector T cells, or exhausted T
+between the primary lesion and                                               cells, represen ti n g the a ctiva ted stage of i mmu ne
+metastatic lymph node                                                        response (Figure 3J).
+                                                                                  Our previous studies conﬁrmed that CC had an
+     To better understand the transcriptional heterogeneity in tumor-        immunosuppressive TME. However, data on the difference in
+inﬁltrating T lymphocytes (TILs), we identiﬁed T- cell clusters that         TME between metastatic and non-metastatic tumors were
+expressed known T- cell markers (CD3D and CD3E). Reclustering of             limited. In the present study, we found that metastatic tumors
+13,904 NK/T cells revealed nine clusters (Figure 3A), which were             had a high percentage of Treg cells and central memory T cells
+designated as CD8 T cells (CD8A and CD8B; clusters 0, 1, and 7),             but low proliferative CD8 T cells and antigen-presentation cells
+natural killer T cells (KLRC1, cluster 3), regulatory CD4 T cells            (Supplementary Figure S6A). We then found that adaptive
+(FOXP3 and CD4, cluster 5), central-memory T cells (IL7R, and                immune response, humoral immune response, regulation of
+DUSP1, cluster 2), antigen-presentation T cells (CD74, and HLA-              cell activation, and immune effector process were highly
+DRA, clusters 6 and 8), and tissue-resident T cells (CD69 and                enriched in T cells from the metastatic tumor (Figures S6B,
+GPR183, cluster 4) (Figures 3B, C). We then further analyzed the             C). However, T cells from non-metastatic tumors were
+differences in CD8 T- cell clusters. C0-exhausted CD8 T cells                associated with high enrichment of extracellular matrix
+expressed high levels of immune checkpoint genes (such as LAG3,              organization, cell motility, and cell junction organization
+PDCD1, and HAVCR2). Importantly, these cells also had high                   (Figure S6D).
+expression levels of NKG7, GZMK, and GZMH, indicating the
+coexistence of cytotoxicity and exhausted cells. C1-naive CD8 T
+cells exhibited high expression of KLF2, CCR7, SELL, and LEF1 and            The characteristics of macrophages in
+were deﬁned as naive CD8 T cells. C7-proliferative CD8 T cells               primary lesion and metastatic
+expressed cell-cycle genes, such as MKI67, TOP2A, and STMN1,                 lymph node
+which were deﬁned as proliferative CD8 T cells. C5-Treg cells
+exhibited high expression of CD4, FOXP3, and IL2RA, as well as                   Reclustering of 3,418 macrophages identiﬁed nine cell types
+immune checkpoint genes (CTLA4, and BATF), indicating an                     (Figure 4A). Each subpopulation exhibited speciﬁc markers and
+immunosuppressive cell type. In addition, we found that both                 functional status. Most clusters had high expression levels of
+clusters 6 and 8 exhibited high expression of CD74, HLA-DRB1,                CD163 and CD68 (Figure 4B), and only C2 expressed high levels
+and HLA-DRA, representing the type of antigen-presentation cell              of CD1C and CD1E. Importantly, we found that most
+types. Cluster 6 was associated with the high expression of CD79,            macrophages were from P-LN and tumor 3 samples,
+CD24, LY6D, and MS4A1, indicating that C6-LY6D T cells were                  indicating the potential role of macrophages in promoting
+closely related to other immune cells (Figure 3C).                           tumor metastasis (Figure 4C). We found that each cluster
+
+
+
+
+Frontiers in Immunology                                                 07                                                       frontiersin.org
+Li et al.                                                                                                                           10.3389/ﬁmmu.2022.966291
+
+
+
+
+                 A                                      B                                                   C
+
+
+
+
+                 D                                                F
+
+
+
+
+                 E                                                      G                                   H
+
+
+
+
+                 I                                                               J
+
+
+
+
+    FIGURE 3
+    Analysis of NK/T- cell transition status in primary tumors and metastatic lymph nodes. tSNE of nine T/NK cell clusters, with each cell color-coded for
+    nine cell types (A). tSNE of marker genes for each cell type (B). Dot plot of signiﬁcant representative genes in nine cell types (C). The proportion of each
+    T/NK subpopulation in ﬁve samples (D). The difference of each subpopulation proportion between P-LN and N-LN (E). Volcano plot showing
+    differentially expressed genes of NK/T cells between P-LN and N-LN (F). GO analysis of upregulated DEGs of all NK/T cells in P-LN (G). GO analysis of
+    upregulated DEGs of all NK/T cells in N-LN (H). Comparison of a regulatory, cytotoxic, exhausted, naive, and proliferative score of all NK/T cells
+    between P-LN and N-LN (***P < 0.001) (I). Development characteristics of NK/T cells in metastatic LN and primary tumor (J).
+
+
+
+
+represented different functional enrichment (Figure 4D;                               enrichment of cell differentiation, the collagen metabolic process,
+Supplementary Figure S7).                                                             and endopeptidase activity (Supplementary Figure S8A). However,
+    Our previous study conﬁrmed that the tumor had a dominant                         macrophages in metastatic tumors had high expression of HLA-
+M2-like signature and represented an immunosuppressive TME.                           DQA2, KRT15, S100A8, and S100A9, and GO analysis showed that
+However, there is limited data on the difference in macrophage                        lipid catabolic process, myeloid leukocyte migration, and the
+types between metastatic and nonmetastatic tumors. We found that                      regulation of cell activation were highly enriched (Supplementary
+the number of macrophages of C0, C2, and C7 in metastatic tumors                      Figure S8B; Supplementary Table S1). In addition, the metastatic
+was higher, but the number of macrophages of C1, C3, and C5 was                       tumor had a higher M2-signature score but a similar M1-signature
+lower than that in nonmetastatic tumors (Figure 4E). Differential                     score to the non-metastatic tumor (Supplementary Figure S8C;
+analysis showed that IFITM3, IFI44L, ISG15, SPP1, LAG3, and                           Supplementary Table S3). These results indicated that macrophages
+HLA-DRB5 were highly expressed in non-metastatic tumors                               supported tumor progression, invasion, and metastasis by
+(Figure 4F; Supplementary Table S1). GO analysis showed high                          promoting the immunosuppression of tumor cells.
+
+
+
+
+Frontiers in Immunology                                                         08                                                                  frontiersin.org
+Li et al.                                                                                                               10.3389/ﬁmmu.2022.966291
+
+
+
+
+                  A                                   B                                          C
+
+
+
+
+                  D
+                                                 E                                          F
+
+
+
+
+                                                 G                                          H
+
+
+
+
+                  I                                                        J
+
+
+
+
+    FIGURE 4
+    Characteristics of macrophages in primary tumor and metastatic lymph node. tSNE of macrophages, with each cell color-coded for nine
+    clusters of all cells (C0–C8) (A). tSNE of marker genes for each cluster (B). The proportion of each sample in nine clusters (C). Dot plot of
+    signiﬁcant representative genes in nine clusters (D). The difference in each cluster proportion of macrophages between metastatic tumors
+    (tumor 3) and non-metastatic tumors (tumors 1 and 2) (E). Volcano plot showing differentially expressed genes of macrophages between
+    metastatic tumor (tumor 3) and non-metastatic tumors (tumors 1 and 2) (F). The difference of each cluster proportion of macrophages between
+    P-LN and N-LN (G). Volcano plot showing differentially expressed genes of macrophages between P-LN and N-LN (H). Bar plots showing the
+    expression of C1QA, C1QC, MRC1, CD163, and CD68 in P-LN, N-LN, and primary tumor (***p < 0.001) (I). Immunoﬂuorescence staining of
+    signiﬁcant markers in P-LN, N-LN, primary tumor, and adjacent normal tissue blue = DAPI, green = MRC1, red = C1QA (J).
+
+
+
+
+    We also compared the differences in macrophages between                    By calculating the M1 and M2 signature scores using related
+P-LN and N-LN. We found that macrophages in C0, C1, C4, and                    gene sets, we observed that P-LN had a higher M2 signature
+C5 were the main cell types in P-LN, while C3, C6, and C7 were                 score and M1 signature score than that in N-LN, which
+the main types in N-LN (Figure 4G). Differentially, analysis                   represented an immunosuppressive TME (Supplementary
+showed high expression of FN1, FBP1, S100A11, CTSB, and                        Figure S8F; Supplementary Table S3).
+ITGB2 (Figure 4H) in P-LN, and GO analysis conﬁrmed high                           In our previous study, we demonstrated that macrophages
+enrichment of the inﬂammatory response, cell motility, and                     deﬁned as Ma-C1QA highly expressed MRC1, APOC1,
+cellular response cytokine stimuli (Supplementary Figure S8D).                 GPNMB, and CTSD and could also be deﬁned as M2-like
+However, macrophages in N-PN were involved in the regulation                   macrophages. Ma-THBS1 highly expressed VCAN, TIMP1,
+of B cells, such as B-cell activation, leukocyte activation, and               IL1B, EREG, and FCN1 and could be deﬁned as M1-like
+regulation of B-cell proliferation (Supplementary Figure S8E).                 macrophages. Importantly, most Ma-C1QA were from tumors
+
+
+
+
+Frontiers in Immunology                                                  09                                                           frontiersin.org
+Li et al.                                                                                                           10.3389/ﬁmmu.2022.966291
+
+
+
+
+or metastatic LNs, but according to our previous data, we cannot           Supplementary Table S1). GO analysis showed high antigen
+distinguish the exact differences in macrophages between the               processing, skin development, tissue morphogenesis, and
+primary lesion and metastatic LN. By analyzing the differential            positive regulation of cell motility (Supplementary Figures
+genes between P-LN and tumor 3, we found that macrophages in               S10A, B). These results indicated that CAFs from metastatic
+P-LN exhibited high expression of IGHG, IGLC2, IGKC,                       tumors could improve the proliferative and differentiation of
+IGHG1, CD52, CD1B, MRC1, SPP1, and LGALS2, whereas                         tumor cells and reduce the activation of the immune response.
+the primary tumor exhibited high express ion of SDS, FABP4,                     We also compared CAF differences between metastatic LN
+SPRR3, CLDN4, MDK, and IFI27 (Figure 4D; Supplementary                     and primary tumor (P-LN vs. tumor 3). The results showed that
+Table S1). MRC1 (CD206) is a scavenger receptor that                       CAFs in P-LNs were associated with the high expression of
+contributes to multiple cellular functions and is usually highly           NFIB, IGLC2, IGHG4, C7, and CCL19, while CAFs in tumor 3
+expressed in M2-like macrophages (30). Gao et al. recently                 had high expression of DIO2, LGALS1, WNT5A, NEAT1, and
+reported that the inﬁltration level of MRC1+ CCL18+                        MMP11 in the tumor (Figure 5F; Supplementary Table S1).
+macrophages was elevated in the metastatic lesion (31). In this            Functional analysis showed that P-LN in CAFs was associated
+study, we found that C1QA and C1QC were highly expressed in                with the regulation of cell activation, immune response, and
+both tumors and metastatic LN, while MRC1 was only highly                  regulation of the ERK1 and ERK2 cascades. However, tumor-
+expressed in metastatic LN, indicating that MRC1 could be used             derived CAFs exhibited high enrichment of epithelial cell
+as a marker to predicate tumor metastasis. We then deﬁned                  differentiation, tube morphogenesis, and gland development
+tumor-derived macrophages as C1QA+MRC1low macrophages                      (Supplementary Figures S10C, D). The differential analysis also
+and LN-derived macrophages as C1QA+MRC1high macrophages                    conﬁrmed the high expression of CD74, HLA-DRA, C7, CCL12,
+(Figure 4I). Immunoﬂuorescence results showed that C1QA                    and CCR3 in CAFs from P-LN but lower expression of VIM,
+expression in tumor, P-LN, and N-LN was higher, while                      APOD, MMP11, TAGLN, and CDKN2A compared with that in
+MRC1 in P-LN was higher than that in tumor and                             the primary tumor (Figure 5G; Supplementary Table S1).
+N-LN (Figure 4J).                                                          Meanwhile, immunohistochemical analysis showed higher
+                                                                           expression of CD74 in metastatic lymph nodes compared with
+                                                                           that in the primary tumor (Figure 5H). These results further
+Lymph node-derived CAFs promoted                                           demonstrated that P-LN-derived CAFs participated in tumor
+immune response                                                            immune regulation.
+                                                                                Finally, we evaluated the development of CAFs by
+     CAFs have long been considered the representative of                  performing pseudotime trajectory analysis using Monocle 2.
+heterogeneous populations, but the extent of heterogeneity has             All CAFs formed a continuum but had different expression
+hitherto remained unexplored because CAF phenotypes are                    features (Figures 5I, J). Importantly, CAFs in P-LN with high
+considered highly context-dependent and unstable in culture                expression of immune-related genes, such as CD74, C7, C7,
+(32). In our previous study, we found that the majority of                 CCL12, and CD74, but CAFs in tumors had high expression of
+ﬁbroblasts came from normal tissue, so it is difﬁcult to                   EMT-related genes, such as COL1A1, MMP11, TAGLN, and
+evaluate the function of ﬁbroblasts according to our previous              ACTA2 (Figure 5J). These outcomes further demonstrated that
+data. In this study, 685 ﬁbroblasts were obtained from tumors              CAFs in metastatic LN played an immunomodulatory role.
+and metastatic LN, and they were deﬁned as CAFs. Subclustering
+revealed six distinct subtypes (Figure 5A). Each cluster expressed
+speciﬁc markers (Figures 5B, C) and functional states                      Molecular interactions of tumor cells
+(Supplementary Figure S9). For example, CAFs in cluster 2                  with other cell types
+expressed high levels of CDKN2A KRT19, DSP, KRT5, and
+KRT6A, indicating that these cells may be associated with EMT.                  Understanding the interactions between tumor cells and
+Clusters 1, 3, and 4 had a high percentage of macrophages from             immune cells and stromal cells is important to comprehending
+tumor 3 and P-LN (Figure 5D; Supplementary Table S1),                      the mechanisms of cancer progression and metastasis. We then
+indicating that these cells were associated with tumor                     performed the cell–cell connections of tumor cells with other cell
+metastasis. We then analyzed the differential expression of                types in tumor and metastatic LN, respectively. The results
+CAFs between metastatic tumors and non-metastatic tumors.                  showed that there were more cell–cell connections in
+The results showed that CAFs in metastatic tumors expressed                metastatic LN than in tumors (Figures 6A, B). In metastatic
+high levels of KRT15, FABP4, S100A8, and COL18A1 and were                  LN, epithelial cells with endothelial cells, B cells, macrophages,
+associated with high enrichment of vasculature development,                and NK/T cells had more interactions, while epithelial cells in
+cell population proliferation, and epithelial cell differentiation.        tumors had more connection with macrophages and endothelial
+However, CAFs in primary tumors expressed high expression of               cells. When we evaluated the effect of epithelial cells on other cell
+COL17A1, MMP10, MMP13, and CD74 (Figure 5E;                                types, both groups shared some similar ligand–receptor pairs.
+
+
+
+
+Frontiers in Immunology                                               10                                                          frontiersin.org
+Li et al.                                                                                                                   10.3389/ﬁmmu.2022.966291
+
+
+
+
+            A                                                             B                                    C
+
+
+
+
+            D                                  E                                     F
+
+
+
+
+            G                                                              I                         J
+
+
+
+
+            H
+
+
+
+
+    FIGURE 5
+    Analysis of CAF transition states in primary tumor and metastatic lymph node. tSNE of CAFs, with each cell color-coded for (left to right) the
+    corresponding patient and six clusters of all cells (C0–C5) (A). tSNE of marker genes for each cluster (B). Dot plot of signiﬁcant representative
+    genes in six clusters (C). The proportion of each sample in ﬁve samples (D). Volcano plot showing differentially expressed genes of CAFs
+    between metastatic tumor (tumor 3) and non-metastatic tumors (tumors 1 and 2) (E). Volcano plot showing differentially expressed genes of
+    CAFs between P-LN and tumor 3 (F). Violin plots showing the expression difference of signiﬁcant genes between P-LN and tumor 3 (G).
+    Immunoﬂuorescence staining of signiﬁcant markers in P-LN, N-LN, primary tumor, and adjacent normal tissue. Blue = DAPI, green = a-SMA,
+    and red = CD74 (H). Pseudotime analysis of CAFs predicated by Monocle 2. Each point corresponds to a single cell, and the color of the dot is
+    distinguished by different times (up), different states (middle), and different samples (down) (I). Heatmap showing dynamic changes in gene
+    expression along the pseudotime (lower panel). Distribution of CAFs during the transition along with the pseudotime. Samples were labeled by
+    colors (upper panel) (J).
+
+
+
+
+However, epithelial cells in primary tumors could regulate the                      TNFRSF14, MIF-(CD74+CD44), IFNG-(FINGR1+IFNGR2),
+function of other cell types through several speciﬁc ligands, such                  CXCL12-ACKR3, and CXCL11-ACKR3 (Figures 6C, D).
+as Wnt7B/4, VEGFA/B, PTN, PDGFA, LGALS9, and CXCL1/2/                               Importantly, these cell–cell pairs were associated with the
+3/8/9/12 (Figures 6C, D). We then discussed the effects of other                    expression of immune checkpoint genes, indicating a better
+cell types on epithelial cells in tumor tissue, and the results                     outcome for immunotherapy.
+indicated that immune cells could regulate epithelial cells                             Finally, we explored the cell–cell connections for all cell
+through speciﬁc ligand–receptor pairs, such as TNFSF14-                             types in several signaling pathways (Figures 6E, F). The results
+
+
+
+
+Frontiers in Immunology                                                        11                                                           frontiersin.org
+Li et al.                                                                                                                10.3389/ﬁmmu.2022.966291
+
+
+
+
+                  A                                                         B
+
+
+
+
+                  C                                                         D
+
+
+
+
+                  E
+
+
+
+
+                  F
+
+
+
+
+    FIGURE 6
+    Intercellular and molecular interactions in primary tumor and metastatic lymph node. Chord diagram showing the number and strength of
+    interactions in metastatic lymph nodes (A) and primary tumors (B). Bubble diagram depicting the signiﬁcant ligand–receptor interactions of
+    epithelial cells with other cell types in metastatic lymph nodes (C) and primary tumors (D). Signiﬁcant signaling pathways of cell–cell
+    connections in metastatic lymph nodes (E) and primary tumor (F).
+
+
+
+
+indicated that in the primary tumor, endothelial cells exhibited                Discussion
+strong connections with mast cells, ﬁbroblasts, and epithelial
+cells by the VEGFA signaling pathway and TGF-b signaling                            With the improvement of diagnostic technology and medical
+pathway. Meanwhile, the complement signaling pathway was                        treatment, the prognosis of CC patients has improved signiﬁcantly;
+involved in the regulation of epithelial cells on macrophages in                however, the prognosis of patients with regional or distant
+tumor tissue. However, the CXCL signaling pathway played an                     metastases is still poor. In this study, we used scRNA-seq to
+important role in metastatic LN. Together, although epithelial                  comprehensively delineate the transcriptome characteristics of
+cells in metastatic LN exhibited strong connections with                        primary tumors and metastatic LN in CC. Our results indicated
+immune cells and stromal cells, epithelial cells in tumors                      that tumor cells from the primary tumor and metastasis LN
+exhibited strong connections with immune checkpoint genes,                      exhibited high CNV levels in different regions, but tumor cells
+which were important for tumor immunotherapy.                                   from metastatic LNs were associated with high enrichment of cell
+
+
+
+
+Frontiers in Immunology                                                   12                                                            frontiersin.org
+Li et al.                                                                                                          10.3389/ﬁmmu.2022.966291
+
+
+
+
+    FIGURE 7
+     Summary of conclusion.
+
+
+
+
+cycle and immune regulation-related signaling pathways. Metastatic           mesenchymal phenotype. It has been hypothesized that a
+LN exhibited an early activated TME, characterized by an increase            dynamic EMT state confers invasive properties without losing
+of proliferative T cells, NK cells, and Treg cells; exhausted CD8 T          tumor-initiation capacity (36).
+cells with cytotoxicity; and a decrease of naive T cells. We then                 Many studies have demonstrated that most solid tumors
+found that metastatic LN exhibited higher expression of MRC1                 have immunosuppressive TME, which is related to tumor
+than that in the tumor, so it was determined that high C1QA                  progression (37). Similar to these ﬁndings, our previous study
++MRC1high macrophages might be related to tumor metastasis.                  also showed the presence of immunosuppressive TME in CC
+Finally, we demonstrated that CAFs in metastatic LN had                      that markedly inﬁltrated exhausted CD8 T cells. In this study, we
+prominent antigen-presentation, cell adhesion, and immune                    conﬁrmed that metastatic LNs exhibited an early activated state
+regulatory functions (Figure 7). Our results deepened our current            of the immune response, characterized by an increase of
+understanding of CC metastasis and provided novel therapeutic                proliferative T cells, NK cells, and exhausted CD8 T cells with
+modalities for CC in the future.                                             cytotoxicity, and a decrease of naive T cells compared with
+     In this study, we assessed the characteristics of tumor cells in        normal LNs (38). Another important characteristic of metastatic
+both metastatic LNs and primary tumors. We found that tumor                  LN TME was the high inﬁltration of FOXP3+ Tregs. Treg cells
+cells in metastatic LNs exhibited high expression of cell cycle and          usually play an immunosuppressive role in TME, attenuating an
+immune regulation-related signaling pathways. This is easy to                antitumor -speciﬁc immune response and thereby promoting
+understand because metastatic tumor cells act as endogenous                  the immune escape of tumor cells (39). Thus, in metastatic LNs,
+antigens, effectively activating an immune response. Meanwhile,              there is a balance between cytotoxicity and immunosuppressive
+tumor cells in metastatic LNs also had high expression levels of             cells. Tumor cells can not only promote the migration and
+CD47, and HLA-A/B/C, which is beneﬁcial to tumor cells                       proliferation of cytotoxic T cells but also induce immune
+escaping the attack of immune cells. We then found that the                  tolerance of immune cells, allowing tumor cells to evade
+metabolic level of tumor cells in primary lesions exhibited higher           immune surveillance; surviving tumor cells further create a
+than that in metastatic LNs. Surprisingly, only bile acid                    new microenvironment suitable for tumor growth (40).
+biosynthesis was high in metastasis LNs. Lee et al. reported                      Tumor-associated macrophages (TAMs) play a critical role
+that LN metastasis requires tumor cells to undergo a metabolic               in tumor growth, angiogenesis, invasion, and metastasis (41).
+shift to fatty acid oxidation (FAO), mediated by a selectively               Recently, an increasing number of scRNA-seq studies have
+activated transcriptional co-activator Yes-associated protein                indicated that macrophages cannot be simply divided into M1
+(YAP) (33). The conclusion was also conﬁrmed by Li et al.,                   and M2 macrophages (42, 43). Our previous study reported that
+who reported immune regulation and metabolic switch in                       macrophages from a tumor or metastatic LNs can be deﬁned as
+tumor-draining lymph nodes (34). Another key ﬁnding was                      C1QA+ macrophages, which had a dominant M2-like
+the recognition of EMT programs in metastatic tumor cells. This              phenotype and immunosuppressive function (12). However,
+program involved the upregulation of certain mesenchymal                     we cannot distinguish their differences in primary tumor and
+genes (CDH3, ECM1, TGFB1, WARS, and VIM). EMT is                             metastatic LNs. In this study, we found that the expression level
+fundamental to tumor development, wound healing, and                         of MRC1 (CD206) in metastatic LNs was higher than that in
+tumor cell metastasis (35). During EMT, epithelial cells lose                tumors. Therefore, the type of C1QA+ macrophages in
+their typical polarized states and transition to a more mobile               metastatic LNs can be deﬁned as C1QA+ MRC1 h i g h
+
+
+
+
+Frontiers in Immunology                                                 13                                                       frontiersin.org
+Li et al.                                                                                                      10.3389/ﬁmmu.2022.966291
+
+
+
+
+macrophages. Functional analysis showed that this type of                of metastatic LNs, NK cell based on immune therapy provided a
+macrophage had high enrichment of phagocytosis,                          complementary therapeutic modality for CC metastasis.
+complement activation, and membrane invagination,                        However, our study also had some limitations, such as
+indicating that immunosuppressive macrophages could be                   relatively low coverage of 3’ end sequencing and a limited
+reactivated or attracted to the lesions.                                 sample size. Therefore, these results should be interpreted with
+    Increasing evidence suggests that CAFs play an important             caution. Nevertheless, unlike published studies, this study
+role in cancer progression (16). CAFs are a key component of             provides, to our knowledge, an important understanding of
+TME and have speciﬁc functions, including matrix deposition              tumors and the immune and mesenchymal cells of
+and remodeling, extensive reciprocal signaling interactions with         metastatic CC.
+cancer cells, and crosstalk with immunity (44). In this study, we            In summary, our data provided a valuable resource for
+found that tumor-derived CAFs were associated with multiple              deciphering the comprehensive gene expression landscape of
+signaling pathways, such as hypoxia (HIF1A), TGF-b (TGF1                 tumor and TME of primary and metastatic lesions in CC. Our
+and VEGFA), and WNT/SMAD signaling pathways (WNT5A,                      study provided new insights into CC metastasis biology and will
+and SMAD1) and exhibited similar functions to tumor cells,               promote individualized treatment for patients with
+indicating that CAFs in tumors play an important role in tumor           CC metastasis.
+development. However, metastatic LN-derived CAFs had
+immunomodulatory effects with high expression levels of
+CD74, C7, CXCL12, S100A7, and GNLY. It is reported that                  Data availability statement
+CAFs can secrete various cytokines (IL-10, TGF-b, TNF, IFN-g,
+and IL-6) and are involved in the recruitment and maturation of              The data presented in the study are deposited in the in the
+macrophages, T lymphocytes, and natural killer cells, which              ArrayExpress database with accession of E-MTAB-12305. Any
+collectively promote aggressive behavior, attenuate the response         other data are available from the corresponding author on
+to therapy, and increase tumor cell survival (45–47). However,           reasonable request. Software and resources used for analysis
+some studies have conﬁrmed that immune activation of CAFs                and plotting are described in each method section.
+favors the availability of the tumor to immune cells and
+promotes antitumor immune response (48, 49). The inhibitory
+or promoting effects of CAFs only occurred in speciﬁc
+differentiated cancers or at different stages of tumor
+                                                                         Ethics statement
+progression. Further investigation of these features of
+                                                                             This study was approved by the institutional ethics review
+protumorigenic and antitumorigenic functions of CAFs may
+bring new perspectives for future targeted therapies.                    board of Shanghai OB/GYN Hospital (Number: 2021JS-017).
+                                                                         Written informed consent was signed for all experiments
+    Immune checkpoint blockade (ICB) therapy, which involves
+the use of antibodies that target different factors of immune            involving patients.
+checkpoint pathways, has emerged as a remarkable and potential
+strategy for cancer treatment (50). For advanced CC, ICB
+therapy is undoubtedly an important and promising strategy.              Author contributions
+However, the various efﬁcacies among patients suggest the need
+to identify which patients are likely to beneﬁt from ICBs.                   CL, DL, and SY collected the data and did the statistical
+Expression of immune checkpoint genes, such as PDCD1 (PD-                analysis. CL and KH organized and submitted the manuscript.
+1), HAVCR2, and CTLA4 are commonly used to identify                      KH guided the whole process. All authors contributed to the
+suitable patients. However, we found that the expression levels          article and approved the submitted version.
+of PDCD1, CTLA4, LAG3, TIGIT, BTLA, and CD40 were low in
+most CC primary tumors or metastatic LNs. Therefore, it is far
+from enough to evaluate immunotherapy solely on the                      Funding
+expression of immune checkpoint genes. Future studies are
+needed to explore new markers to evaluate the effect of                     This study was supported by the National Natural Science
+immunotherapy. In recent years, much progress has been                   Foundation of China (Grant No. 82173188) to KH, the Clinical
+made in understanding the role of natural killer (NK) cells in           Research Plan of SHDC (SHDC2020CR1045B,
+the tumor and viral immunity (51). NK cells are cytotoxic innate         SHDC2020CR6009) to KH, the Shanghai Municipal Health
+lymphoid cells that produce inﬂammatory cytokines and                    Commission (20194Y0085) to CL, and the Shanghai “Rising
+chemokines. By lysing transformed or infected cells, they limit          Stars of Medical Talent” Youth Development Program
+tumor growth and viral infections (52). Given the speciﬁc TME            (SHWSRS2020087) to CL.
+
+
+
+
+Frontiers in Immunology                                             14                                                      frontiersin.org
+Li et al.                                                                                                                                    10.3389/ﬁmmu.2022.966291
+
+
+
+
+                                                                                           regulated genes in P-LN (C). GO analysis of 120 up-regulated genes in P-
+Conﬂict of interest                                                                        LN (D). GO analysis of up-regulated genes of tumor cells in P-LN (E). GO
+                                                                                           analysis of up-regulated genes of tumor cells in tumor 3 (F).
+    The authors declare that the research was conducted in the
+absence of any commercial or ﬁnancial relationships that could                             SUPPLEMENTARY FIGURE 4
+                                                                                           Dot plot of metabolic differences of malignant cells among samples.
+be construed as a potential conﬂict of interest.
+                                                                                           SUPPLEMENTARY FIGURE 5
+                                                                                           Survival analysis of mesenchymal and epithelial markers according to
+Publisher’s note                                                                           TCGA data.
+
+                                                                                           SUPPLEMENTARY FIGURE 6
+    All claims expressed in this article are solely those of the                           Comparison of cell number, gene expression, and functional status of NK/
+authors and do not necessarily represent those of their afﬁliated                          T cells between metastatic tumor (tumor 3) and non-metastatic tumors
+                                                                                           (tumors 1 and 2). The difference in cell number of NK/T cells between
+organizations, or those of the publisher, the editors and the
+                                                                                           metastatic tumor (tumor 3) and non-metastatic tumors (tumors 1 and 2)
+reviewers. Any product that may be evaluated in this article, or                           (A). Volcano plot showing differentially expressed genes of NK/T cells
+claim that may be made by its manufacturer, is not guaranteed                              between metastatic tumor (tumor 3) and non-metastatic tumors (tumors
+                                                                                           1 and 2) (B). GO analysis of upregulated genes of NK/T cells in non-
+or endorsed by the publisher.
+                                                                                           metastatic tumor (C). GO analysis of upregulated genes of NK/T cells in
+                                                                                           metastatic tumor (D).
+
+Supplementary material                                                                     SUPPLEMENTARY FIGURE 7
+                                                                                           GO analysis of up-regulated genes in nine macrophage clusters.
+   The Supplementary Material for this article can be found
+                                                                                           SUPPLEMENTARY FIGURE 8
+online at: https://www.frontiersin.org/articles/10.3389/                                   Comparison of functional status of macrophages among different groups.
+ﬁmmu.2022.966291/full#supplementary-material                                               GO analysis of up-regulated genes of macrophage in non metastatic
+                                                                                           tumor (A). GO analysis of up-regulated genes of macrophage in
+SUPPLEMENTARY FIGURE 1                                                                     metastatic tumor (B). Comparison of M2- and M1-signature score
+Characteristic of 22 subclusters and tSNE of cell types in ﬁve samples, with               between metastatic tumor (tumor 3) and non-metastatic tumors (tumor
+each cluster (C0-C21) (A). Dot plot of representative genes in 22 clusters                 1 and 2) (C). GO analysis of up-regulated genes of macrophage in P-LN
+(A). Differences in pathway activity (scored per cell by GSVA) in 22 clusters              (D). GO analysis of up-regulated genes of macrophage in N-LN (E). The
+(B). tSNE of all cell types in ﬁve samples, with each cell color-coded for                 comparison of M2- and M1-signature score between P-LN and N-LN (F).
+cell types (C).
+                                                                                           SUPPLEMENTARY FIGURE 9
+SUPPLEMENTARY FIGURE 2                                                                     GO analysis of up-regulated genes in six CAF clusters.
+GO analysis of up-regulated genes in seven epithelial cell clusters.
+                                                                                           SUPPLEMENTARY FIGURE 10
+SUPPLEMENTARY FIGURE 3                                                                     Comparison of functional status of CAFs among different groups.
+Functional analysis of up-regulated in different samples. GO analysis of                   GO analysis of up-regulated genes of CAFs in non-metastatic tumor
+up-regulated genes of tumor cells in non-metastatic tumors (tumors 1                       (A). GO analysis of up-regulated genes of CAFs in metastatic tumor (B).
+and 2) (A). GO analysis of up-regulated genes of tumor cells in metastatic                 GO analysis of up-regulated genes of CAFs in P-LN (C). GO analysis of up-
+tumors (tumor 3) (B). Venn diagram showing the 120 overlappings of up-                     regulated genes of CAFs in N-LN (D).
+
+
+
+
+References
+   1. Li H, Wu X, Cheng X. Advances in diagnosis and treatment of metastatic                  8. Chan JM, Quintanal-Villalonga Á , Gao VR, Xie Y, Allaj V, Chaudhary O,
+cervical cancer. J Gynecol Oncol (2016) 27(4):e43. doi: 10.3802/jgo.2016.27.e43            et al. Signatures of plasticity, metastasis, and immunosuppression in an atlas of
+                                                                                           human small cell lung cancer. Cancer Cell (2021) 39(11):1479–1496.e18.
+   2. Alldredge JK, Tewari KS. Clinical trials of antiangiogenesis therapy in
+                                                                                           doi: 10.1016/j.ccell.2021.09.008
+Recurrent/Persistent and metastatic cervical cancer. Oncologist (2016) 21(5):576–
+85. doi: 10.1634/theoncologist.2015-0393                                                      9. Puram SV, Tirosh I, Parikh AS, Patel AP, Yizhak K, Gillespie S, et al. Single-
+                                                                                           cell transcriptomic analysis of primary and metastatic tumor ecosystems in head
+   3. Gien LT, Covens A. Lymph node assessment in cervical cancer: prognostic              and neck cancer. Cell (2017) 171(7):1611–1624.e24. doi: 10.1016/j.cell.2017.10.044
+and therapeutic implications. J Surg Oncol (2009) 99(4):242–7. doi: 10.1002/
+jso.21199                                                                                     10. Zhang Y, You WH, Li X, Wang P, Sha B, Liang Y, et al. Single-cell RNA-seq
+                                                                                           reveals transcriptional landscape and intratumor heterogenicity in gallbladder
+  4. Gao Y, Bado I, Wang H, Zhang W, Rosen JM, Zhang XH. Metastasis                        cancer liver metastasis microenvironment. Ann Transl Med (2021) 9(10):889.
+organotropism: Redeﬁning the congenial soil. Dev Cell (2019) 49(3):375–91.                 doi: 10.21037/atm-21-2227
+doi: 10.1016/j.devcel.2019.04.012
+                                                                                              11. Li C, Guo L, Li S, Hua K. Single-cell transcriptomics reveals the landscape of
+  5. Massagué J, Ganesh K. Metastasis-initiating cells and ecosystems. Cancer             intra-tumoral heterogeneity and transcriptional activities of ECs in CC. Mol Ther
+Discovery (2021) 11(4):971–94. doi: 10.1158/2159-8290.CD-21-0010                           Nucleic Acids (2021) 24:682–94. doi: 10.1016/j.omtn.2021.03.017
+   6. Zhang Y, Wang D, Peng M, Tang L, Ouyang J, Xiong F, et al. Single-cell RNA             12. Li C, Hua K. Dissecting the Single-Cell Transcriptome Network of Immune
+sequencing in cancer research. J Exp Clin Cancer Res (2021) 40(1):81. doi: 10.1186/        Environment Underlying Cervical Premalignant Lesion, Cervical Cancer and
+s13046-021-01874-1                                                                         Metastatic Lymph Nodes. Front Immunol (2022) 13:897366. doi: 10.3389/
+                                                                                           ﬁmmu.2022.897366
+  7. Kaminska B, Ochocka N, Segit P. Single-cell omics in dissecting immune
+microenvironment of malignant gliomas-challenges and perspectives. Cells (2021)              13. Davis RT, Blake K, Ma D, Gabra MBI, Hernandez GA, Phung AT, et al.
+10(9):2264. doi: 10.3390/cells10092264                                                     Transcriptional diversity and bioenergetic shift in human breast cancer metastasis
+
+
+
+
+Frontiers in Immunology                                                               15                                                                       frontiersin.org
+Li et al.                                                                                                                                        10.3389/ﬁmmu.2022.966291
+
+
+
+
+revealed by single-cell RNA sequencing. Nat Cell Biol (2020) 22(3):310–20.                       33. Lee CK, Jeong SH, Jang C, Bae H, Kim YH, Park I, et al. Tumor metastasis to
+doi: 10.1038/s41556-020-0477-0                                                                lymph nodes requires YAP-dependent metabolic adaptation. Science (2019) 363
+   14. Lawson DA, Bhakta NR, Kessenbrock K, Prummel KD, Yu Y, Takai K, et al.                 (6427):644–9. doi: 10.1126/science.aav0173
+Single-cell analysis reveals a stem-cell program in human metastatic breast cancer              34. Li YL, Chen CH, Chen JY, Lai YS, Wang SC, Jiang SS, et al. Single-cell
+cells. Nature (2015) 526(7571):131–5. doi: 10.1038/nature15260                                analysis reveals immune modulation and metabolic switch in tumor-draining
+   15. van Galen P, Hovestadt V, Wadsworth Ii MH, Hughes TK, Grifﬁn GK,                       lymph nodes. Oncoimmunology (2020) 9(1):1830513. doi: 10.1080/
+Battaglia S, et al. Single-cell RNA-seq reveals AML hierarchies relevant to disease           2162402X.2020.1830513
+progression and immunity. Cell (2019) 176(6):1265–1281.e24. doi: 10.1016/                        35. Nieszporek A, Skrzypek K, Adamek G, Majka M. Molecular mechanisms of
+j.cell.2019.01.031                                                                            epithelial to mesenchymal transition in tumor metastasis. Acta Biochim Pol (2019)
+  16. Bifﬁ G, Tuveson DA. Diversity and biology of cancer-associated ﬁbroblasts.              66(4):509–20. doi: 10.18388/abp.2019_2899
+Physiol Rev (2021) 101(1):147–76. doi: 10.1152/physrev.00048.2019                                36. Lambert AW, Pattabiraman DR, Weinberg RA. Emerging biological
+   17. Mao X, Xu J, Wang W, Liang C, Hua J, Liu J, et al. Crosstalk between cancer-           principles of metastasis. Cell (2017) 168(4):670–91. doi: 10.1016/j.cell.2016.11.037
+associated ﬁbroblasts and immune cells in the tumor microenvironment: new                        37. He X, Smith SE, Chen S, Li H, Wu D, Meneses-Giles PI, et al. Tumor-
+ﬁndings and future perspectives. Mol Cancer (2021) 20(1):131. doi: 10.1186/                   initiating stem cell shapes its microenvironment into an immunosuppressive
+s12943-021-01428-1                                                                            barrier and pro-tumorigenic niche. Cell Rep (2021) 36(10):109674. doi: 10.1016/
+   18. Dobin A, Davis CA, Schlesinger F, Drenkow J, Zaleski C, Jha S, et al. STAR:            j.celrep.2021.109674
+ultrafast universal RNA-seq aligner. Bioinformatics (2013) 29(1):15–21.                         38. Terré n I, Orrantia A, Vitallé J, Zenarruzabeitia O, Borrego F. NK cell
+doi: 10.1093/bioinformatics/bts635                                                            metabolism and tumor microenvironment. Front Immunol (2019) 10:2278.
+  19. Macosko EZ, Basu A, Satija R, Nemesh J, Shekhar K, Goldman M, et al.                    doi: 10.3389/ﬁmmu.2019.02278
+Highly parallel genome-wide expression proﬁling of individual cells using nanoliter             39. Whiteside TL. FOXP3+ treg as a therapeutic target for promoting anti-
+droplets. Cell (2015) 161(5):1202–14. doi: 10.1016/j.cell.2015.05.002                         tumor immunity. Expert Opin Ther Targets (2018) 22(4):353–63. doi: 10.1080/
+   20. Chen Z, Zhao M, Li M, Sui Q, Bian Y, Liang J, et al. Identiﬁcation of                  14728222.2018.1451514
+differentially expressed genes in lung adenocarcinoma cells using single-cell RNA               40. Tanaka A, Sakaguchi S. Regulatory T cells in cancer immunotherapy. Cell
+sequencing not detected using traditional RNA sequencing and microarray. Lab                  Res (2017) 27(1):109–18. doi: 10.1038/cr.2016.151
+Invest (2020) 100(10):1318–29. doi: 10.1038/s41374-020-0428-1                                   41. Pan Y, Yu Y, Wang X, Zhang T. Tumor-associated macrophages in tumor
+   21. Butler A, Hoffman P, Smibert P, Papalexi E, Satija R. Integrating single-cell          immunity. Front Immunol (2020) 11:583084. doi: 10.3389/ﬁmmu.2020.583084.
+transcriptomic data across different conditions, technologies, and species. Nat               Erratum in: Front Immunol. 2021 Dec 10;12:775758.
+Biotechnol (2018) 36(5):411–20. doi: 10.1038/nbt.4096                                            42. Zhang Q, He Y, Luo N, Patel SJ, Han Y, Gao R, et al. Landscape and
+   22. Yu G, Wang LG, Han Y, He QY. clusterProﬁler: an r package for comparing                dynamics of single immune cells in hepatocellular carcinoma. Cell (2019) 179
+biological themes among gene clusters. OMICS (2012) 16(5):284–7. doi: 10.1089/                (4):829–845.e20. doi: 10.1016/j.cell.2019.10.003
+omi.2011.0118                                                                                    43. Sun Y, Wu L, Zhong Y, Zhou K, Hou Y, Wang Z, et al. Single-cell landscape
+   23. Cillo AR, Kürten CHL, Tabib T, Qi Z, Onkar S, Wang T, et al. Immune                    of the ecosystem in early-relapse hepatocellular carcinoma. Cell (2021) 184(2):404–
+landscape of viral- and carcinogen-driven head and neck cancer. Immunity (2020)               421.e16. doi: 10.1016/j.cell.2020.11.041
+52(1):183–199.e9. doi: 10.1016/j.immuni.2019.11.014                                             44. Farhood B, Najaﬁ M, Mortezaee K. Cancer-associated ﬁbroblasts:
+  24. Chung W, Eum HH, Lee HO, Lee KM, Lee HB, Kim KT, et al. Single-cell                     Secretions, interactions, and therapy. J Cell Biochem (2019) 120(3):2791–800.
+RNA-seq enables comprehensive tumour and immune cell proﬁling in primary                      doi: 10.1002/jcb.27703
+breast cancer. Nat Commun (2017) 8:15081. doi: 10.1038/ncomms15081                              45. Zhang H, Jiang H, Zhu L, Li J, Ma S. Cancer-associated ﬁbroblasts in non-
+   25. Qiu X, Mao Q, Tang Y, Wang L, Chawla R, Pliner HA, et al. Reversed graph               small cell lung cancer: Recent advances and future perspectives. Cancer Lett (2021)
+embedding resolves complex single-cell trajectories. Nat Methods (2017) 14                    514:38–47. doi: 10.1016/j.canlet.2021.05.009
+(10):979–82. doi: 10.1038/nmeth.4402                                                             46. Joshi RS, Kanugula SS, Sudhir S, Pereira MP, Jain S, Aghi MK. The role of
+  26. Quail DF, Joyce JA. Microenvironmental regulation of tumor progression                  cancer-associated ﬁbroblasts in tumor progression. Cancers (Basel) (2021) 13
+and metastasis. Nat Med (2013) 19(11):1423–37. doi: 10.1038/nm.3394                           (6):1399. doi: 10.3390/cancers13061399
+  27. Jones SF, McKenzie AJ. Molecular proﬁling in drug development: Paving a                   47. Barrett RL, Puré E. Cancer-associated ﬁbroblasts and their inﬂuence on
+way forward. Am Soc Clin Oncol Educ Book (2020) 40:309–18. doi: 10.1200/                      tumor immunity and immunotherapy. Elife (2020) 9:e57243. doi: 10.7554/
+EDBK_100024                                                                                   eLife.57243
+   28. Diepenbruck M, Christofori G. Epithelial-mesenchymal transition (EMT)                    48. Aramini B, Masciale V, Arienti C, Dominici M, Stella F, Martinelli G, et al.
+and metastasis: yes, no, maybe? Curr Opin Cell Biol (2016) 43:7–13. doi: 10.1016/             Cancer stem cells (CSCs), circulating tumor cells (CTCs) and their interplay with
+j.ceb.2016.06.002                                                                             cancer associated ﬁbroblasts (CAFs): A new world of targets and treatments.
+  29. Ng-Blichfeldt JP, Röper K. Mesenchymal-to-Epithelial transitions in                     Cancers (Basel) (2022) 14(10):2408. doi: 10.3390/cancers14102408
+development and cancer. Methods Mol Biol (2021) 2179:43–62. doi: 10.1007/978-                   49. Poon S, Ailles LE. Modeling the role of cancer-associated ﬁbroblasts in
+1-0716-0779-4_7                                                                               tumor cell invasion. Cancers (Basel) (2022) 14(4):962. doi: 10.3390/
+   30. Asciutto EK, Kopanchuk S, Lepland A, Simó n-Gracia L, Aleman C, Teesalu               cancers14040962
+T, et al. Phage-Display-Derived peptide binds to human CD206 and modeling                        50. Morad G, Helmink BA, Sharma P, Wargo JA. Hallmarks of response,
+reveals a new binding site on the receptor. J Phys Chem B (2019) 123(9):1973–82.              resistance, and toxicity to immune checkpoint blockade. Cell (2021) 184(21):5309–
+doi: 10.1021/acs.jpcb.8b11876                                                                 37. doi: 10.1016/j.cell.2021.09.020
+   31. Wu Y, Yang S, Ma J, Chen Z, Song G, Rao D, et al. Spatiotemporal immune                  51. Becker PS, Suck G, Nowakowska P, Ullrich E, Seifried E, Bader P, et al. Selection
+landscape of colorectal cancer liver metastasis at single-cell level. Cancer Discovery        and expansion of natural killer cells for NK cell-based immunotherapy. Cancer Immunol
+(2022) 12(1):134–53. doi: 10.1158/2159-8290.CD-21-0316                                        Immunother (2016) 65(4):477–84. doi: 10.1007/s00262-016-1792-y
+  32. Nurmik M, Ullmann P, Rodriguez F, Haan S, Letellier E. In search of                       52. Liu S, Galat V, Galat Y, Lee YKA, Wainwright D, Wu J. NK cell-based
+deﬁnitions: Cancer-associated ﬁbroblasts and their markers. Int J Cancer (2020)               cancer immunotherapy: from basic biology to clinical development. J Hematol
+146(4):895–905. doi: 10.1002/ijc.32193                                                        Oncol (2021) 14(1):7. doi: 10.1186/s13045-020-01014-w
+
+
+
+
+Frontiers in Immunology                                                                  16                                                                        frontiersin.org
+

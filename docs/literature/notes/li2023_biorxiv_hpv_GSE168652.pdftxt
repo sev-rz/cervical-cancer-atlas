@@ -1,0 +1,870 @@
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+             Identification of HPV oncogene and host cell differentiation associated cellular
+                 heterogeneity in cervical cancer via single-cell transcriptomic analysis
+
+     Yingjie Li1, Cankun Wang1, Anjun Ma1,2, Abdul Qawee Rani3, Mingjue Luo3, Jenny Li3, Xuefeng
+     Liu3,4,*, Qin Ma1,2*
+
+     1
+        Department of Biomedical Informatics, College of Medicine, The Ohio State University,
+     Columbus, OH, 43210, USA
+     2
+       Pelotonia Institute for Immuno-Oncology, The James Comprehensive Cancer Center, The
+     Ohio State University, Columbus, OH, 43210, USA
+     3
+       The James Comprehensive Cancer Center, The Ohio State University, Columbus, OH, 43210,
+     USA
+     4
+       The Departments of Pathology, Urology, and Radiation Oncology, College of Medicine, The
+     Ohio State University, Columbus, OH, 43210, USA
+     *
+       Corresponding author: Xuefeng Liu xuefeng.liu@osumc.edu
+     *
+       Corresponding author: Qin Ma qin.ma@osumc.edu;
+
+     Running title: single-cell HPV analysis in cervical cancer
+
+
+
+
+                                                                        1
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     Abstract
+     Human Papillomaviruses (HPVs) are associated with around 5-10% of human cancer, notably
+     nearly 99% of cervical cancer. The mechanisms HPV interacts with stratified epithelium
+     (differentiated layers) during the viral life cycle, and oncogenesis remain unclear. In this study,
+     we used single-cell transcriptome analysis to study viral gene and host cell differentiation-
+     associated heterogeneity of HPV-positive cervical cancer tissue. We examined the HPV16
+     genes - E1, E6, and E7, and found they expressed differently across nine epithelial clusters. We
+     found that three epithelial clusters had the highest proportion of HPV-positive cells (33.6%,
+     37.5%, and 32.4%, respectively), while two exhibited the lowest proportions (7.21% and 5.63%,
+     respectively). Notably, the cluster with the most HPV-positive cells deviated significantly from
+     normal epithelial layer markers, exhibiting functional heterogeneity and altered epithelial
+     structuring, indicating that significant molecular heterogeneity existed in cancer tissues and that
+     these cells exhibited unique/different gene signatures compared with normal epithelial cells.
+     These HPV-positive cells, compared to HPV-negative, showed different gene expressions
+     related to the extracellular matrix, cell adhesion, proliferation, and apoptosis. Further, the viral
+     oncogenes E6 and E7 appeared to modify epithelial function via distinct pathways, thus
+     contributing to cervical cancer progression. We investigated the HPV and host transcripts from a
+     novel viewpoint focusing on layer heterogeneity. Our results indicated varied HPV expression
+     across epithelial clusters and epithelial heterogeneity associated with viral oncogenes,
+     contributing biological insights to this critical field of study.
+
+
+
+
+                                                                        2
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     Key words: Cervical cancer, HPV infection, Single-cell RNA-seq
+
+
+
+
+                                                                        3
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     Background
+     Human Papillomavirus (HPV) infection causes the most common sexually transmitted diseases
+     and up to 5% of human cancer, including anogenital cancer, and head & neck cancer 1-3.
+     Specifically, persistent HPV infection in the host epithelium is one of the critical steps of cervical
+     cancer development 4,5. Current prophylactic HPV vaccines have enabled the prevention of
+     initial infection and HPV-associated malignancies. However, HPV vaccination rates vary by
+     state in the US (from 31% to 79% of adolescents being HPV UTD (up-to-date)), certain high-risk
+     HPV types are not covered in vaccines, and these vaccines will not eliminate viruses from
+     infected individuals. There is no available effective treatment for HPV persistent infection, due to
+     the precise processes and underlying mechanism of the natural HPV infection largely unknown 6.
+     Thus, HPV-associated human diseases and cancers remain a big challenge in the future 20-40
+     years 7-10.
+
+     The HPV life cycle is highly regulated in the host-stratified cutaneous and mucosal epithelia 11-13.
+     In the cervix, four cell layers are involved in the epithelium, which are the basal layer, parabasal
+     layer, squamous cells layer, and matured squamous layer. Persistent HPV infectious cycle
+     requires maintenance of HPV genome DNA as low copy number extrachromosomal form in the
+     dividing basal cells and amplifying progeny viral genomes in differentiated superficial cells 14,15.
+     E1 and E2 proteins are responsible for viral DNA replication and partitioning of viral genomes in
+     host cells, mainly the basal layer 11,16-20. E5, E6, and E7 proteins are required to evade the
+     innate immune responses of the host cells and to create an environment to support HPV
+     replication in the superficial layers 11,17-21. These genes and their induced cellular changes with
+     cell proliferation, apoptosis, genomic stability, and transformation directly or indirectly contribute
+     to host cell transformation, cancer initiation, and malignant phenotype maintenance 13,22-36. To
+     date, many processes that underlie the HPV life cycle and oncogenesis remain largely unknown
+     due to a lack of systems that model natural HPV productive and abortive life cycles. There are
+     several cancer lines with HPV16 or 18, keratinocyte systems (immortalized HaCat cells or
+     primary keratinocytes) with transfection of HPV genomes, keratinocytes (immortalized HaCat
+     cells or primary keratinocytes) infected with quasivirus, pseudovirus, or “native” HPV particles,
+     or immortalized cell lines with E6/E7, SV40, hTERT, while there are only two or three patient-
+     derived cell systems, for example, W12 (HPV16) and 9E (HPV31). The precise process of HPV
+     infection and oncogenesis can be experimentally determined and validated on patient-derived
+     clinically relevant models, thus, making such a model is critically needed for studies of HPV
+     biology and oncogenesis. Our group and others 37-42 recently established a clinically relevant
+     cellular model with patient-derived, naturally infected HPVs, 3D ALI cultures from these PCDs
+     employ the HPV life cycle and have been used for anti-HPV screening 43,44. Long-term HPV/host
+     interactions, especially proliferation manipulated by the interactions, become at high risk for the
+     transformation of the host cells, which is not a primary intent of HPV infection. E6 and E7
+     proteins from high-risk HPVs are essential for immortalizing keratinocytes and the progression
+     to transformation 35,36. The two oncogenes are expressed in cervical cancer cell lines and
+     primary and metastatic cervical cancers 45-47. A deep understanding of the etiology of HPV
+     infection in cervical cancer is critical to the prevention and treatment of the disease.
+
+     Single-cell RNA-sequencing (scRNA-seq) has been widely applied to cancer research, including
+     cervical cancer 48-50, with incomparable advantages in revealing cellular heterogeneity. The key
+     benefit of using single-cell sequencing for microbial profiling lies in the capability of cell
+
+                                                                        4
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     barcodes to match microbes with their respective somatic cells 51. Several studies have been
+     carried out to investigate HPV infection in cervical cancer by deriving HPV genes from host
+     scRNA-seq data. These studies either investigate the heterogeneity between HPV-positive
+     (HPV+) and negative (HPV-) tumor cells 50, or the immune cell responses and microenvironment
+     changes in HPV+ cervical cancer 52 and head and neck squamous carcinoma 53. However,
+     there is still a lack of systematic investigations of host cell differentiation and viral gene-specific
+     heterogeneity in cervical cancer. Several questions remain unsolved: Are the expression of HPV
+     genes tending to be epithelial differentiation marker-specific? Is there any epithelial
+     heterogeneity associated with HPV gene expression? How individual viral gene expression
+     affects host gene expression profiling in different cell clusters?
+
+     To answer the above questions, we investigate the epithelial heterogeneity and predict
+     epithelial-specific gene signatures in an HPV+ host scRNA-seq data from a human cervical
+     cancer sample. Our result shows evidence of novel cell layers in HPV+ cervical cancer with
+     dysregulation of cell differentiation, extracellular matrix (ECM) structure, and cell cycle. These
+     undefined epithelial layers maintain a high level of E6 and E7 gene expressions and abnormal
+     expression levels of normal layer signature genes. We also explored the heterogeneity between
+     HPV+ and HPV- cells in each epithelial cluster and found HPV+ cells favor epithelial-
+     mesenchymal transition, extra-epithelial matrix, and cellular differentiation signalings in one
+     specific epithelial layer. Our study presented a novel perspective on the investigation of HPV
+     gene expressions in cervical cancer and their interaction with epithelial layers.
+
+
+
+
+     Fig. 1. Workflow diagram of the study. Host scRNA-seq data acquired through the public domain from
+     one sample of cervical cancer tissue were aligned to human and HPV reference genomes, respectively.
+     The sequencing expression matrix of the host and virus was generated and combined into Seurat for cell
+     clustering and annotation. Inter-cluster and intra-cluster comparisons were analyzed on epithelial cell
+     clusters based on whether the cells were HPV+ or HPV-. The HPV+ epithelial cells were further divided
+     into E6+/E7+ and E6-/E7- cells. Downstream analyses such as differential expression analysis, pathway
+     enrichment analysis, and gene expression correlation analysis were conducted to reveal the cellular
+     heterogeneity of HPV-infected epithelial cells and the relationship between host and viral gene
+     expressions.
+
+
+                                                                        5
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+     Materials and Methods
+     Collection and processing of the scRNA-seq dataset
+     The scRNA-seq data was collected and sequenced from a 53-year-old female patient who had
+     undergone resection in the Hospital of Fudan University, China. The raw sequence fastq files
+     were downloaded from GSE168652 in the Gene Expression Omnibus (GEO) database 17. The
+     data contained 11,289 cells derived from one sample of cervical cancer tissue. The raw
+     sequencing FASTQ files were aligned to the GRH38 reference genome using Cell Ranger 54
+     (10X Genomics, version 7.1) to produce a host gene expression matrix by the STAR algorithm
+     55
+        (Fig. 1).
+
+     Sequence alignment of HPV
+     The complete viral genome and annotation files were downloaded from the NCBI database. The
+     reference sequences for HPV type 16 (HPV16; NCBI, NC_001526.4, 7906bp) and type 18
+     (HPV18) (HPV18; NCBI, NC_001357.1, 7857bp) were used as the viral reference genomes for
+     alignment. The “mkref” function in Cell Ranger (10X Genomics, version 7.1) was used to build
+     the HPV reference files. To detect HPV present in the single cells, we aligned the data to the
+     HPV reference files using the “count” function in Cell Ranger. The parameters "alignIntronMax"
+     and "genomeSAinndexNbases" for the STAR algorithm (integrated into Cell Ranger) were
+     adjusted based on the characteristics of the viral genome. The “alignIntronMax” parameter,
+     representing the maximum intro length allowed in the algorithm, was set to 1 because viruses
+     do not contain introns. To achieve a balance between memory size and speed, the
+     "genomeSAinndexNbases" parameter was set to 6 based on the algorithm min(14,
+     log2(genome length)/2-1). The “genomeSAinndexNbases” was set to 6 bases on algorithm
+     min(14, log2(genome length)/2-1) to balance the computational memory size and speed.
+     Subsequently, the count matrices of both host and virus genes were integrated using a single-
+     cell index for downstream analyses (Fig. 1).
+
+     Preprocessing and cell clustering of scRNA-seq data
+     The raw count matrix was processed using Seurat (version 4.3.0) package 56 in R (version
+     4.2.1). Transcripts were detected in at least three cells, and cells containing at least 200
+     transcripts were processed. The cells that had over 6,000 expressed genes and the genes that
+     over 25% of UMIs mapped to the mitochondrial genome were removed. Next, the gene
+     expression matrix was log-normalized, and the top 2,000 highly variable genes were selected as
+     features for principal component (PC) analysis. Cells were then clustered using the Louvain
+     clustering method on the top 20 PC dimensions with a resolution of 0.6, and UMAP non-linear
+     dimensional reduction was performed for visualization. Cells that have at least one of the HPV
+     genes expressed were labeled as HPV+ cells, and cells that contain only E6 or E7 HPV
+     transcript were labeled as E6+ or E7+ cells.
+
+     Differentially expressed genes analysis
+     Differentially expressed genes (DEGs) analysis among clusters in subsets of all the cells was
+     performed using the FindAllMarker function in the Seurat package based on the Wilcoxon Rank
+     Sum test. DE analysis between cellular groups was performed using the FindMarker function.
+     The log2 fold change is calculated with the absolute threshold of 0.25. Significant DE genes
+     were defined with Bonferroni-adjusted p-values <0.05.
+
+                                                                        6
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+     Functional enrichment analysis
+     DEGs were loaded into enrichR 57 for the Gene Ontology (GO) enrichment and Kyoto
+     Encyclopedia of Genes and Genomes (KEGG) pathway analysis. GO terms for biological
+     progress (BP) and molecular function (MF) gene sets were based on Gene Ontology (GO)
+     knowledgebase. Any terms with an adjusted p-value lower than 0.05 were reported as
+     significantly enriched pathways.
+
+     Gene expression correlation analysis
+     The relationship between host and viral genes, specifically E6 and E7, was investigated using
+     Pearson’s Correlation analysis. Host genes selected for this study exhibited the most significant
+     differential up-regulation within each epithelial cluster compared to the remaining ones. P-values
+     were adjusted using the Benjamini-Hochberg approach. The criteria for determining significant
+     correlations were an absolute coefficient value exceeding 0.25 and an adjusted p-value less
+     than 0.05.
+
+     Results
+     HPV genes differentially expressed in epithelial cell clusters
+     A total of 11,399 cells were clustered into 11 groups (Fig. 2A). We manually annotated these
+     cell clusters based on public signature genes, including nine epithelial cell clusters (CDH1,
+     EPCAM, CDKN21, KRT8), one CD8+ T cell cluster (CD3D, CD3E, CD3G, CD8A, and NKG7),
+     and one macrophage cell cluster (CD163, CD14, MRC1) (Fig. 2B). As described in the original
+     paper, the scRNA-seq data was obtained from the tumor region of a patient with cervical cancer;
+     thus most cells expressed markers of epithelial cells48. The CD8+ T cells and macrophage cells
+     may be residues that failed to be isolated from the tumor cells. HPV16 transcripts (E1, E6, E7)
+     were detected through mapping to the reference genome, while HPV18 genes were not
+     detected. HPV16 was predominantly associated with the epithelial cell clusters. In particular,
+     Epi_2, Epi_5, and Epi_8 had the highest proportion of HPV+ cells (33.6%, 37.5%, and 32.4%,
+     respectively) (Fig. 2C and Supplementary Table S1). Epi_7 and Epi_10 exhibited the lowest
+     proportion of HPV+ cells (7.21% and 5.63%, respectively). The identified HPV16 transcripts
+     were enriched in E1, E6, and E7 genes, consistent with the findings of another study utilizing
+     the same dataset 58. There were significant levels of HPV gene expression in epithelial cells
+     than in CD8+ T cells and macrophages (Fig. 2D-G), suggesting heterogeneity of HPV gene
+     expression in HPV+ cancer cells.
+
+
+
+
+                                                                        7
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+     Fig. 2. Differential HPV gene expression in epithelial cell differentiation-related clusters. A) UMAP
+     plot of host cell clusters and annotation; B) The Violin plot of typical cell-type markers across all clusters;
+     C) The bar graph quantifies the proportion of HPV+ and HPV- cells in cell clusters; D) Violin plot
+     indicating the expression of viral transcriptomics; E) Violin plot indicating the expression of E1 gene
+     expression; F) Violin plot indicating the expression of E6 gene expression; G) Violin plot indicating the
+     expression of E7 gene expression.
+
+     Intra-tumoral heterogeneity of epithelial cells with HPV infection
+     To characterize the effects of HPV transcripts displayed in the epithelium, we included
+     epithelium clusters (Epi_1-9) with 2,801 cells in the subsequent analysis. As specific cervical
+     epithelium markers have not been reported, we used gene makers of normal human skin
+     epithelium59 to further distinguish the nine epithelial cell clusters, including basal layer (MKI67,
+     KRT5, and TP63), spinous layer (TGM1 and TGM5), granular layer (FLG, KRT1, KRT2, and
+     KRT10), and corneum layer (IVL, PPL, and EVPL) (Fig. 3A). As a result, Epi_2 and Epi_8
+     displayed basal-like attributes with specific expression of MKI67. The rest epithelial clusters
+     could not be classified into a specific cellular layer as the expression pattern of these markers
+     was not clear. Epi_3 and Epi_4 are spinous-like as they expressed markers TGM1 and TGM5 of
+     spinous layers. Epi_1 and Epi_6 are granular-like. However, Epi_1, Epi_3, and Epi_4 also
+
+                                                                        8
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     express gene KRT1, a marker for the granular layer. We also noticed that neither of these
+     markers was expressed in Epi_5, the cluster with the highest proportion of HPV+ cells and
+     elevated viral gene expression levels. On the contrary, Epi_7, a cluster characterized by a low
+     HPV+ cell ratio and diminished viral gene expression, showed the expression of almost all
+     epithelial markers. It is intriguing to note the almost complete absence of epithelial layer
+     markers in Epi_5, while they are manifest in Epi_7. Additionally, Epi_9 showed similar
+     expression levels as Epi_7 in the stratum corneum layer. The epithelium cells were not ordered
+     as in normal epithelium layers, indicating potential aberrations in cell arrangement due to
+     HPV/host cell interactions during cell differentiation, transformation, and cancer development.
+     Our observations indicated that significant heterogeneity exists among the cells in cancer
+     tissues and that these cells potentially exhibit unique/different gene signatures compared with
+     normal epithelial cells.
+
+     The identified up-regulated DEGs between epithelial clusters were used to characterize
+     expression pattern crossing epithelium (Fig. 3B and Supplementary Table S2). Heterogeneity
+     in epithelial cell gene expression was detected by gene set enrichment analysis of the top 100
+     DEGs defining each cluster (Fig. 3C). Both Epi_2 and Epi_8 showed significant enrichment of
+     the p53 signaling pathway, gap junction, and cellular senescence. Epi_8 additionally enriched in
+     pathways associated with estrogen signaling and staphylococcus aureus infection. Furthermore,
+     cells from Epi_4 exhibited significant upregulation signaling pathways that are involved in
+     response to microbial infection, such as amoebiasis, legionellosis, and pathways related to
+     cancer and estrogen signaling, as well as cell adhesion via the ECM receptor interaction and
+     focal adhesion. Estrogen signaling and ECM production play a significant role in the
+     development and progression of cervical cancer 60. In general, the epithelial clusters exhibited
+     heterogeneity in signaling functions. Specifically, Epi_5 has the highest ratio of HPV+ cells and
+     shows high associations with HPV oncogene expression, suggesting a highly malignant
+     epithelial cell population. Epi_2 and Epi_8 both exhibited basal-like attributes but slipt into
+     different epithelial clusters. To find out how the two slipt epithelial clusters affect epithelial
+     signaling pathways, cells in Epi_2 were compared to cells in Epi_8. We showed that the Epi_2
+     was characterized by upregulation of the extracellular structure molecule MMP, the cell
+     migration gene JAG1, and chemokines CXCL10 and CCL20 (Fig. 3D and Supplementary
+     Table S3). In addition, we observed a significant downregulation of epidermis cell and
+     keratinocyte differentiation, and epidermis development in GO enrichment analysis, with
+     decreased expression of molecules from small proline-rich proteins family (Fig. 3E). A
+     comparison between basal-like epithelial clusters showed that gene expression and cell
+     signaling pathways related to epithelium structure were modestly affected.
+
+
+
+
+                                                                        9
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+     Fig. 3. Identification of intra-tumoral heterogeneity. A) Violin plot of collected cell-layer marker genes;
+     B) The expression levels of the top 5 up-regulated DEGs in each epithelial cluster; C) Functional
+     enrichment analysis for KEGG showing the up-regulated signaling pathways differential regulated across
+     epithelial clusters, the color scale indicating log combined scores of the pathway, value zero indicating no
+     pathway identified in the corresponding cluster; D) Volcano plot showing the differentially expressed
+     genes between Epi_2 over Epi_8. The dashed line indicates the threshold of significant gene expression,
+     defined as the absolute value of log fold change >0.25 with -log10(p) >1.3; E) BP in GO term showing the
+     signaling pathway that is differentially regulated in cells of Epi_2 versus Epi_8.
+
+     Differential expression of host genes in epithelial clusters associated with E6 and E7
+     genes
+     Even though Epi_5 has the highest ratio of HPV-infected cells compared with other epithelial
+     clusters, any epithelial-layer markers could not define Epi_5, and the cluster's layer
+
+
+                                                                       10
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     characteristics are unclear. To investigate host transcriptomics in the HPV+ cells, we subset
+     HPV+ cells and compared these cells in Epi_5 with the remaining epithelial clusters. HPV+ cells
+     in Epi_5 expressed high levels of ECM-associated genes (MMPs, COL17A1, and ITGB1), cell
+     adhesion genes (LAMC2 and BCAM), cell proliferation genes (F3), and apoptosis-related genes
+     (G0S2 and TNFRSF12A), which are related to aberrant epithelial cells growth and adhesion
+     (Fig. 4A and Supplementary Table S4). MMP10 can regulate tumor cell migration and
+     invasions which may cause resistance to apoptosis via apoptotic pathways in cervical tumors 61.
+     COL17A1 encodes an essential component in the ECM called collagen XVII. A study reported
+     collagen XVII overexpression in cervical tumor 62. E7 displayed a similar DEG expression
+     pattern to HPV+ cells within the Epi_5 (Fig. 4A and Supplementary Table S4). The ontological
+     enrichment analysis of the up-regulated genes revealed that HPV+ cells in Epi_5 were highly
+     enriched in processes related to ECM organization and disassembly, cell cycle regulation,
+     epithelial cell proliferation, and the regulation of extrinsic apoptotic signaling pathway (Fig. 4B).
+     Interestingly, only a few DEGs (including COL17A1, BCAM, RND3, PSG5, CAV1, and
+     PPP1R15A) were identified in the E6+ cell population (Fig. 4A). This suggests that E7 is the
+     principal viral gene contributing to the observed characteristics in the epithelial tumor tissue,
+     confirming a previous study 22. Therefore, the Epi_5 cluster showed noticeable dysregulation in
+     ECM structure, cell cycle, and apoptosis, possibly attributable to HPV infection. These
+     alterations in cellular functionality potentially facilitated tumor invasion within Epi_5. This may
+     explain why normal epithelial markers were absent in this cluster, indicating a significant change
+     in cell behavior and the heterogenic malignancy of this cell population.
+
+     To explore the HPV oncogene-related heterogeneity in Epi_5, HPV+ epithelial cells were
+     directly compared to HPV- epithelial cells. We found that Epi_5 cells with positive HPV
+     transcripts demonstrated a significant elevation in the expression of genes involved in the
+     cytoskeleton organization (BAIAP2L2), epithelial-mesenchymal transition (EMT) regulation
+     (MIR205HG, TIMP3, and BCAM), ECM structure (COL7A1), and ion channel modification
+     (CAV1) (Fig. 4C and Supplementary Table S5). BAIAP2L2 was also up-regulated in Epi_1,
+     Epi_2, Epi_3, Epi_4 (Supplementary Table S5). This gene was found to be active in cervical
+     squamous cell carcinoma, with high-level expression indicative of unfavorable overall survival in
+     patients with this carcinoma 63. Although there is no direct association linking CAV1 with cervical
+     cancer, DNA viruses, including HPV16, John Cunningham virus, and bovine papillomavirus type
+     1 (BPV1), have been found to enter host cells through clathrin-mediated endocytosis and CAV1-
+     1-dependent pathways 64. In addition, MIR205HG, which regulates EMT, may influence
+     epithelial cells in cervical cancer. Collectively, these results indicate HPV16 predominately
+     exerts its influence on the Epi_5 by modulating gene expression associated with cell
+     differentiation and organization. The reaming epithelial clusters displayed functional differences
+     between HPV+ and HPV- cells (Supplementary Table S5).
+
+     Understanding how the HPV gene interacts with host genes is also essential. The comparisons
+     were performed on the subsets of E6+ or E7+ epithelial cells in Epi_5. The ID1 gene, which was
+     found to be up-regulated in HPV+ cells, showed significant elevation in both E7+ and E6+ cells
+     (Fig. 4C and Supplementary Tables S6-7). ID1, associated with cell differentiation and DNA-
+     binding activity, has been noted up-regulated in cervical cells 65. Overexpression of ID1 has
+     been linked to HPV E6 in invasive breast cancer patients 66. Moreover, ID1 has been suggested
+     as a potential oncogene due to its increased expression in cervical cancer 67. Another gene,
+
+                                                                       11
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     BAIAP2L2, showed pronounced upregulation in the three HPV+ groups, suggesting that
+     BAIAP2L2 may play a distinctive role in HPV+ cervical cancer. MIR205HG showed up-regulated
+     in E7+ cells, but not in E6+ cells, indicating that E7 is the primary contributor to the miR-205-5p
+     associated pathway to regulate EMT. E7+ cells also demonstrated increased expression of
+     genes BCAM and COL7A1, which enriched in both EMT and ECM regulation, suggesting the
+     viral E7 has modified Epi_5 by changing epithelial structure and altering ECM (Fig. 4C and
+     Supplementary Table S6). Additionally, gene IFI6 was overexpressed in HPV+ cells comparing
+     HPV- cells (Fig. 4C), but was not identified in E7+ or E6+ cells. However, the expression of IFI6
+     was observed to be elevated in cells transfected with HPV16 E7, and a correlation was found
+     between the high expression of this gene and reduced patient survival 68. This suggests that
+     HPV infection may alter the host gene IFI6 via additional viral genes apart from E7. IFI6 is
+     involved with the ERBB signaling pathway, enriched in HPV+ cells. The critical protein ErbB2
+     has been identified within this pathway as a negative prognostic factor in human cervical cancer
+     69
+        . Therefore, IFI6 may be linked with ErbB2, and the protein it directly encodes could potentially
+     be targeted for cervical cancer treatment. In conclusion, E6 and E7 modify epithelial function by
+     impacting different pathways and collectively contribute to cervical cancer progression. Beyond
+     the roles of E6 and E7 genes, HPV interacts with cervical cancer host epithelial cells regarding
+     host entry and ERBB signaling.
+
+
+
+
+                                                                       12
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+     Fig. 4. Epi_5 regulated by HPV+ cells. A) Differentially expressed genes of Epi_5 over other clusters in
+     HPV+, E6+, and E7+ cells, respectively; B) GO enrichment pathway of biological processes of up-
+     regulated DEGs in HPV+ cells over the rest clusters. C) DEGs of HPV+ over HPV- cells, E7+ over E7-
+     cells, and E6+ over E6- cells, respectively. D) Host genes’ correlation regression with E7 and E6
+     expression in Epi_4, respectively; r: correlation coefficient; p: adjusted p-value.
+
+     We found that epithelial clusters displayed heterogeneity in HPV-associated cervical cancer;
+     specifically, Epi_2, Epi_5, and Epi_8 displayed altered structures. To further investigate if viral
+     genes were associated with host genes, we performed a comprehensive correlation analysis
+     comparing the expression of viral genes (E6 and E7) with significant up-regulated DEGs from
+     each epithelial cluster. Our data reveal that gene BAIAP2L2 is related to both E6 and E7 gene
+     expression in Epi_5 (r=0.25, r= 0.35, respectively) (Fig. 4D). It corresponded to the above
+     finding that BAIAP2L2 was up-regulated in HPV+ cells in Epi_5. In Epi_8, gene CKAP2L (r=0.29,
+     adjusted p=0.038) showed a correlation with E7 expression (Supplementary Table S8).
+
+
+
+                                                                       13
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     However, no genes were identified as significantly correlated with E6 or E7 expression in Epi_2
+     and other epithelial clusters.
+
+     Discussion
+     In this study, we investigated the heterogeneity of epithelial cells and gene signatures specific to
+     these cells in a sample of HPV-infected cervical cancer with scRNA-seq, facilitating the
+     understanding of the interaction between HPV and cervical epithelium differentiation. Our
+     investigation not only involved a comparison between HPV+ and HPV- cancer cells but also
+     observed the effects of the individual viral genes, E6 and E7, in cancer cells. Additionally, we
+     estimated HPV16 gene expression in cervical cancer and identified specific epithelial cell
+     clusters - specifically Epi_2, Epi_5, and Epi_8 - predominantly positive with HPV transcripts.
+     Since we did not examine the status of HPV genomes in these cells, we were not able to rule
+     out whether the heterogeneity of HPV gene expression was due to the sensitivity of RNA-seq or
+     natural expression differentiations. In some cases, the expression of viral E6 and E7 may be
+     under detectable levels, due to alternative splicing. Subsequently, we delved into the epithelial
+     heterogeneity among these clusters. Epi_2 and Epi_8 exhibited characteristics of basal-like
+     epithelium, while Epi_5 did not align with any typical epithelial layer markers.
+
+     Given that HPV initiates its activity in the basal layer of the cervical epithelium upon entering
+     host cells, it is plausible that Epi_2 and Epi_8 reflect an enrichment pathway triggered by HPV
+     transcripts, including the p53 signaling pathway. These two basal-like clusters display
+     differences in gene signatures related to ECM structure and keratinocyte differentiation,
+     suggesting altered epithelial structure by HPV transcripts. When looking at the co-expression
+     relationship of the host gene and individual viral gene, we only found host gene CKAP2L was
+     positively correlated with E7. CKAP2L was found to be highly expressed in hepatocellular
+     cancer, lung adenocarcinoma, and breast cancer 70-72, where CKAP2L was proposed as a
+     potential target gene for tumor therapy. We hypothesized that CKAP2L might also participate in
+     the development of cervical cancer. The epithelial structure of the cervix contributes to its
+     vulnerability to infection, and distinct epithelial cells in different epithelial sites may regulate viral
+     gene expression differently73. Interactive manipulation of specific HPV genes and host gene
+     transcriptomics can alter normal epithelial function, highlighting the complex interplay
+     mechanisms behind the virus and host.
+
+     We paid particular attention to Epi_5 due to its highest proportion of HPV+ cells and the lack of
+     alignment with normal epithelial layer markers. In Epi_5, high HPV expression led to changes in
+     the expression of genes related to ECM, cell adhesion, proliferation, and apoptosis, including
+     BAIAP2L2, MMPs, COL17A1, ITGB1, F3, G0S2, and TNFRSF12A. Interestingly, many of these
+     genes have been linked to the progression and severity of various types of cancers, including
+     cervical cancer. As E7+ cells showed similar expression patterns in HPV+ cells, indicating viral
+     gene E7’s key contribution to epithelial tissues in cervical cancer. Through analyzing the
+     correlation between individual host genes and viral genes, we found that BAIAP2L2 exhibited a
+     strong association with E7 and was highly regulated in HPV+ cells or cells expressing individual
+     viral genes. This suggests that the biological pathways and cascade reactions induced by
+     BAIAP2L2 warrant further exploration in experimental studies. Overall, our study provides a
+     unique viewpoint on examining epithelial heterogeneity and the role of HPV16 in cervical cancer.
+     We uncovered differential HPV expression across epithelial clusters, demonstrating that HPV-
+
+                                                                       14
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     infected epithelial cells exhibit dysregulation in cell differentiation and structural organization.
+     The host gene expression profiling varies across epithelial differentiation layers in response to
+     individual viral genes. Computational identifications in this manuscript can guide the design of
+     naturally HPV-infected models, enabling the identification of interactions between intratumoral
+     virus and pathological associated immunity and metabolism.
+
+     Our study still has room for improvement regarding the analysis and characterization of layer-
+     specific epithelial markers. First, our research relied on a single dataset; therefore, the findings
+     need validation in additional cohorts to deepen our understanding of HPV and cervical cancer.
+     As more datasets become available, we intend to corroborate our inferences further. Second,
+     Viral gene E1 is critical for the HPV life cycle. In our future study, the roles of E1 in viral
+     persistence, cancer initiation, and development could be studied with such models. Third, while
+     our study identified correlations between HPV E6/E7 genes and host gene expression, the
+     underlying mechanisms are yet to be elucidated. This could be achieved by integrating dynamic
+     viral transcriptomics cases or establishing experimental cell models to mimic host cell
+     differentiation. It might also be insightful to investigate the relationship between the genomic
+     insertion position of viral genes and host gene promotor/enhancer regions. Fourth, more
+     comprehensive mechanistic studies are required to fully understand the intricate interactions
+     between HPV genes and host gene expression during persistent viral infection and
+     transformation. The development of spatial transcriptomics and the application of cutting-edge
+     deep learning models74 present an exciting opportunity in analyzing host-resolved viral infection.
+     Lastly, precise processes of HPV life cycle and oncogenesis still remain largely unknown due to
+     the lack of natural systems for HPV productive and abortive life cycles. It would be important to
+     generate more patient-derived clinically relevant cell models 38,42,75,76.
+
+     Author Contributions
+     Drs. Qin Ma and Xuefeng Liu conceived the idea. Yingjie Li performed data analysis and wrote
+     the manuscript draft. Cankun Wang provides support for coding. All authors revised and edited
+     the manuscript, and approved the final version of the paper.
+
+     Funding Statement
+     This study was supported by the National Institutes of Health R01GM131399 (Q.M.) and
+     R01CA276474, R01CA222148, R33CA258016 (X.L.). This work was supported by the
+     Pelotonia Institute of Immuno-Oncology (PIIO). The content is solely the responsibility of the
+     authors and does not necessarily represent the official views of the PIIO.
+
+     Data Availability Statement
+     The dataset used in this paper can be found in the GEO database (GSE168652).
+
+     Conflict of Interest Disclosure
+     The authors declare no conflict of interest.
+
+     Supplemental Tables
+     Supplementary Table S1: cell counts and percentage of HPV-positive cells crossing clusters.
+     Supplementary Table S2: Differentially expressed genes in each epithelial cluster.
+     Supplementary Table S3: Differentially expressed genes between Epi_1 and Epi_8.
+
+                                                                       15
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     Supplementary Table S4: Differentially expressed genes in Epi_5 of HPV+, E7+, E6+ cells.
+     Supplementary Table S5: Differentially expressed genes between HPV+ and HPV- cells in
+     Epi_5.
+     Supplementary Table S6: Differentially expressed genes between E7+ and E7- cells in Epi_5.
+     Supplementary Table S7: Differentially expressed genes between E6+ and E6- cells in Epi_5.
+     Supplementary Table S8: Pearson’s correlation analysis of selected host genes with viral E6
+     and E7, respectively.
+
+
+
+
+                                                                       16
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     Reference
+     1         Adelstein, D. et al. NCCN Guidelines Insights: Head and Neck Cancers, Version 2.2017. J
+               Natl Compr Canc Netw       15, 761-770, doi:10.6004/jnccn.2017.0101 (2017)
+     2         McBride, A. A. Human papillomaviruses: diversity, infection and host interactions. Nat
+               Rev Microbiol 20, 95-108, doi:10.1038/s41579-021-00617-5 (2022)
+
+     3         Ndiaye, C. et al. HPV DNA, E6/E7 mRNA, and p16INK4a detection in head and neck
+               cancers: a systematic review and meta-analysis. Lancet Oncol 15, 1319-1331,
+               doi:10.1016/s1470-2045(14)70471-1 (2014)
+     4         Frazer, I. H. Prevention of cervical cancer through papillomavirus vaccination. Nature
+               Reviews Immunology 4, 46-55, doi:10.1038/nri1260 (2004)
+
+     5         Gameiro, S. F., Evans, A. M. & Mymryk, J. S. The tumor immune microenvironments of
+               HPV+ and HPV− head and neck cancers. WIREs Mechanisms of Disease 14, e1539,
+               doi:https://doi.org/10.1002/wsbm.1539 (2022)
+     6         Lei, J. et al. HPV Vaccination and the Risk of Invasive Cervical Cancer. New England
+               Journal of Medicine 383, 1340-1348, doi:10.1056/NEJMoa1917338 (2020)
+
+     7         Koskan, A., Brennhofer, S. A. & Helitzer, D. Administering the HPV Vaccine to People
+               Living with HIV: Providers' Perspectives. J Prim Prev 41, 349-362, doi:10.1007/s10935-
+               020-00598-w (2020)
+     8         Kahn, J. A. et al. Pre-vaccination prevalence of anogenital and oral human
+               papillomavirus in young HIV-infected men who have sex with men. Papillomavirus Res 7,
+               52-61, doi:10.1016/j.pvr.2019.01.002 (2019).PMC6356116
+     9         Chesson, H. W., Meites, E., Ekwueme, D. U., Saraiya, M. & Markowitz, L. E. Updated
+               medical care cost estimates for HPV-associated cancers: implications for cost-
+               effectiveness analyses of HPV vaccination in the United States. Hum Vaccin Immunother
+               15, 1942-1948, doi:10.1080/21645515.2019.1603562 (2019).PMC6746487
+     10        Grace, D. et al. HIV-positive gay men's knowledge and perceptions of Human
+               Papillomavirus (HPV) and HPV vaccination: A qualitative study. PLoS One 13, e0207953,
+               doi:10.1371/journal.pone.0207953 (2018).PMC6264470
+     11        McBride, A. A. Human papillomaviruses: diversity, infection and host interactions. Nat
+               Rev Microbiol, doi:10.1038/s41579-021-00617-5 (2021)
+
+     12        Mighty, K. K. & Laimins, L. A. The role of human papillomaviruses in oncogenesis. Recent
+               Results Cancer Res 193, 135-148, doi:10.1007/978-3-642-38965-8_8 (2014)
+
+     13        McGlennen, R. C. Human papillomavirus oncogenesis. Clin Lab Med 20, 383-406 (2000)
+     14        McBride, A. A. Human papillomaviruses: diversity, infection and host interactions.
+               Nature Reviews Microbiology 20, 95-108, doi:10.1038/s41579-021-00617-5 (2022)
+
+     15        Stern, P. L., Faulkner, R., Veranes, E. C. & Davidson, E. J. The role of human
+               papillomavirus vaccines in cervical neoplasia. Best Practice & Research Clinical Obstetrics
+               & Gynaecology 15, 783-799, doi:https://doi.org/10.1053/beog.2001.0220 (2001)
+
+     16        Liu, J.-S., Kuo, S.-R., Broker, T. R. & Chow, L. T. The Functions of Human Papillomavirus
+               Type 11 E1, E2, and E2C Proteins in Cell-free DNA Replication (*). Journal of Biological
+               Chemistry 270, 27283-27291, doi:https://doi.org/10.1074/jbc.270.45.27283 (1995)
+
+     17        Dzobo, K. The Role of Viruses in Carcinogenesis and Molecular Targeting: From Infection
+               to Being a Component of the Tumor Microenvironment. OMICS 25, 358-371,
+               doi:10.1089/omi.2021.0052 (2021)
+     18        Kaynarcalidan, O. & Oğuzoğlu, T. The oncogenic pathways of papillomaviruses. Vet
+               Comp Oncol 19, 7-16, doi:10.1111/vco.12659 (2021)
+
+
+
+                                                                       17
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     19        Ghittoni, R. et al. The biological properties of E6 and E7 oncoproteins from human
+               papillomaviruses. Virus Genes 40, 1-13, doi:10.1007/s11262-009-0412-8 (2010)
+     20        McLaughlin-Drubin, M. E. & Münger, K. Oncogenic activities of human papillomaviruses.
+               Virus Res 143, 195-208, doi:10.1016/j.virusres.2009.06.008 (2009).PMC2730997
+
+     21        Moody, C. Mechanisms by which HPV Induces a Replication Competent Environment in
+               Differentiating Keratinocytes. Viruses 9, 261 (2017)
+     22        Vats, A., Trejo-Cerro, O., Thomas, M. & Banks, L. Human papillomavirus E6 and E7: What
+               remains? Tumour Virus Res 11, 200213, doi:10.1016/j.tvr.2021.200213
+               (2021).PMC7972986
+     23        Wang, A. et al. Overexpression of the telomerase holoenzyme induces EMT and
+               tumorigenesis of HPV-immortalized keratinocytes. J Med Virol 95, e28681,
+               doi:10.1002/jmv.28681 (2023)
+     24        Sudarshan, S. R., Schlegel, R. & Liu, X. Two conserved amino acids differentiate the
+               biology of high-risk and low-risk HPV E5 proteins. J Med Virol 94, 4565-4575,
+               doi:10.1002/jmv.27829 (2022).PMC9283228
+     25        Miller, J. et al. AIB1 is a novel target of the high-risk HPV E6 protein and a biomarker of
+               cervical cancer progression. J Med Virol 94, 3962-3977, doi:10.1002/jmv.27795
+               (2022).PMC9199254
+     26        Zhang, Y. et al. Direct HPV E6/Myc interactions induce histone modifications, Pol II
+               phosphorylation, and hTERT promoter activation. Oncotarget 8, 96323-96339,
+               doi:10.18632/oncotarget.22036 (2017).PMC5707103
+     27        Miller, J. et al. HPV16 E7 protein and hTERT proteins defective for telomere
+               maintenance cooperate to immortalize human keratinocytes. PLoS Pathog 9, e1003284,
+               doi:10.1371/journal.ppat.1003284 (2013).PMC3617164
+     28        Sudarshan, S. R., Schlegel, R. & Liu, X. The HPV-16 E5 protein represses expression of
+               stress pathway genes XBP-1 and COX-2 in genital keratinocytes. Biochem Biophys Res
+               Commun 399, 617-622, doi:10.1016/j.bbrc.2010.07.125 (2010).PMC2934880
+
+     29        Liu, X. et al. HPV E6 protein interacts physically and functionally with the cellular
+               telomerase complex. Proc Natl Acad Sci U S A 106, 18780-18785,
+               doi:10.1073/pnas.0906357106 (2009).PMC2773972
+     30        Krawczyk, E. et al. Koilocytosis: a cooperative interaction between the human
+               papillomavirus E5 and E6 oncoproteins. Am J Pathol 173, 682-688,
+               doi:10.2353/ajpath.2008.080280 (2008).PMC2527066
+     31        Liu, X. et al. Cell-restricted immortalization by human papillomavirus correlates with
+               telomerase activation and engagement of the hTERT promoter by Myc. J Virol 82,
+               11568-11576, doi:10.1128/JVI.01318-08 (2008).PMC2583678
+     32        Liu, X., Roberts, J., Dakic, A., Zhang, Y. & Schlegel, R. HPV E7 contributes to the
+               telomerase activity of immortalized and tumorigenic cells and augments E6-induced
+               hTERT promoter function. Virology 375, 611-623, doi:10.1016/j.virol.2008.02.025
+               (2008).PMC2716003
+     33        Liu, X., Disbrow, G. L., Yuan, H., Tomaic, V. & Schlegel, R. Myc and human papillomavirus
+               type 16 E7 genes cooperate to immortalize human keratinocytes. J Virol 81, 12689-
+               12695, doi:10.1128/JVI.00669-07 (2007).PMC2168992
+     34        Liu, X. et al. The E6AP ubiquitin ligase is required for transactivation of the hTERT
+               promoter by the human papillomavirus E6 oncoprotein. J Biol Chem 280, 10807-10816,
+               doi:10.1074/jbc.M410343200 (2005)
+
+                                                                       18
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     35        Hawley-Nelson, P., Vousden, K. H., Hubbert, N. L., Lowy, D. R. & Schiller, J. T. HPV16 E6
+               and E7 proteins cooperate to immortalize human foreskin keratinocytes. Embo J 8,
+               3905-3910 (1989)
+     36        Howley, P. M., Münger, K., Werness, B. A., Phelps, W. C. & Schlegel, R. Molecular
+               mechanisms of transformation by the human papillomaviruses. Princess Takamatsu
+               Symp 20, 199-206 (1989)
+
+     37        Nicolas, N. et al. African-American Prostate Normal and Cancer Cells for Health
+               Disparities Research. Adv Exp Med Biol 1164, 101-108, doi:10.1007/978-3-030-22254-
+               3_8 (2019)
+     38        Wu, M. et al. The First Human Vulvar Intraepithelial Neoplasia Cell Line with Naturally
+               Infected Episomal HPV18 Genome. Viruses 14, doi:10.3390/v14092054
+               (2022).PMC9502076
+     39        Bedard, M. C. et al. Patient-Derived Organotypic Epithelial Rafts Model Phenotypes in
+               Juvenile-Onset Recurrent Respiratory Papillomatosis. Viruses 13,
+               doi:10.3390/v13010068 (2021).PMC7825105
+     40        Yuan, H. et al. HPV positive neuroendocrine cervical cancer cells are dependent on Myc
+               but not E6/E7 viral oncogenes. Sci Rep 7, 45617, doi:10.1038/srep45617
+               (2017).PMC5381214
+     41        Yuan, H. et al. Use of reprogrammed cells to identify therapy for respiratory
+               papillomatosis. N Engl J Med 367, 1220-1227, doi:10.1056/NEJMoa1203055
+               (2012).PMC4030597
+     42        Li, D. et al. Establishment of a diverse head and neck squamous cancer cell bank using
+               conditional reprogramming culture methods. J Med Virol 95, e28388,
+               doi:10.1002/jmv.28388 (2023).PMC10168123
+     43        Rani, A. Q. et al. Conditional Cell Reprogramming and Air&ndash;Liquid Interface
+               Modeling Life Cycle of Oncogenic Viruses (HPV and EBV) in Epithelial Cells and Virus-
+               Associated Human Carcinomas. Viruses 15, 1388 (2023)
+     44        Wu, M. et al. The First Human Vulvar Intraepithelial Neoplasia Cell Line with Naturally
+               Infected Episomal HPV18 Genome. Viruses 14, 2054 (2022)
+     45        Schwarz, E. et al. Structure and transcription of human papillomavirus sequences in
+               cervical carcinoma cells. Nature 314, 111-114 (1985)
+     46        Androphy, E. J., Hubbert, N. L., Schiller, J. T. & Lowy, D. R. Identification of the HPV-16 E6
+               protein from transformed mouse cells and human cervical carcinoma cell lines. Embo J 6,
+               989-992 (1987)
+     47        Banks, L. et al. Identification of human papillomavirus type 18 E6 polypeptide in cells
+               derived from human cervical carcinomas. J Gen Virol 68 ( Pt 5), 1351-1359 (1987)
+     48        Li, C., Guo, L., Li, S. & Hua, K. Single-cell transcriptomics reveals the landscape of intra-
+               tumoral heterogeneity and transcriptional activities of ECs in CC. Mol Ther Nucleic Acids
+               24, 682-694, doi:10.1016/j.omtn.2021.03.017 (2021).PMC8099483
+     49        Wei, E. et al. Integration of scRNA-Seq and TCGA RNA-Seq to Analyze the Heterogeneity
+               of HPV+ and HPV- Cervical Cancer Immune Cells and Establish Molecular Risk Models.
+               Front Oncol 12, 860900, doi:10.3389/fonc.2022.860900 (2022).PMC9198569
+
+     50        Meng, L. et al. Use of Single Cell Transcriptomic Techniques to Study the Role of High-
+               Risk Human Papillomavirus Infection in Cervical Cancer. Frontiers in Immunology 13,
+               doi:10.3389/fimmu.2022.907599 (2022)
+
+
+                                                                       19
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     51       Wang, Q. et al. Computational methods and challenges in analyzing intratumoral
+              microbiome data. Trends Microbiol 31, 707-722, doi:10.1016/j.tim.2023.01.011
+              (2023).PMC10272078
+     52       Wang, S., Li, X., Liu, C., Yuan, Y. & Ma, F. Single-cell transcriptomic analysis of the role of
+              HPV16-positive macrophages in cervical cancer prognosis. Journal of Medical Virology
+              95, e28410, doi:https://doi.org/10.1002/jmv.28410 (2023)
+     53       Kurten, C. H. L. et al. Investigating immune and non-immune cell interactions in head
+              and neck tumors by single-cell RNA sequencing. Nat Commun 12, 7338,
+              doi:10.1038/s41467-021-27619-4 (2021).PMC8683505 Pfizer; Sanofi Tesaro; Zymeworks,
+              Inc (honoraria); Astra-Zeneca/MedImmune (clinical trial, research funding); Bristol-
+              Myers Squibb (honoraria, clinical trial, research funding); Merck (honoraria, clinical trial);
+              Novasenta (honoraria, stock, research funding); (research funding). D.A.A.V.: Stock:
+              Novasenta, Tizona, Trishula, Oncorus, Werewolf, Apeximmune; Consultancy: Tizona,
+              Werewolf, F-Star, Astellas, BMS, MPM, Incyte, Bicara, Apeximmune, G1 Therapeutics,
+              Innovent Bio, Kronos Bio; Grants: BMS, Astellas, Novasenta; Patents licensed and
+              Royalties: Astellas, BMS, Novasenta. The remaining authors declare no competing
+              interests.
+     54       Zheng, G. X. et al. Massively parallel digital transcriptional profiling of single cells. Nat
+              Commun 8, 14049, doi:10.1038/ncomms14049 (2017).PMC5241818 L.M., D.A.M., S.Y.N.,
+
+              M.S.L., P.W.W., C.M.H., R.B., A.W., K.D.N., T.S.M. and B.J.H. are employees of 10x
+              Genomics.
+     55       Dobin, A. et al. STAR: ultrafast universal RNA-seq aligner. Bioinformatics 29, 15-21,
+              doi:10.1093/bioinformatics/bts635 (2013).PMC3530905
+     56       Hao, Y. et al. Integrated analysis of multimodal single-cell data. Cell 184, 3573-
+              3587.e3529, doi:10.1016/j.cell.2021.04.048 (2021)
+     57       Kuleshov, M. V. et al. Enrichr: a comprehensive gene set enrichment analysis web server
+              2016 update. Nucleic Acids Res 44, W90-97, doi:10.1093/nar/gkw377
+              (2016).PMC4987924
+     58       Wang, S., Li, X., Liu, C., Yuan, Y. & Ma, F. Single-cell transcriptomic analysis of the role of
+              HPV16-positive macrophages in cervical cancer prognosis. J Med Virol 95, e28410,
+              doi:10.1002/jmv.28410 (2023)
+     59       Rousselle, P., Gentilhomme, E. & Neveux, Y. 407-415 (2017).
+     60       Gariglio, P., Gutiérrez, J., Cortés, E. & Vázquez, J. The role of retinoid deficiency and
+              estrogens as cofactors in cervical cancer. Arch Med Res 40, 449-465,
+              doi:10.1016/j.arcmed.2009.08.002 (2009)
+     61       Zhang, G., Miyake, M., Lawton, A., Goodison, S. & Rosser, C. J. Matrix metalloproteinase-
+              10 promotes tumor progression through regulation of angiogenic and apoptotic
+              pathways in cervical tumors. BMC Cancer 14, 310, doi:10.1186/1471-2407-14-310 (2014)
+     62       Thangavelu, P. U., Krenács, T., Dray, E. & Duijf, P. H. In epithelial cancers, aberrant
+              COL17A1 promoter methylation predicts its misexpression and increased invasion. Clin
+              Epigenetics 8, 120, doi:10.1186/s13148-016-0290-6 (2016).PMC5116176
+
+     63       Han, X., Long, W., Liu, Y. & Xu, J. Prognostic value and immunological role of BAIAP2L2 in
+              liver hepatocellular carcinoma: A pan-cancer analysis. Front Surg 9, 985034,
+              doi:10.3389/fsurg.2022.985034 (2022).PMC9634486
+     64       Xing, Y. et al. Multifaceted Functions of Host Cell Caveolae/Caveolin-1 in Virus Infections.
+              Viruses 12, doi:10.3390/v12050487 (2020).PMC7291293
+
+
+
+                                                                       20
+  bioRxiv preprint doi: https://doi.org/10.1101/2023.08.10.552878; this version posted August 14, 2023. The copyright holder for this preprint
+(which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+     65        Geisbüsch, P. et al. Decision-making and techniques in hypogastric artery
+               revascularization. J Cardiovasc Surg (Torino) 54, 71-79 (2013)
+     66        Akil, N. et al. High-risk human papillomavirus infections in breast cancer in Syrian
+               women and their association with Id-1 expression: a tissue microarray study. Br J Cancer
+               99, 404-407, doi:10.1038/sj.bjc.6604503 (2008).PMC2527786
+     67        Schindl, M. et al. Overexpression of Id-1 protein is a marker for unfavorable prognosis in
+               early-stage cervical cancer. Cancer Res 61, 5703-5706 (2001)
+     68        Hua, C. et al. Digital RNA Sequencing of Human Epidermal Keratinocytes Carrying
+               Human Papillomavirus Type 16 E7. Front Genet 11, 819, doi:10.3389/fgene.2020.00819
+               (2020).PMC7419603
+     69        Xiang, S. et al. Aspirin inhibits ErbB2 to induce apoptosis in cervical cancer cells. Medical
+               Oncology 27, 379-387, doi:10.1007/s12032-009-9221-0 (2010)
+
+     70        Chi, F. et al. CKAP2L, transcriptionally inhibited by FOXP3, promotes breast
+               carcinogenesis through the AKT/mTOR pathway. Exp Cell Res 412, 113035,
+               doi:10.1016/j.yexcr.2022.113035 (2022)
+     71        Xiong, G. et al. Up-regulation of CKAP2L expression promotes lung adenocarcinoma
+               invasion and is associated with poor prognosis. Onco Targets Ther 12, 1171-1180,
+               doi:10.2147/ott.S182242 (2019).PMC6388994
+     72        Wang, P. & He, X. Oncogenic and prognostic role of CKAP2L in hepatocellular carcinoma.
+               Int J Clin Exp Pathol 13, 923-933 (2020).PMC7270663
+
+     73        Doorbar, J. & Griffin, H. Refining our understanding of cervical neoplasia and its cellular
+               origins. Papillomavirus Res 7, 176-179, doi:10.1016/j.pvr.2019.04.005
+               (2019).PMC6477515
+     74        Ma, Q. & Xu, D. Deep learning shapes single-cell data analysis. Nature Reviews
+               Molecular Cell Biology, doi:10.1038/s41580-022-00466-x (2022)
+
+     75        Rani, A. Q. et al. Conditional Cell Reprogramming and Air-Liquid Interface Modeling Life
+               Cycle of Oncogenic Viruses (HPV and EBV) in Epithelial Cells and Virus-Associated Human
+               Carcinomas. Viruses 15, doi:10.3390/v15061388 (2023)
+     76        Liu, X. & Mondal, A. M. Conditional cell reprogramming for modeling host-virus
+               interactions and human viral diseases. J Med Virol 92, 2440-2452,
+               doi:10.1002/jmv.26093 (2020).PMC7586785
+
+
+
+
+                                                                       21
+

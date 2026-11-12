@@ -1,0 +1,168 @@
+22/11/2026, 21:08                                                Metastatic Cervical Cancer Atlas | OpenEvidence
+
+
+     OpenEvidence has signed content agreements with NEJM, JAMA, Nature, NCCN, Cochrane, and
+                                                                    more.
+
+
+
+
+        This conversation and its documents have been intentionally made public by the user who created it.
+
+
+
+
+        if I want to construct a metastatic cervical cancer single cell altas, what are the
+        datasets I need to look at
+
+
+    Analyzed query, searched for evidence
+
+    No single published dataset covers metastatic cervical cancer well, so an atlas would need
+    to integrate primary-tumor scRNA-seq cohorts with the few lymph-node-metastasis
+    datasets, plus normal and precancer references. The sources below are the ones identified
+    in the literature. Accession numbers need to be pulled from each paper's data availability
+    statement, and the list is not exhaustive.
+
+    1. Metastasis-specific data (the scarce part)
+
+          Li et al., Front Immunol 2022: 51,507 cells from primary tumors, positive lymph nodes
+          and negative lymph nodes. This is the main published paired primary/nodal-
+          metastasis/normal-node scRNA-seq dataset. A review describes it as only 5 samples
+          from 4 patients (3 tumors, 1 positive LN, 1 negative LN), so power for metastasis-specific
+          conclusions is limited. Frontiers in Im… + 1
+          Distant-metastasis (lung, liver, bone, peritoneal) single-cell data for cervical cancer
+          were not identified, so these would likely need new sequencing or deposited clinical
+          cohorts.
+          Cross-cancer LN-metastasis resources: Reticker-Flynn et al. (Cell 2022) is a murine LN
+          colonization scRNA-seq dataset. It can serve as a conceptual or comparative reference
+          for nodal tolerance programs, not as cervical data.   Cell
+
+
+    2. Primary tumor cohorts (the backbone)
+
+          Fan et al., Nat Genet 2023: 14 treatment-naïve cervical SCC tumors and 3 normal cervix
+          samples, 163,880 cells, with 50 minor cell subtypes. It also includes multiomic data.
+               Nature Genetics
+
+          Li et al., J Med Virol 2023: HPV-related SCC versus adenocarcinoma, 61,723 cells.
+            Medical Virology
+
+          Li Y et al., J Med Virol 2023: HPV-positive tumor with viral oncogene expression
+          (E1/E6/E7) at the single-cell level. Useful if HPV transcript mapping is wanted.
+https://www.openevidence.com/ask/400f4435-48a0-4610-a951-4f72b53865c1                                              1/4
+22/11/2026, 21:08                                                Metastatic Cervical Cancer Atlas | OpenEvidence
+
+            Medical Virology
+
+          Chen et al., World J Surg Oncol 2025: early-onset versus late-onset cervical cancer,
+          47,966 cells from 8 samples. World Journal o…
+          Liu 2023 (76,911 cells), Cao 2023 (53,089 cells) and Guo 2023: other cohorts compiled in
+          a review table. The review gives cell counts and marker sets, and accessions would need
+          to be traced from the original papers. BioMed Resear…
+
+    3. Normal and precancer references (progression axis)
+
+          Zhang et al.: 122,400 cells from 20 biopsies (5 normal, 4 HSIL, 5 microinvasive, 6 invasive
+          SCC). BioMed Resear…
+          Guo et al.: the normal-to-HSIL-to-cancer transition in HPV-driven disease.
+            BioMed Resear…
+
+          Xia et al., npj Precis Oncol 2025: single-cell plus spatial data across uninfected normal,
+          HPV-infected normal, HSIL and cancer. NPJ Precision O…
+          Wang et al., Sci Rep 2025: a combined scRNA-seq and snRNA-seq compilation (SCC,
+          adenocarcinoma, HPV+ normal, and snRNA-seq of stage I and II SCC; about 39,800 cells
+          and 29,800 nuclei). It shows precedent for mixing cell and nucleus data, which requires
+          batch-aware integration. Scientific Repor…
+
+    4. Treatment-context data
+
+          Sandoval et al., Cancer Res 2026: scRNA-seq of cervical tumors with chemoradiation
+          reprogramming of tumor and immune compartments. Useful for recurrent or persistent
+          disease, a clinical proxy for metastatic-state biology. Cancer Research
+
+    Design considerations
+
+          Histology: include adenocarcinoma and adenosquamous tumors along with SCC, since
+          the cell composition and pathway enrichment differ between them. Medical Virology + 1
+          Metadata to harmonize: HPV type, stage and FIGO, treatment-naïve versus post-
+          treatment, tissue site (primary, LN, distant), and platform (10x 3′ versus 5′, single-cell
+          versus single-nucleus).
+          Integration: use scVI, Harmony or scANVI, with CNV inference (inferCNV or CopyKAT)
+          to separate malignant from normal epithelium. HPV-aware alignment can add viral
+          transcript quantification.
+          Spatial validation: the spatial datasets accompanying Xia et al. and Fan et al. can help
+          validate metastasis-associated niches.      Nature Genetics + 1
+
+          Public repositories to search: GEO, the Genome Sequence Archive (GSA/OMIX, since
+          many cohorts are Chinese), the Human Cell Atlas, CZ CELLxGENE and TISCH2 for pre-
+          processed pan-cancer scRNA-seq. Bulk cohorts such as TCGA-CESC are useful for
+          deconvolution and survival validation.
+
+           Relevant images 4 items
+
+https://www.openevidence.com/ask/400f4435-48a0-4610-a951-4f72b53865c1                                              2/4
+22/11/2026, 21:08                                                Metastatic Cervical Cancer Atlas | OpenEvidence
+
+
+
+
+       (A) Overview of the single‐cell                            Characterization of immune cell                            Differential
+       landscape for cervical SCC and AD.                         populations during cervical cancer…                        epithelial ce
+         Medical Virology                   1 June 2023            NPJ Precision Oncology                      28 May 2025    Medical Virol
+
+
+
+
+https://www.openevidence.com/ask/400f4435-48a0-4610-a951-4f72b53865c1                                                                         3/4
+22/11/2026, 21:08                                                Metastatic Cervical Cancer Atlas | OpenEvidence
+
+
+
+             References
+
+      1. Integrated Single-Cell Transcriptome Analysis of the Tumor Ecosystems Underlying Cervical
+          Cancer Metastasis.
+          Frontiers in Immunology. 2022. Li C, Liu D, Yang S, Hua K.
+
+      2. Applications and Prospects of Single‐Cell RNA Sequencing and Spatial Transcriptomics in
+          Cervical Cancer.
+          BioMed Research International. 2025. Wang Y, Yang L, Liu Y, et al.
+
+      3. Lymph node colonization induces tumor-immune tolerance to promote distant metastasis.
+              Cell. 2022. Reticker-Flynn NE, Zhang W, Belk JA, et al.
+
+      4. Multiomic analysis of cervical squamous cell carcinoma identifies cellular ecosystems with
+         biological and clinical relevance.
+              Nature Genetics. 2023. Fan J, Lu F, Qin T, et al.
+
+      5. Diverse intratumoral heterogeneity and immune microenvironment of two HPV‐related
+         cervical cancer types revealed by single‐cell RNA sequencing.
+          Journal of Medical Virology. 2023. Li C, Liu D, Zhao Y, Ding Y, Hua K.
+
+      6. Identification of HPV oncogene and host cell differentiation associated cellular heterogeneity
+         in cervical cancer via single‐cell transcriptomic analysis.
+          Journal of Medical Virology. 2023. Li Y, Wang C, Ma A, et al.
+
+      7. Single-cell transcriptomics unveils multifaceted immune heterogeneity in early-onset versus
+         late-onset cervical cancer.
+          World Journal of Surgical Oncology. 2025. Chen Q, Deng D, Zhu H, Li S.
+
+      8. Deciphering the cellular and molecular landscape of cervical cancer progression through
+         single-cell and spatial transcriptomics.
+          NPJ Precision Oncology. 2025. Xia P, Zhou J, Shen R, Wang D.
+
+      9. Classifying the tumor immune microenvironment in cervical cancer based on nuclear
+         cytoplasmic consistent genes.
+          Scientific Reports. 2025. Wang J, Chen A, Chen Q, et al.                     Recent
+
+
+     10. Chemoradiation Reprograms Tumor Cells and the Immune Microenvironment in Cervical
+         Cancer.
+          Cancer Research. 2026. Sandoval TA, Li Y, Muhammad N, et al.                           Recent
+
+
+
+
+https://www.openevidence.com/ask/400f4435-48a0-4610-a951-4f72b53865c1                                              4/4
+
