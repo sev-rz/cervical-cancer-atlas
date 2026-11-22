@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,enumitem,xcolor,hyperref,float,caption}
+\usepackage[T1]{fontenc}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\title{A single-cell RNA atlas of cervical cancer:\\ progress and results}
+\author{Zhao lab --- cervical cancer atlas project}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We built a batch-integrated single-cell RNA atlas from 44 public cervical samples (normal, HPV-infected, precancer, primary tumors and one lymph-node metastasis; 352,375 cells after quality control). The pipeline covers loading and quality control, scVI/scANVI integration with a five-method benchmark, lineage annotation, tumor-cell calling from copy-number signal, recurrent tumor programs, a descriptive metastasis module, precancer-to-cancer comparisons, patient-level statistics, and reference mapping for new samples. This report states what was done, why, which package and paper each step comes from, and, equally important, what does \emph{not} work yet.
+\end{abstract}
+
+\section{Goal and scope}
+The PI's order of work is: (1) a metastasis atlas, (2) a whole atlas, (3) add precancer, (4) place the lab's own patient on the atlas. Only \textbf{one} public metastatic tissue sample exists (a lymph node, \texttt{FUD\_L1}, with its paired primary \texttt{FUD\_T4}), so the metastasis part is descriptive. Controlled-access cohorts (GSA-Human \texttt{HRA001742}, \texttt{HRA007492}, \texttt{HRA004971}) are not included until access is granted. Treated samples are kept but flagged, and ATAC data were dropped.
+
+\section{Data and quality control}
+Table~\ref{tab:data} lists the cells per dataset after quality control. Duplicate depositions of the same Fudan tumors (\texttt{E-MTAB-11948}, \texttt{E-MTAB-12305}, \texttt{S-BSST1035}) were identified by file checksums and counted once, with \texttt{E-MTAB-12305} as the master copy. \texttt{GSE171894} was excluded because only normalized values were available. Quality control kept cells with at least 200 genes, 500--50,000 UMIs and at most 15\% mitochondrial reads, and removed doublets with Scrublet: 411,421 raw cells became 352,375 cells in 44 samples sharing 11,352 genes.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule Dataset & Cells after QC\\\midrule
+E-MTAB-12305 & 93,934\\ GSE168652 & 18,136\\ GSE197461 & 28,085\\ GSE208653 & 73,115\\ PRJCA008573 & 34,310\\ S-BSST1035 & 26,588\\ SCP1950 & 78,207\\\bottomrule\end{tabular}
+\caption{Cells per dataset after quality control. \texttt{SCP1950} is probably single-nucleus data (median mitochondrial fraction about 0.1\%).}\label{tab:data}\end{table}
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{qc_overview.png}\caption{Per-sample quality-control metrics.}\end{figure}
+
+\section{Integration and benchmark}
+\textbf{What:} scVI and scANVI (scvi-tools) with batch = dataset on 2,000 batch-aware highly variable genes. We chose dataset, not sample, as the batch, because each patient is a single sample and a sample-level batch would remove real patient biology. \textbf{Benchmark:} PCA, Harmony, Scanorama, scVI and scANVI were scored with scib-metrics on a 60,000-cell sample (batch correction 0.4, biology conservation 0.6, as in the Human Lung Cell Atlas). Results are in Table~\ref{tab:scib} and Figure~\ref{fig:scib}.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule Method & Batch correction & Bio conservation & Total\\\midrule
+PCA (no correction) & 0.302 & 0.585 & 0.472\\
+Harmony & 0.482 & 0.628 & 0.570\\
+Scanorama & 0.251 & 0.628 & 0.478\\
+scVI & 0.463 & 0.633 & 0.565\\
+scANVI & 0.461 & 0.666 & \textbf{0.584}\\\bottomrule\end{tabular}
+\caption{scIB scores (cell sample of 60,000). Differences between Harmony, scVI and scANVI are small.}\label{tab:scib}\end{table}
+
+\textbf{Caveats.} (i) scANVI was trained on the same marker-based lineage labels that the biology metrics use, which favors it; the margin over Harmony (0.584 versus 0.570) should not be over-read. (ii) For \texttt{SCP1950} (nuclei data) marker labels agreed with the authors' labels in only 32.5\% of 70,995 cells, so for those cells the authors' labels were used for training (\texttt{label\_source} column; marker labels from the first run are kept). An earlier run with marker labels only is stored as \texttt{v1} on the cluster and gave scANVI 0.593.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{scib_results.pdf}\caption{scIB benchmark.}\label{fig:scib}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_before_pca.png}\caption{UMAP before integration, colored by dataset and lineage.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_after_scanvi.png}\caption{UMAP of the scANVI latent space.}\end{figure}
+
+\section{Lineage annotation}
+Lineages came from marker panels and from the majority label of each Leiden cluster (resolution 1): epithelial 24 clusters, T/NK 12, fibroblast 6, smooth-muscle/pericyte 5, myeloid 4, B/plasma 3, endothelial 1, mast 1. Cluster lineages agreed with the \texttt{SCP1950} authors' labels on 73.3\% of 70,995 cells. \textbf{This number is partly circular}, because the authors' labels were used to train scANVI for those cells; the independent marker-only agreement is the 32.5\% above. A truly independent check needs another dataset with authors' labels.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{marker_dotplot_lineage.png}\caption{Marker genes per lineage.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_atlas_overview.png}\caption{Atlas overview.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{lineage_composition_by_sample.png}\caption{Lineage composition per sample.}\end{figure}
+
+\section{Tumor-cell calling from copy number}
+\textbf{What:} per dataset, epithelial cells were compared to the non-epithelial cells of the same dataset (reference); expression was centered on the reference, clipped, smoothed over 250-gene windows per chromosome, and the mean absolute signal was the burden; burdens were averaged over 15 neighbors. The cutoff (0.0194) is the 95th percentile of normal epithelium (18,541 cells). We implemented the inferCNV idea (Patel 2014; Tirosh 2016) directly, because \texttt{infercnvpy} 0.6.1 crashed on pandas 3.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule Condition & CNV-low & Malignant-like\\\midrule
+Normal healthy & 12,293 & 691\\ Normal adjacent & 2,955 & 86\\ HPV-infected normal & 2,366 & 150\\ CIN & 1,946 & 1\\ HSIL & 8,881 & 1,546\\ Lymph-node metastasis & 723 & 835\\ Tumor & 32,572 & 50,077\\\bottomrule\end{tabular}
+\caption{Epithelial cells by class and condition. About 3--6\% of normal and HPV-infected epithelial cells are called malignant-like (the cutoff is set at the 95th percentile of normal cells, so a few percent is expected).}\end{table}
+
+\textbf{Limitation (important).} Validation against the \texttt{SCP1950} authors' ``malignant'' labels failed: AUC 0.42 and 19.1\% agreement, with only 165 of 28,797 epithelial cells labeled malignant by the authors. This check is therefore not informative, and the calls are supported only by the pattern across conditions. Some tumor samples have few malignant-like cells (for example \texttt{FUD\_T1}, 7.7\%), probably because the copy-number signal is weak or the reference is small there; per-sample calls should not be used as ground truth.
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_lineage_malignant.png}\caption{Lineage and tumor-cell calls on the atlas UMAP.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{cnv_burden_validation.png}\caption{Copy-number burden by condition and the \texttt{SCP1950} check.}\end{figure}
+
+\section{Tumor programs}
+Following Fan et al.\ 2023, non-negative matrix factorization was run per tumor with at least 150 malignant-like cells (malignant-like cells per sample range from 6,693 down to 1, so only a subset of samples qualifies), keeping programs that recur across $K=4$--9 and across tumors, and clustering them (UPGMA on Jaccard distance). This produced 13 candidate meta-programs (Figure~\ref{fig:jac}). Every cell was also scored with the eight published Fan meta-programs.
+
+\textbf{Caveat.} With the Fan scores, about 83--88\% of tumor cells are assigned to MP6 (squamous keratinization genes) in both the node and its primary; the assignment is therefore dominated by one program and has limited power to separate samples. A gene-set-size-aware scoring or a rank-based approach is a sensible next step.
+
+\begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{program_jaccard_heatmap.png}\caption{Jaccard similarity of per-tumor programs.}\label{fig:jac}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{program_usage_ours.png}\caption{Usage of our meta-programs per sample.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{program_usage_fan.png}\caption{Usage of the eight Fan meta-programs per sample.}\end{figure}
+
+\section{Metastasis module (descriptive, n=1)}
+One patient, one lymph node (\texttt{FUD\_L1}, 835 malignant-like cells) and its primary (\texttt{FUD\_T4}). No test can generalize from this. What we can describe: the node is richer in immune cells (T/NK 48.3\% versus 26.5\%, myeloid 23.0\% versus 12.1\%) and poorer in epithelial cells (19.6\% versus 55.5\%). The 30 nearest atlas neighbors of node tumor cells come mostly from \texttt{E-MTAB-12305} (81.7\%, the same dataset), \texttt{SCP1950} (9.7\%) and \texttt{S-BSST1035} (6.9\%), and 88.9\% of those neighbors carry our meta-program MP5. Fan MP6 usage was 0.876 (bootstrap 0.854--0.898) in the node and 0.831 (0.818--0.844) in the primary. The same-dataset neighbors mean part of this may be a dataset effect rather than biology.
+
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{umap_metastasis_highlight.png}\caption{Node and primary tumor cells on the atlas.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{metastasis_L1_neighbours.png}\caption{Where the node's tumor cells sit among atlas neighbors.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{metastasis_program_usage.png}\caption{Program usage with bootstrap intervals.}\end{figure}
+
+\section{Precancer to cancer and patient-level statistics}
+Epithelial cells were compared across normal, HPV-infected, CIN, HSIL and tumor samples (Figures below), and tumor versus adjacent normal was tested on per-sample epithelial pseudobulk profiles from the patients that have both (at most four) with a paired pyDESeq2 design (11,341 genes tested), as recommended by Squair et al.\ 2021. With so few pairs this is a first look, not a result. The strongest signals are differentiation genes lower in tumor (\emph{DAPL1}, \emph{SPINK5}, \emph{HOPX}, \emph{CXCL14}; log$_2$ fold change about $-5$ to $-7$). The composition test (scCODA) failed because the optional dependency \texttt{numpyro} is missing, so no composition result is reported yet.
+
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{precancer_progression_epithelium.png}\caption{Epithelial cells across conditions, per sample (ordered normal to tumor).}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{precancer_program_heatmap.png}\caption{Program scores per sample, ordered by condition.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{pseudobulk_volcano_epithelium.png}\caption{Pseudobulk tumor versus adjacent normal.}\end{figure}
+
+\section{Mapping a new sample}
+The scANVI reference was retrained without \texttt{GSE197461} (a 5$'$ dataset) and that dataset was mapped with scArches. \input{mapping_result.tex}
+
+\input{sec_methods.tex}
+\input{sec_simple.tex}
+
+\section{Limitations and next steps}
+\begin{itemize}[itemsep=2pt]
+\item Metastasis rests on one patient; a real comparison needs the controlled cohorts \texttt{HRA001742} and \texttt{HRA007492}, which require applications by the lab.
+\item Tumors of \texttt{PRJCA008573} are not on the open server; only normals and CIN were loaded.
+\item The tumor-cell caller is not validated against an independent truth (Section 5), and some tumors are barely called.
+\item Lineage and scANVI labels are partly circular for \texttt{SCP1950}; the benchmark favors scANVI.
+\item Treated cohorts (\texttt{GSE297041}, \texttt{GSE236738}) are not loaded yet; HPV reads cannot be checked because most data are processed matrices.
+\item scCODA needs \texttt{numpyro}; the Fan-score assignment is dominated by MP6.
+\end{itemize}
+
+\section{How to reproduce}
+Code: \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{07}; settings: \texttt{config/params.yaml}. Run the scripts in order on the cluster (steps 02, 03 and 07 use one GPU). Large objects live on Lustre, never in the repository.
+\end{document}
