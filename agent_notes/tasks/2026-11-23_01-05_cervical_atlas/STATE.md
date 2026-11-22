@@ -1,6 +1,6 @@
 # STATE: 2026-11-23_01-05_cervical_atlas
 
-Status: planning. Waiting for the user to approve PLAN.md (4 decisions). No build step has started.
+Status: running. M1 done (44 samples loaded+QC on Lustre). M2 integration (GPU) next.
 
 ## Key docs
 - agent_notes/tasks/2026-11-23_01-05_cervical_atlas/PLAN.md
@@ -12,6 +12,12 @@ Status: planning. Waiting for the user to approve PLAN.md (4 decisions). No buil
 - Cluster project: cervical-atlas (sc-hub). Data root /l/users/sevinch.zoda/schub/projects/cervical-atlas/data/raw/
 - Cluster packages installed and verified (scanpy 1.12.4, scvi-tools 1.5.1, scib-metrics, harmonypy, scanorama, scrublet, bbknn, celltypist, decoupler, pydeseq2, pertpy, infercnvpy, cnmf). No GPU in workbench (CPU node); GPU jobs via `%%slurm --partition gpu --gpus 1`.
 - Slots: 2 ws-ia (magic-shell + workbench); `stop("workbench")` frees one.
+
+## Milestones
+- M1 (done): package src/cervatlas, metadata/samples.tsv (48 rows, 44 included; GSE171894 excluded: normalized values only), QC for 44 samples.
+  Fixes made: AD1-3 read from authors csv; PRJCA008573 CIN tables store cells in rows (orientation auto-detect); retry for Lustre EFAULT.
+  Findings: SCP1950 median mito ~0.1% (consistent with nuclei); PRJCA008573 NC3 median mito 0.
+- M2 (next): scripts/02_integrate.py (GPU), 03_embed_benchmark.py (CPU).
 
 ## Running jobs
 - Slurm 315806 (gpu partition): downloading GSE297041 (3.3 GB .rds) and GSE236738 (RAW.tar).

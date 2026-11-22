@@ -1,6 +1,6 @@
 # PLAN: cervical cancer single-cell atlas (metastasis first)
 
-Status: awaiting user approval of the 4 decisions below (written 2026-11-23, Asia/Dubai).
+Status: APPROVED by the user on 2026-11-23 (decisions 1-4 accepted; commit at milestones and push the task branch without asking).
 
 ## Objective
 Build a batch-aware integrated scRNA-seq atlas of cervical cancer from public datasets, in the PI's order:

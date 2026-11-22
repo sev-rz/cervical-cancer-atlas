@@ -1,0 +1,51 @@
+"""Per-sample quality control: metrics, doublets, filtering. Same rules for every sample (config/params.yaml)."""
+import numpy as np
+import scanpy as sc
+
+
+def add_metrics(a):
+    a.var["mt"] = a.var_names.str.startswith("MT-")
+    a.var["hb"] = a.var_names.str.match(r"^HB[AB]")
+    sc.pp.calculate_qc_metrics(a, qc_vars=["mt", "hb"], percent_top=None, log1p=False, inplace=True)
+    return a
+
+
+def call_doublets(a, expected_rate, seed=0):
+    """Scrublet on raw counts of one sample (doublets are only meaningful within a sample)."""
+    import scrublet as scr
+    a.obs["doublet_score"] = np.nan
+    a.obs["predicted_doublet"] = False
+    if a.n_obs < 500:
+        return a
+    try:
+        s = scr.Scrublet(a.X, expected_doublet_rate=expected_rate, random_state=seed)
+        score, pred = s.scrub_doublets(min_counts=2, min_cells=3, n_prin_comps=30, verbose=False)
+        a.obs["doublet_score"], a.obs["predicted_doublet"] = score, pred
+    except Exception as e:                       # tiny or degenerate sample
+        a.uns["doublet_error"] = str(e)[:200]
+    return a
+
+
+def filter_cells(a, qc):
+    keep = (
+        (a.obs["n_genes_by_counts"] >= qc["min_genes"])
+        & (a.obs["total_counts"].between(qc["min_umi"], qc["max_umi"]))
+        & (a.obs["pct_counts_mt"] <= qc["max_pct_mito"])
+        & (~a.obs["predicted_doublet"].astype(bool))
+    )
+    a.obs["qc_pass"] = keep.values
+    return a[keep.values].copy()
+
+
+def run_qc(a, params):
+    qc = params["qc"]
+    add_metrics(a)
+    n0 = a.n_obs
+    call_doublets(a, qc["doublet_expected_rate"], params["seed"])
+    metrics = a.obs[["sample_id", "total_counts", "n_genes_by_counts", "pct_counts_mt", "pct_counts_hb", "doublet_score", "predicted_doublet"]].copy()
+    out = filter_cells(a, qc)
+    sc.pp.filter_genes(out, min_cells=1)
+    stats = {"sample_id": a.obs["sample_id"].iloc[0], "cells_raw": n0, "doublets": int(a.obs["predicted_doublet"].sum()),
+             "cells_qc": out.n_obs, "median_genes": float(out.obs["n_genes_by_counts"].median()),
+             "median_umi": float(out.obs["total_counts"].median()), "median_mito": float(out.obs["pct_counts_mt"].median())}
+    return out, metrics, stats

@@ -1,11 +1,33 @@
-data_dir: data          # change if large data live outside the repo
-qc:
+# All thresholds and settings of the atlas pipeline live here.
+paths:
+  project: /l/users/sevinch.zoda/schub/projects/cervical-atlas
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  results: results
+qc:                      # starting values from Fan et al. 2023 (Nat Genet), adjusted per chemistry later
   min_genes: 200
-  max_pct_mito: 20
-  min_cells: 3
+  min_umi: 500
+  max_umi: 50000
+  max_pct_mito: 15
+  min_cells_per_gene: 3
+  doublet_expected_rate: 0.06
+  min_cells_per_sample: 300
 integration:
-  method: scvi          # scvi | harmony | scanorama
-  n_hvg: 3000
-  batch_key: dataset
-clustering:
-  resolution: 1.0
+  n_hvg: 2000
+  hvg_flavor: seurat_v3
+  batch_key: dataset         # technical unit: lab + chemistry; samples are single patients, so sample-level batch would erase biology
+  scvi: {n_latent: 30, n_layers: 2, max_epochs: 60}
+  scanvi: {max_epochs: 25}
+  benchmark_cells: 60000
+annotation:
+  leiden_resolution: 1.0
+programs:                    # Fan 2023 rules for robust NMF programs
+  min_malignant_cells: 150
+  k_range: [4, 9]
+  top_genes: 50
+  overlap_same_tumor_other_k: 0.7
+  overlap_other_tumor: 0.2
+  overlap_within_tumor_max: 0.2
+  assign_runner_up_ratio: 0.85
+seed: 0
