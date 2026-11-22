@@ -83,7 +83,7 @@ One patient, one lymph node (\texttt{FUD\_L1}, 835 malignant-like cells) and its
 \begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{metastasis_program_usage.png}\caption{Program usage with bootstrap intervals.}\end{figure}
 
 \section{Precancer to cancer and patient-level statistics}
-Epithelial cells were compared across normal, HPV-infected, CIN, HSIL and tumor samples (Figures below), and tumor versus adjacent normal was tested on per-sample epithelial pseudobulk profiles from the patients that have both (at most four) with a paired pyDESeq2 design (11,341 genes tested), as recommended by Squair et al.\ 2021. With so few pairs this is a first look, not a result. The strongest signals are differentiation genes lower in tumor (\emph{DAPL1}, \emph{SPINK5}, \emph{HOPX}, \emph{CXCL14}; log$_2$ fold change about $-5$ to $-7$). The composition test (scCODA) failed because the optional dependency \texttt{numpyro} is missing, so no composition result is reported yet.
+Epithelial cells were compared across normal, HPV-infected, CIN, HSIL and tumor samples (Figures below), and tumor versus adjacent normal was tested on per-sample epithelial pseudobulk profiles from the patients that have both (at most four) with a paired pyDESeq2 design (11,341 genes tested), as recommended by Squair et al.\ 2021. With so few pairs this is a first look, not a result. The strongest signals are differentiation genes lower in tumor (\emph{DAPL1}, \emph{SPINK5}, \emph{HOPX}, \emph{CXCL14}; log$_2$ fold change about $-5$ to $-7$). Cell-type composition was tested with scCODA (after installing \texttt{numpyro}) on the same tumor and adjacent samples. Epithelial cells were more abundant in tumor (inclusion probability 0.996, log$_2$ fold change about $+4.4$), while endothelial, fibroblast and smooth-muscle/pericyte cells were less abundant (inclusion probabilities 0.97--1.0); T/NK, B/plasma, myeloid and mast cells showed no credible change. Composition is relative, and tissue sampling differs between tumor and adjacent pieces, so this is suggestive only.
 
 \begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{precancer_progression_epithelium.png}\caption{Epithelial cells across conditions, per sample (ordered normal to tumor).}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{precancer_program_heatmap.png}\caption{Program scores per sample, ordered by condition.}\end{figure}
@@ -103,7 +103,7 @@ The scANVI reference was retrained without \texttt{GSE197461} (a 5$'$ dataset) a
 \item The tumor-cell caller is not validated against an independent truth (Section 5), and some tumors are barely called.
 \item Lineage and scANVI labels are partly circular for \texttt{SCP1950}; the benchmark favors scANVI.
 \item Treated cohorts (\texttt{GSE297041}, \texttt{GSE236738}) are not loaded yet; HPV reads cannot be checked because most data are processed matrices.
-\item scCODA needs \texttt{numpyro}; the Fan-score assignment is dominated by MP6.
+\item The Fan-score assignment is dominated by MP6; scCODA and pseudobulk rest on at most four patients.
 \end{itemize}
 
 \section{How to reproduce}

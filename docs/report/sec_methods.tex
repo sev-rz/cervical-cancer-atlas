@@ -15,7 +15,7 @@ Tumor-cell calling & own \texttt{numpy}/\texttt{scipy} code & Per dataset; refer
 Programs & \texttt{scikit-learn} 1.9 (NMF), \texttt{scipy} & Per tumor with $\ge$150 malignant cells: NMF $K=4$--9, top 50 genes; keep programs recurring across $K$ ($\ge$70\% overlap) and across tumors ($\ge$20\%); UPGMA on Jaccard distance $\to$ meta-programs; cells scored with \texttt{score\_genes} and assigned if the runner-up is $\le$85\% of the top & Fan et al.\ 2023, after Gavish et al.\ 2023 (Nature)\\
 Reference programs & Fan 2023 gene lists & Eight published tumor meta-programs from the authors' GitHub & Fan 2023\\
 Metastasis module & \texttt{scikit-learn} (k-NN) & Node tumor cells vs.\ paired tumor: nearest neighbours in the scANVI space (k=30), program usage with bootstrap intervals, exploratory Wilcoxon & Descriptive design because n=1 patient\\
-Statistics & \texttt{pydeseq2} 0.5, \texttt{pertpy} 1.4 (scCODA) & Pseudobulk per sample, paired design $\sim$ patient + condition; Bayesian composition model (not run: \texttt{numpyro} missing) & Squair 2021 (pseudobulk beats cell-level tests); B\"uttner 2021 (scCODA)\\
+Statistics & \texttt{pydeseq2} 0.5, \texttt{pertpy} 1.4 (scCODA) & Pseudobulk per sample, paired design $\sim$ patient + condition; Bayesian composition model & Squair 2021 (pseudobulk beats cell-level tests); B\"uttner 2021 (scCODA)\\
 Mapping & \texttt{scvi-tools} (scArches) & Reference trained without \texttt{GSE197461}; query mapped with frozen weights & Lotfollahi 2022 (scArches); HLCA\\
 \bottomrule
 \end{longtable}
