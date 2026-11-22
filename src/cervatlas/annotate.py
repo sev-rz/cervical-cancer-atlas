@@ -1,6 +1,7 @@
 """Marker-based lineage labels. Scores are computed on log-normalised expression and do not use any embedding,
 so they are an independent label for benchmarking the integration."""
 import numpy as np
+import pandas as pd
 import scanpy as sc
 import yaml
 
@@ -60,3 +61,16 @@ def map_author_label(s):
     if any(k in s for k in ("basal", "epithelial", "keratinocyte", "malignant")):
         return "epithelial"
     return "other"
+
+
+def author_lineage_labels(a, raw_dir):
+    """Authors' cell-type label (SCP1950 only; '' for all other cells). The authors' barcodes lack the '-1' suffix."""
+    from pathlib import Path
+    md = pd.read_csv(Path(raw_dir) / "SCP1950" / "metadata" / "metadata.txt", sep="\t", skiprows=[1], index_col=0,
+                     usecols=["NAME", "cell_type__ontology_label"])
+    is_scp = (a.obs["dataset"] == "SCP1950").values
+    key = (a.obs.loc[is_scp, "sample_id"].str.replace("SCP1950_", "", regex=False) + "_"
+           + a.obs.loc[is_scp, "barcode"].astype(str).str.replace(r"-1$", "", regex=True))
+    lab = np.full(a.n_obs, "", dtype=object)
+    lab[is_scp] = md["cell_type__ontology_label"].reindex(key.values).fillna("").astype(str).values
+    return lab

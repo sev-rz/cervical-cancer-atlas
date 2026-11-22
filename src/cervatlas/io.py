@@ -106,5 +106,5 @@ def _scp(root, name, row):
     bc = pd.read_csv(d / f"{name}_barcodes_mod.tsv", sep="\t", header=None)[0].values
     a = _build(X, genes[1].values, genes[0].values, [b.split("_", 2)[-1] for b in bc], row)
     md = pd.read_csv(root / "metadata" / "metadata.txt", sep="\t", skiprows=[1], index_col=0, usecols=["NAME", "cell_type__ontology_label"])
-    a.obs["author_cell_type"] = md["cell_type__ontology_label"].reindex(bc).values
+    a.obs["author_cell_type"] = md["cell_type__ontology_label"].reindex(pd.Series(bc).str.replace(r"-1$", "", regex=True)).values
     return a

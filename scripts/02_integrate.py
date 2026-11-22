@@ -2,12 +2,13 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cervatlas import load_params, project_paths
 from cervatlas.utils import safe_write_h5ad
-from cervatlas.annotate import load_markers, score_lineages
+from cervatlas.annotate import author_lineage_labels, load_markers, map_author_label, score_lineages
 from cervatlas.integrate import merge_samples, select_hvg, train_scanvi, train_scvi
 
 params = load_params()
@@ -18,6 +19,19 @@ print(len(files), "QC'd samples", flush=True)
 a = merge_samples(files)
 print("merged", a.shape, "genes in all samples", flush=True)
 score_lineages(a, load_markers())
+# SCP1950 is single-nucleus data: marker genes label it poorly, so its cells use the authors' own cell types
+a.obs["coarse_label_marker"] = a.obs["coarse_label"].values
+auth = author_lineage_labels(a, P["raw"])
+a.obs["author_cell_type"] = auth
+al = np.array([map_author_label(x) if x else "" for x in auth], dtype=object)
+use = np.isin(al, ["B_plasma", "T_NK", "endothelial", "epithelial", "fibroblast", "myeloid", "smooth_muscle_pericyte", "mast"])
+mk_agree = float((a.obs["coarse_label_marker"].values[use] == al[use]).mean())
+print(f"SCP1950: marker labels agree with the authors' labels on {mk_agree:.3f} of {int(use.sum())} cells; authors' labels used for these cells", flush=True)
+pd.DataFrame({"cells_compared": [int(use.sum())], "marker_vs_author_agreement": [mk_agree]}).to_csv(P["results"] / "tables" / "marker_vs_author_scp1950.tsv", sep="\t", index=False)
+lab = a.obs["coarse_label"].astype(object).values
+lab[use] = al[use]
+a.obs["coarse_label"] = lab
+a.obs["label_source"] = np.where(use, "author", "marker")
 print(a.obs["coarse_label"].value_counts().to_dict(), flush=True)
 select_hvg(a, icfg["n_hvg"], icfg["hvg_flavor"], icfg["batch_key"])
 hv = a[:, a.var["highly_variable"]].copy()

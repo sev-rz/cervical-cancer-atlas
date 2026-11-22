@@ -1,9 +1,14 @@
-"""Tumour-cell calling from inferred copy-number burden (infercnvpy), calibrated on normal epithelium."""
+"""Tumour-cell calling from inferred copy-number burden, calibrated on normal epithelium.
+The inferCNV idea (Patel 2014, Tirosh 2016) is implemented directly: infercnvpy 0.6.1 crashes with pandas 3 / pyarrow."""
 import urllib.request
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import scanpy as sc
+from scipy.ndimage import uniform_filter1d
+from sklearn.decomposition import PCA
+from sklearn.neighbors import NearestNeighbors
 
 GTF_URL = "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/gencode.v44.basic.annotation.gtf.gz"
 
@@ -16,10 +21,37 @@ def ensure_gtf(dest):
     return dest
 
 
-def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, step=10, max_ref=8000, n_jobs=12, seed=0):
-    """Per-dataset inferCNV: reference = non-epithelial cells of the same dataset. Returns a Series of per-cell burden
-    (mean |inferred CNV|) and its kNN-smoothed version for the epithelial cells."""
-    import infercnvpy as cnv
+def gene_positions(gtf):
+    """Gene symbol -> chromosome/start/end from a GENCODE GTF (gene records on the main chromosomes)."""
+    cols = ["chromosome", "source", "feature", "start", "end", "score", "strand", "frame", "attributes"]
+    df = pd.read_csv(gtf, sep="\t", comment="#", header=None, names=cols, usecols=["chromosome", "feature", "start", "end", "attributes"])
+    df = df[(df["feature"] == "gene") & df["chromosome"].str.match(r"^chr([0-9]+|X|Y)$")].copy()
+    df["gene_name"] = df["attributes"].str.extract(r'gene_name "([^"]+)"')[0]
+    return df.dropna(subset=["gene_name"]).drop_duplicates("gene_name").set_index("gene_name")[["chromosome", "start", "end"]]
+
+
+def _chrom_key(c):
+    c = c.replace("chr", "")
+    return 100 + ord(c) if c in ("X", "Y") else int(c)
+
+
+def infer_cnv(X, chrom, ref_mask, window=250, clip=3.0, dyn=1.5):
+    """X: cells x genes (log-normalised, dense), genes already ordered by genomic position; chrom: chromosome per gene.
+    Returns the denoised copy-number-like signal (cells x genes)."""
+    R = np.clip(X - X[ref_mask].mean(0, keepdims=True), -clip, clip)
+    S = np.empty_like(R)
+    for c in pd.unique(chrom):
+        idx = np.flatnonzero(chrom == c)
+        S[:, idx] = uniform_filter1d(R[:, idx], size=min(window, len(idx)), axis=1, mode="nearest")
+    S -= np.median(S, axis=1, keepdims=True)
+    S -= S[ref_mask].mean(0, keepdims=True)
+    S[np.abs(S) < dyn * S[ref_mask].std()] = 0
+    return S
+
+
+def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_ref=8000, seed=0, k=15, **_):
+    """Per-dataset copy-number burden of epithelial cells. Reference = non-epithelial cells of the same dataset.
+    Returns (cell names, burden = mean |signal|, kNN-smoothed burden) for the epithelial cells."""
     rng = np.random.default_rng(seed)
     epi = np.flatnonzero((a_ds.obs[lineage_key] == "epithelial").values)
     ref = np.flatnonzero(a_ds.obs[lineage_key].isin(ref_lineages).values)
@@ -29,13 +61,22 @@ def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, step=
     b = a_ds[np.concatenate([epi, ref])].copy()
     sc.pp.normalize_total(b, target_sum=1e4)
     sc.pp.log1p(b)
-    cnv.io.genomic_position_from_gtf(str(gtf), b)
-    b = b[:, b.var["chromosome"].notna()].copy()
-    cnv.tl.infercnv(b, reference_key=lineage_key, reference_cat=list(ref_lineages), window_size=window, step=step, n_jobs=n_jobs)
-    cnv.tl.pca(b)
-    cnv.pp.neighbors(b)
-    burden = np.asarray(np.abs(b.obsm["X_cnv"]).mean(axis=1)).ravel()
-    W = b.obsp["connectivities"]
-    smooth = np.asarray(W @ burden).ravel() / np.maximum(np.asarray(W.sum(1)).ravel(), 1e-9)
-    is_epi = (b.obs[lineage_key] == "epithelial").values
-    return b.obs_names[is_epi], burden[is_epi], smooth[is_epi]
+    pos = gene_positions(gtf)
+    b = b[:, b.var_names.isin(pos.index)].copy()
+    sc.pp.filter_genes(b, min_cells=max(20, int(0.01 * b.n_obs)))
+    p = pos.loc[b.var_names]
+    order = np.lexsort((p["start"].values, np.array([_chrom_key(c) for c in p["chromosome"]])))
+    b = b[:, order].copy()
+    chrom = p["chromosome"].values[order]
+    chrom = chrom[~np.isin(chrom, ["chrX", "chrY"])] if False else chrom
+    keep = ~np.isin(chrom, ["chrX", "chrY"])
+    b, chrom = b[:, keep].copy(), chrom[keep]
+    X = b.X.toarray().astype(np.float32) if hasattr(b.X, "toarray") else np.asarray(b.X, dtype=np.float32)
+    ref_mask = np.zeros(b.n_obs, bool)
+    ref_mask[len(epi):] = True
+    S = infer_cnv(X, chrom, ref_mask, window=window)
+    burden = np.abs(S).mean(1)
+    Z = PCA(n_components=30, svd_solver="randomized", random_state=seed).fit_transform(S)
+    nn = NearestNeighbors(n_neighbors=k).fit(Z).kneighbors(Z, return_distance=False)
+    smooth = burden[nn].mean(1)
+    return b.obs_names[:len(epi)], burden[:len(epi)], smooth[:len(epi)]
