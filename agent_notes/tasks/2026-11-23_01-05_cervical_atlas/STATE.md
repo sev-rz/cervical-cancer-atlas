@@ -1,6 +1,6 @@
 # STATE: 2026-11-23_01-05_cervical_atlas
 
-Status: running. M1 done (44 samples loaded+QC on Lustre). M2 integration (GPU) next.
+Status: M1-M3 done. All steps 00-07 ran; report compiled on the cluster (report/atlas_report.pdf, 17 pages). Remaining: scCODA (needs numpyro), GSE297041/GSE236738 loading, independent validation of tumor calls.
 
 ## Key docs
 - agent_notes/tasks/2026-11-23_01-05_cervical_atlas/PLAN.md
@@ -42,3 +42,13 @@ Status: running. M1 done (44 samples loaded+QC on Lustre). M2 integration (GPU) 
 
 ## Skill adaptation
 autoresearch skill installed to ~/.claude/skills/autoresearch (passive files only). No hooks, no mars_* agents, no Telegram, settings.json untouched.
+
+## M3 results (2026-11-23)
+- SCP1950 uses authors' labels for scANVI (marker agreement 0.325). scIB: scANVI 0.584, Harmony 0.570, scVI 0.565, Scanorama 0.478, PCA 0.472.
+- infercnvpy crashed (pandas 3); own numpy inferCNV. Threshold 0.0194; SCP1950 validation AUC 0.42 (fails; only 165 author-malignant cells).
+- Mapping test GSE197461: 96.6% lineage accuracy (marker labels).
+- Outputs on Lustre: data/processed/atlas_final.h5ad, results/{tables,figures}, report/atlas_report.pdf.
+
+## Assumptions (made off-hours)
+- Fan MP6 dominance and weak SCP1950 validation are reported as limitations, not tuned away.
+- scCODA skipped (numpyro not installed) rather than rebuilding the environment overnight.

@@ -42,7 +42,7 @@ scANVI & 0.461 & 0.666 & \textbf{0.584}\\\bottomrule\end{tabular}
 
 \textbf{Caveats.} (i) scANVI was trained on the same marker-based lineage labels that the biology metrics use, which favors it; the margin over Harmony (0.584 versus 0.570) should not be over-read. (ii) For \texttt{SCP1950} (nuclei data) marker labels agreed with the authors' labels in only 32.5\% of 70,995 cells, so for those cells the authors' labels were used for training (\texttt{label\_source} column; marker labels from the first run are kept). An earlier run with marker labels only is stored as \texttt{v1} on the cluster and gave scANVI 0.593.
 
-\begin{figure}[H]\centering\includegraphics[width=\textwidth]{scib_results.pdf}\caption{scIB benchmark.}\label{fig:scib}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.7\textwidth]{scib_bar.png}\caption{scIB benchmark.}\label{fig:scib}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_before_pca.png}\caption{UMAP before integration, colored by dataset and lineage.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_after_scanvi.png}\caption{UMAP of the scANVI latent space.}\end{figure}
 
@@ -90,7 +90,8 @@ Epithelial cells were compared across normal, HPV-infected, CIN, HSIL and tumor 
 \begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{pseudobulk_volcano_epithelium.png}\caption{Pseudobulk tumor versus adjacent normal.}\end{figure}
 
 \section{Mapping a new sample}
-The scANVI reference was retrained without \texttt{GSE197461} (a 5$'$ dataset) and that dataset was mapped with scArches. \input{mapping_result.tex}
+The scANVI reference was retrained without \texttt{GSE197461} (a 5$'$ dataset) and that dataset was mapped with scArches. The mapped cells received the correct lineage in \textbf{96.6\%} of 26,846 cells (known-label cells only). Per lineage: T/NK 99.1\%, epithelial 98.9\%, fibroblast 97.9\%, myeloid 96.1\%, B/plasma 91.2\%, mast 85.3\%, endothelial 83.2\%, smooth-muscle/pericyte 77.5\%. \textbf{Caveat:} the ``true'' labels are the marker-based labels that scANVI itself was trained on in the other datasets, so this shows that mapping reproduces marker lineages in an unseen 5$'$ dataset; it does not test finer cell types or tumor programs.
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{umap_mapping_test_GSE197461.png}\caption{Held-out dataset \texttt{GSE197461} mapped onto the reference.}\end{figure}
 
 \input{sec_methods.tex}
 \input{sec_simple.tex}

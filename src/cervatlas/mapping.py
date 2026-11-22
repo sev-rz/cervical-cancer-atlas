@@ -18,6 +18,7 @@ def accuracy_table(true, pred):
     """Per-lineage and overall accuracy of predicted labels against marker-based labels (unknown cells excluded)."""
     d = pd.DataFrame({"true": np.asarray(true), "pred": np.asarray(pred)})
     d = d[d["true"] != "unknown"]
-    per = d.groupby("true").apply(lambda x: pd.Series({"cells": len(x), "accuracy": (x["true"] == x["pred"]).mean()}))
-    per.loc["ALL"] = [len(d), (d["true"] == d["pred"]).mean()]
+    d["ok"] = (d["true"] == d["pred"]).astype(float)
+    per = d.groupby("true").agg(cells=("ok", "size"), accuracy=("ok", "mean"))
+    per.loc["ALL"] = [len(d), d["ok"].mean()]
     return per

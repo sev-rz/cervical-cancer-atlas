@@ -28,7 +28,7 @@ use = np.isin(al, ["B_plasma", "T_NK", "endothelial", "epithelial", "fibroblast"
 mk_agree = float((a.obs["coarse_label_marker"].values[use] == al[use]).mean())
 print(f"SCP1950: marker labels agree with the authors' labels on {mk_agree:.3f} of {int(use.sum())} cells; authors' labels used for these cells", flush=True)
 pd.DataFrame({"cells_compared": [int(use.sum())], "marker_vs_author_agreement": [mk_agree]}).to_csv(P["results"] / "tables" / "marker_vs_author_scp1950.tsv", sep="\t", index=False)
-lab = a.obs["coarse_label"].astype(object).values
+lab = np.array(a.obs["coarse_label"].astype(object).values, dtype=object, copy=True)
 lab[use] = al[use]
 a.obs["coarse_label"] = lab
 a.obs["label_source"] = np.where(use, "author", "marker")
