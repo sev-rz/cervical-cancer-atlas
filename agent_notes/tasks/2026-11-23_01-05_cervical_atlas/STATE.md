@@ -17,7 +17,8 @@ Status: running. M1 done (44 samples loaded+QC on Lustre). M2 integration (GPU) 
 - M1 (done): package src/cervatlas, metadata/samples.tsv (48 rows, 44 included; GSE171894 excluded: normalized values only), QC for 44 samples.
   Fixes made: AD1-3 read from authors csv; PRJCA008573 CIN tables store cells in rows (orientation auto-detect); retry for Lustre EFAULT.
   Findings: SCP1950 median mito ~0.1% (consistent with nuclei); PRJCA008573 NC3 median mito 0.
-- M2 (next): scripts/02_integrate.py (GPU), 03_embed_benchmark.py (CPU).
+- M2 (running): scVI+scANVI trained (60+25 epochs, ~5.6 s/epoch on RTX 5000 Ada), models saved. First run crashed writing h5ad to Lustre (EFAULT "Bad address"): added safe_write_h5ad retries and model reuse; rerun job 315890.
+- Code written, not yet run: 03 benchmark/UMAP, 04 annotation + inferCNV, 05 programs, 06 metastasis/precancer/stats, 07 mapping test, workflow/Snakefile.
 
 ## Running jobs
 - Slurm 315806 (gpu partition): downloading GSE297041 (3.3 GB .rds) and GSE236738 (RAW.tar).

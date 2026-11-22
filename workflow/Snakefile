@@ -1,4 +1,47 @@
-configfile: "config/params.yaml"
-# Skeleton: add rules download -> qc -> harmonize -> integrate -> annotate.
+# Whole pipeline in one place. Run on the cluster with the cervical-atlas environment.
+# Stages that need a GPU: integrate, mapping_test. `snakemake --cores 12 -s workflow/Snakefile`
+import os
+PROJ = "/l/users/sevinch.zoda/schub/projects/cervical-atlas"
+PROC, INT, RES = f"{PROJ}/data/processed", f"{PROJ}/data/interim", f"{PROJ}/results"
+
 rule all:
-    input: []
+    input: f"{RES}/tables/mapping_test_GSE197461.tsv", f"{RES}/tables/pseudobulk_epithelium_tumor_vs_adjacent.tsv"
+
+rule sample_table:
+    output: "metadata/samples.tsv"
+    shell: "python scripts/00_build_sample_table.py"
+
+rule qc:
+    input: "metadata/samples.tsv"
+    output: f"{RES}/tables/qc_summary.tsv"
+    shell: "python scripts/01_load_qc.py 10"
+
+rule integrate:                               # GPU
+    input: f"{RES}/tables/qc_summary.tsv"
+    output: f"{PROC}/atlas_integrated.h5ad"
+    shell: "python scripts/02_integrate.py"
+
+rule embed_benchmark:
+    input: f"{PROC}/atlas_integrated.h5ad"
+    output: f"{RES}/tables/scib_results.tsv"
+    shell: "python scripts/03_embed_benchmark.py"
+
+rule annotate_malignant:
+    input: f"{RES}/tables/scib_results.tsv"
+    output: f"{PROC}/atlas_annotated.h5ad"
+    shell: "python scripts/04_annotate_malignant.py"
+
+rule programs:
+    input: f"{PROC}/atlas_annotated.h5ad"
+    output: f"{PROC}/atlas_final.h5ad"
+    shell: "python scripts/05_programs.py"
+
+rule metastasis_precancer:
+    input: f"{PROC}/atlas_final.h5ad"
+    output: f"{RES}/tables/pseudobulk_epithelium_tumor_vs_adjacent.tsv"
+    shell: "python scripts/06_metastasis_precancer.py"
+
+rule mapping_test:                            # GPU
+    input: f"{PROC}/atlas_integrated.h5ad"
+    output: f"{RES}/tables/mapping_test_GSE197461.tsv"
+    shell: "python scripts/07_mapping_test.py GSE197461"

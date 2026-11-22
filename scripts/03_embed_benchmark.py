@@ -7,6 +7,7 @@ import scanpy as sc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cervatlas import load_params, project_paths
+from cervatlas.utils import safe_write_h5ad
 from cervatlas.benchmark import baseline_embeddings, run_scib, subsample
 from cervatlas.plots import umap_panel
 
@@ -44,5 +45,5 @@ sc.pp.neighbors(a, use_rep="X_scANVI", n_neighbors=15)
 sc.tl.umap(a, random_state=0)
 sc.tl.leiden(a, resolution=params["annotation"]["leiden_resolution"], random_state=0, flavor="igraph", n_iterations=2, directed=False)
 umap_panel(a, [bk, "condition", "coarse_label", "scanvi_pred"], fig_dir / "umap_atlas_overview.png", ncols=2, point=0.3)
-a.write_h5ad(P["processed"] / "atlas_integrated.h5ad")
+safe_write_h5ad(a, P["processed"] / "atlas_integrated.h5ad")
 print("done", a.shape, a.obs["leiden"].nunique(), "clusters", flush=True)

@@ -32,3 +32,31 @@ def score_lineages(a, markers, min_score=0.1, min_margin=0.05):
     ok = (srt[:, -1] >= min_score) & ((srt[:, -1] - srt[:, -2]) >= min_margin)
     a.obs["coarse_label"] = np.where(ok, np.array(names)[top], "unknown")
     return a
+
+
+def cluster_lineage(a, cluster_key="leiden", label_key="coarse_label"):
+    """Assign every cluster the majority marker-based lineage (ignoring 'unknown'); returns obs['lineage']."""
+    known = a.obs[a.obs[label_key] != "unknown"]
+    maj = known.groupby(cluster_key, observed=True)[label_key].agg(lambda s: s.value_counts().idxmax())
+    a.obs["lineage"] = a.obs[cluster_key].map(maj).astype(str).values
+    return maj
+
+
+def map_author_label(s):
+    """Map SCP1950 author cell-type ontology labels to our lineages."""
+    s = str(s).lower()
+    if "myofibroblast" in s or "pericyte" in s or "smooth" in s:
+        return "smooth_muscle_pericyte"
+    if "t cell" in s or "natural killer" in s:
+        return "T_NK"
+    if "b cell" in s or "plasma" in s:
+        return "B_plasma"
+    if any(k in s for k in ("macrophage", "myeloid", "monocyte", "dendritic", "granulocyte")):
+        return "myeloid"
+    if "endothelial" in s:
+        return "endothelial"
+    if "mesenchymal" in s or "fibroblast" in s:
+        return "fibroblast"
+    if any(k in s for k in ("basal", "epithelial", "keratinocyte", "malignant")):
+        return "epithelial"
+    return "other"
