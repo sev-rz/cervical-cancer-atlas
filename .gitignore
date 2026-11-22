@@ -50,3 +50,10 @@ docs/literature/notes/*.html
 docs/literature/access/*.html
 docs/literature/figures/
 docs/literature/screenshots/crop/
+
+# autoresearch skill
+trash/*
+!trash/.gitkeep
+.claude/
+agent_notes/**/vis/
+agent_notes/**/artifacts/

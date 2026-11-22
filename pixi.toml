@@ -23,6 +23,25 @@ requests = "*"
 
 [feature.integration.dependencies]
 scvi-tools = "*"
+scikit-misc = "*"
+scikit-learn = "*"
+leidenalg = "*"
+python-igraph = "*"
+pyarrow = "*"
+
+# Packages installed from PyPI (same set as the cluster environment)
+[feature.integration.pypi-dependencies]
+scib-metrics = "*"
+harmonypy = "*"
+scanorama = "*"
+scrublet = "*"
+bbknn = "*"
+celltypist = "*"
+decoupler = "*"
+pydeseq2 = "*"
+pertpy = "*"      # scCODA for composition tests
+infercnvpy = "*"
+cnmf = "*"
 
 [environments]
 default = []
