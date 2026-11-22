@@ -1,6 +1,6 @@
 # STATE: 2026-11-23_01-05_cervical_atlas
 
-Status: M1-M3 done. All steps 00-07 ran; report compiled on the cluster (report/atlas_report.pdf, 17 pages). Remaining: scCODA (needs numpyro), GSE297041/GSE236738 loading, independent validation of tumor calls.
+Status: M1-M3 done. All steps 00-07 ran; report compiled on the cluster (report/atlas_report.pdf, 16 pages). Remaining: scCODA (needs numpyro), GSE297041/GSE236738 loading, independent validation of tumor calls.
 
 ## Key docs
 - agent_notes/tasks/2026-11-23_01-05_cervical_atlas/PLAN.md
