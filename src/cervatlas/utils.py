@@ -1,3 +1,7 @@
+import os
+import shutil
+import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -14,15 +18,26 @@ def project_paths(params):
     return {k: root / v for k, v in params["paths"].items() if k != "project"} | {"root": root}
 
 
-def safe_write_h5ad(a, path, tries=6, wait=20):
-    """write_h5ad with retries: large writes to Lustre can fail transiently with 'Bad address' (EFAULT)."""
+def _local_tmp():
+    base = os.environ.get("TMPDIR")
+    return base if base and os.path.isdir(base) else "/tmp"
+
+
+def safe_write_h5ad(a, path, tries=6, wait=15):
+    """Write an AnnData file reliably on Lustre, where big direct writes can fail transiently ('Bad address').
+    The file is written to node-local disk first, copied next to the target with retries, and only then moved over
+    the old file, so an existing file is never lost to a failed write."""
     path = Path(path)
+    tmp = Path(tempfile.mkdtemp(prefix="h5ad_", dir=_local_tmp()))
+    local = tmp / path.name
+    a.write_h5ad(local)
+    staged = path.with_name(path.name + ".tmp")
     for i in range(tries):
-        try:
-            a.write_h5ad(path)
+        if subprocess.run(["cp", str(local), str(staged)]).returncode == 0 and staged.stat().st_size == local.stat().st_size:
+            os.replace(staged, path)
+            shutil.rmtree(tmp, ignore_errors=True)
             return
-        except OSError as e:
-            print(f"write failed (try {i + 1}): {str(e)[:100]}", flush=True)
-            path.unlink(missing_ok=True)
-            time.sleep(wait)
-    raise RuntimeError(f"could not write {path}")
+        print(f"copy to Lustre failed (try {i + 1})", flush=True)
+        staged.unlink(missing_ok=True)
+        time.sleep(wait)
+    raise RuntimeError(f"could not write {path}; finished file kept at {local}")

@@ -20,6 +20,12 @@ Status: running. M1 done (44 samples loaded+QC on Lustre). M2 integration (GPU) 
 - M2 (running): scVI+scANVI trained (60+25 epochs, ~5.6 s/epoch on RTX 5000 Ada), models saved. First run crashed writing h5ad to Lustre (EFAULT "Bad address"): added safe_write_h5ad retries and model reuse; rerun job 315890.
 - Code written, not yet run: 03 benchmark/UMAP, 04 annotation + inferCNV, 05 programs, 06 metastasis/precancer/stats, 07 mapping test, workflow/Snakefile.
 
+## Results so far
+- QC: 44 samples, 411,421 cells raw -> 352,375 after QC; 11,352 genes shared by all samples.
+- Integration (batch = dataset, 2000 HVG): scIB total scores PCA 0.499, Harmony 0.581, Scanorama 0.482, scVI 0.577, scANVI 0.593 (best bio conservation 0.682; Harmony best batch removal 0.486). Caveat: scANVI trained on the same marker labels used for scoring.
+- Lustre: large direct h5ad writes fail with EFAULT; safe_write_h5ad now writes to node-local disk, copies, then replaces. A failed write deleted atlas_integrated.h5ad once; regenerating (job 315961 = steps 02+03).
+- Cluster has pdflatex; report is compiled there (figures live on Lustre).
+
 ## Running jobs
 - Slurm 315806 (gpu partition): downloading GSE297041 (3.3 GB .rds) and GSE236738 (RAW.tar).
 

@@ -20,6 +20,8 @@ HOLD = sys.argv[1] if len(sys.argv) > 1 else "GSE197461"
 a = sc.read_h5ad(P["processed"] / "atlas_integrated.h5ad")
 ref = a[a.obs["dataset"] != HOLD].copy()
 qry = a[a.obs["dataset"] == HOLD].copy()
+ref.layers["counts"] = ref.X.copy()
+qry.layers["counts"] = qry.X.copy()
 print("reference", ref.shape, "query", qry.shape, flush=True)
 select_hvg(ref, icfg["n_hvg"], icfg["hvg_flavor"], icfg["batch_key"])
 hv = ref[:, ref.var["highly_variable"]].copy()

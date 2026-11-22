@@ -20,11 +20,16 @@ def baseline_embeddings(sub, batch_key):
     sc.pp.scale(hv, max_value=10)
     sc.tl.pca(hv, n_comps=50, random_state=0)
     sub.obsm["X_pca"] = hv.obsm["X_pca"]
-    sc.external.pp.harmony_integrate(sub, key=batch_key, basis="X_pca", adjusted_basis="X_harmony")
-    order = np.argsort(sub.obs[batch_key].astype(str).values, kind="stable")
-    tmp = sub[order].copy()
-    sc.external.pp.scanorama_integrate(tmp, key=batch_key, basis="X_pca", adjusted_basis="X_scanorama")
-    sub.obsm["X_scanorama"] = tmp.obsm["X_scanorama"][np.argsort(order)]
+    import harmonypy as hp
+    Z = np.asarray(hp.run_harmony(sub.obsm["X_pca"], sub.obs, [batch_key], random_state=0).Z_corr)
+    sub.obsm["X_harmony"] = Z if Z.shape[0] == sub.n_obs else Z.T
+    try:
+        order = np.argsort(sub.obs[batch_key].astype(str).values, kind="stable")
+        tmp = sub[order].copy()
+        sc.external.pp.scanorama_integrate(tmp, key=batch_key, basis="X_pca", adjusted_basis="X_scanorama")
+        sub.obsm["X_scanorama"] = tmp.obsm["X_scanorama"][np.argsort(order)]
+    except Exception as e:                      # keep the benchmark going without this baseline
+        print("Scanorama failed, skipped:", type(e).__name__, str(e)[:150], flush=True)
     return sub
 
 

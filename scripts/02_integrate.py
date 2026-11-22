@@ -34,5 +34,6 @@ a.obsm["X_scVI"] = vae.get_latent_representation()
 a.obsm["X_scANVI"] = sca.get_latent_representation()
 a.obs["scanvi_pred"] = sca.predict()
 P["processed"].mkdir(parents=True, exist_ok=True)
+del a.layers["counts"]          # X holds the same raw counts; halves the file size
 safe_write_h5ad(a, P["processed"] / "atlas_integrated.h5ad")
 print("done", a.shape, flush=True)
