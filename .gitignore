@@ -30,3 +30,23 @@ Thumbs.db
 # Saved container images
 containers/*.tar.gz
 containers/*.sif
+
+# Literature review: copyrighted PDFs, publisher XML, supplements and extracted figures stay local
+docs/literature/pdfs/
+docs/literature/xml/
+docs/literature/supp/
+docs/literature/figures/
+docs/literature/latex/*.pdf
+docs/literature/latex/*.aux
+docs/literature/latex/*.log
+
+# Extracted full texts and portal pages (copyrighted text / contact details): keep local
+docs/literature/xml2/
+docs/literature/pdfs2/
+docs/literature/notes/*.txt
+docs/literature/notes/*.pdftxt
+docs/literature/notes/*.html
+!docs/literature/notes/sdrf_*.txt
+docs/literature/access/*.html
+docs/literature/figures/
+docs/literature/screenshots/crop/

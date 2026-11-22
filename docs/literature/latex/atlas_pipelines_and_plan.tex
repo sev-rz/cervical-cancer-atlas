@@ -1,0 +1,207 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,xcolor,enumitem,float,caption,tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\acc}[1]{\texttt{#1}}
+\newcommand{\flag}[1]{\textcolor{red!70!black}{\textbf{#1}}}
+\newcommand{\good}[1]{\textcolor{green!40!black}{\textbf{#1}}}
+\captionsetup{font=small,labelfont=bf}
+\sloppy
+\title{\textbf{How cervical-cancer single-cell atlases are built}\\[2pt]\large Pipelines of the papers and datasets we use, and the plan for the metastasis atlas}
+\author{Zhao lab -- cervical-cancer-atlas project}
+\date{22 November 2026 (draft v2)}
+\begin{document}\maketitle
+
+\section*{How to read this document}
+\begin{itemize}
+\item \textbf{Section 1} explains, in plain language, the steps every atlas goes through.
+\item \textbf{Sections 2--3} show what each cervical paper actually did at each step, and what they have in common.
+\item \textbf{Section 4} lists what to copy and what to avoid.
+\item \textbf{Section 5} shows what is already downloaded.
+\item \textbf{Sections 6--7} are the detailed plan for your professor's first request: \textbf{the metastasis atlas}, with the packages and how to review each step.
+\end{itemize}
+\textbf{Honesty note.} I read some papers in full and only skimmed the methods of others. The ``depth'' column in Section 2 says which. Fan 2023 and Gavish 2023 were read through your NYU library access; Li 2023 (Wiley) is still unread.
+
+\section{The recipe every atlas follows}
+\begin{center}
+\begin{tikzpicture}[node distance=0.35cm,>=Stealth,
+ box/.style={draw,rounded corners,align=center,minimum width=2.6cm,minimum height=0.85cm,fill=blue!6,font=\small}]
+\node[box](a){1. Collect data\\+ sample table};
+\node[box,right=of a](b){2. QC each\\dataset alone};
+\node[box,right=of b](c){3. One gene space,\\merge};
+\node[box,right=of c](d){4. Integrate\\(batch = dataset)};
+\node[box,below=0.5cm of a](e){5. Annotate\\(lineage $\to$ subtype)};
+\node[box,right=of e](f){6. Find cancer cells\\and programs};
+\node[box,right=of f](g){7. Compare\\conditions};
+\node[box,right=of g](h){8. Map new\\patients};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](d.south)--++(0,-0.25)-|(e.north);
+\draw[->](e)--(f);\draw[->](f)--(g);\draw[->](g)--(h);
+\end{tikzpicture}
+\end{center}
+
+\begin{longtable}{@{}p{2.9cm}p{5.6cm}p{7.4cm}@{}}
+\toprule\textbf{Step} & \textbf{What it means} & \textbf{What the big atlas papers do}\\\midrule\endhead
+1. Collect + sample table & Gather datasets; one row per sample with patient, tissue, stage, chemistry, etc. & The Human Lung Cell Atlas (HLCA) harmonized metadata across 14 datasets: 584,444 cells from 107 people in the core, later extended to 2.4 million cells from 486 people (Sikkema 2023).\\
+2. QC & Remove dead cells, empty droplets, doublets, ambient RNA, per dataset with the same rules. & Same thresholds for all datasets; doublet tools (DoubletFinder, scDblFinder, Scrublet).\\
+3. Common gene space & Same gene IDs and genome build; keep raw counts. & HLCA kept uncorrected counts for gene-level tests and used corrected embeddings only for clustering.\\
+4. Integrate & Remove technical differences between datasets but keep biology; test several methods first. & Benchmark (scIB, Luecken 2022): scANVI, scVI, Scanorama and scGen do best; choosing 2,000 highly variable genes per batch helps; scaling the data pushes methods to over-remove batch effects. HLCA picked scANVI after benchmarking and weighted batch removal 0.4 vs biology conservation 0.6.\\
+5. Annotate & Name cell types, broad first, then finer, with marker evidence. & HLCA: five hierarchical levels (epithelial/immune/endothelial/stromal $\to$ finer types).\\
+6. Cancer cells and programs & Mark malignant cells (copy-number inference); find gene programs inside tumor cells that repeat across patients. & Consensus NMF (cNMF; Kotliar 2019) finds gene programs and their activity in each cell; pan-cancer work groups them into shared ``meta-programs''.\\
+7. Compare conditions & Test differences between stages or tissues. & Cell-type proportions per sample with compositional models (scCODA); gene differences on \textbf{per-patient pseudobulk} (Squair 2021 showed cell-level tests give false positives).\\
+8. Map new patients & Place a new sample onto the saved atlas. & scArches (Lotfollahi 2022) adds a small adapter to the saved model so new data can be mapped \emph{without sharing the raw atlas data}. HLCA used it to grow from 14 to 49 datasets.\\
+\bottomrule\end{longtable}
+
+\section{Pipeline of each cervical paper and dataset}
+\textbf{Depth:} \good{full} = methods read in full; \textbf{methods} = methods and data statement read; \textbf{skim} = only parts read.
+\small
+\begin{longtable}{@{}p{2.5cm}p{1.1cm}p{12.2cm}@{}}
+\toprule\textbf{Paper / data} & \textbf{Depth} & \textbf{What they did (data, QC, integration, annotation, cancer cells, statistics)}\\\midrule\endhead
+Liu \textit{Sci Adv} 2023\newline \acc{PRJCA008573} & methods & 13 samples (3 normal ectocervix, 2 CIN, 3 early, 5 advanced tumors), 76,911 cells; 10x 3$'$ v3; Cell Ranger v4 (GRCh38), Seurat 3; one sample per patient; functional follow-up of CAF--NRG1/ERBB3.\\
+Li \& Hua \textit{Front Immunol} 2022a\newline \acc{E-MTAB-12305} & \good{full} & 10 samples, 59,913 cells, fresh tissue; Seurat 3.0.1; cells with $<$200 UMIs or high mito removed; UMI count and mito \% regressed out; 2,000 variable genes; Louvain clusters shown on t-SNE; module scores (AddModuleScore) for functional states; TCGA survival checks. \flag{No batch correction described.} One metastatic lymph node.\\
+Li et al.\ \textit{Front Immunol} 2022b\newline (PMC9780385) & \good{full} & 51,507 cells from 3 tumors, 1 positive and 1 negative node (4 patients); same Seurat pipeline; DE of node vs primary; IHC/IF validation; data cited as \acc{E-MTAB-12305} (negative node not found there).\\
+Li \textit{Commun Biol} 2022\newline \acc{E-MTAB-11948} & methods & 3 tumors + 3 adjacent normals; Cell Ranger; Scrublet; inferCNV to separate tumor cells; bulk-based molecular stratification.\\
+Li \textit{J Med Virol} 2023\newline \acc{S-BSST1035} & \flag{not read} & 3 squamous + 3 adenocarcinoma, 61,723 cells (from the portal page). Paper is paywalled.\\
+Li \textit{J Med Virol} 2023 (HPV)\newline \acc{GSE168652} & skim & One patient, tumor + adjacent normal; HPV transcripts quantified; epithelial differentiation heterogeneity.\\
+Qiu et al.\newline \acc{GSE197461} & \flag{not read} & 8 tumors (3 HPV$^+$ squamous, 5 adenocarcinoma) with TCR-seq and organoids (from GEO header).\\
+Cao \textit{EMBO J} 2023\newline \acc{HRA001742} & \good{full} & 6 patients, 11 samples, \textbf{unsorted}, 10x 5$'$ v1.1; DoubletFinder (6\% expected); doublet clusters removed via module scores; \textbf{CCA batch correction} (MAESTRO, Seurat 2.3.4, 3,000 features, 30 dims, resolution 1); scCODA + ALDEx2 for composition; TRUST4 for TCR/BCR; HPV reads counted; TCGA for prognosis.\\
+Wang \textit{J Cancer} 2025\newline \acc{HRA001742}+\acc{HRA007492} & methods & 11 primary tumors (FIGO IB--IVB); Cell Ranger 7.0.1, Seurat 4.2.1; remove cells with $<$1,000 UMIs, $<$500 genes or $>$25\% mito; 20 PCs; CCA batch correction; clusters with $>$2 lineage markers removed as doublets; inferCNVpy with fibroblasts as reference; CellChat; spatial data mapped with CytoSPACE; subset enrichment by odds ratios (OR $>$1.5).\\
+Lei \textit{J Med Virol} 2026\newline \acc{PRJCA059199} & \good{full} & 13 scRNA samples (9 tumor core/edge, \textbf{FACS-sorted CD45$^+$CD3$^+$ T cells}, 5$'$ + TCR, hashtag-demultiplexed; 4 normals, 3$'$ v3); QC 600--6,000 genes, $\le$20,000 UMIs, $<$10\% mito; Seurat 4.0.6 anchor integration (SCT as sensitivity check); pySCENIC; Monocle2; STARTRAC; \good{patient-level pseudobulk and paired tests} for core vs edge.\\
+Chen \textit{WJSO} 2025\newline \acc{GSE197461}+\acc{S-BSST1035} & methods & 4 early- vs 4 late-onset (age 50), 47,966 cells; Seurat 4; keep 200--5,000 genes, hemoglobin $<$3\%, mito $<$20\%; 2,000 variable genes; \textbf{Harmony}; 25 PCs; 8 lineages by markers; inferCNV.\\
+Guo 2023 / Xia \textit{npj Precis Oncol} 2025\newline \acc{GSE208653} & methods (Xia) & 9 samples: 2 normal, 2 HPV-infected normal, 2 HSIL, 3 cancer (+ spatial \acc{GSE208654}); Seurat 4.4.0; \textbf{Harmony 1.2.1}; inferCNV 0.1.6 + k-means to call tumor cells; Monocle2, CytoTRACE, pySCENIC; SPP1$^+$ macrophages highlighted.\\
+Wang \textit{Sci Rep} 2025\newline \acc{GSE208653},\acc{GSE197461},\acc{GSE168652},\acc{SCP1950} & methods & Merged several public sets, including snRNA-seq \acc{SCP1950}; DoubletFinder; \textbf{Harmony 1.2}; \textbf{SingleR} + literature markers for annotation; nuclear--cytoplasmic consistent genes; bulk \acc{GSE168009} used only for treatment-response checks.\\
+Yuan \textit{Front Immunol} 2025\newline \acc{GSE308792} & methods & 3 patients tumor + paratumor, 31,002 cells, 14,441 immune cells analyzed; Seurat 3; only an integrated matrix is deposited.\\
+Fan \textit{Nat Genet} 2023\newline \acc{HRA004971} & \good{methods} & 14 treatment-naive tumors + 3 healthy-donor cervixes, 163,880 cells; 10x 3$'$ v3.1; Cell Ranger 6.1.1; \textbf{scanpy 1.9.1}. QC: genes $>$200, UMIs 500--30,000, mito $<$15\%; library-size normalize + log; 3,000 HVGs with total counts and mito \% regressed; 30 PCs; \textbf{patient batch effects removed with BBKNN}; Leiden (resolution 1). Annotation by canonical markers + \texttt{rank\_genes\_groups}; \textbf{clusters carrying $>$2 lineage markers dropped as doublets}. Tumor cells: inferCNV (normal epithelium as control), checked against exome copy numbers (CNVkit, paired blood). \textbf{Meta-programs:} NMF run separately per tumor (12 tumors with $>$150 tumor cells), K = 4--9 (scikit-learn), top 50 genes per program (468 programs); keep programs that overlap $\ge$70\% with another K of the same tumor, $\ge$20\% with a program from another tumor, $\le$20\% with other programs in the same tumor $\to$ 80 robust programs $\to$ UPGMA on Jaccard similarity $\to$ \textbf{8 meta-programs} (also checked with Gavish's method). Cells scored with \texttt{score\_genes}; a cell gets the top program only if the runner-up scores $\le$85\% of it, else ``unresolved''. Spatial: Stereo-seq, Seurat label transfer, CytoSPACE. Raw reads \acc{HRA004971} (GSA-Human, controlled); processed data on Science Data Bank (doi 10.57760/sciencedb.11624); code on GitHub.\\
+Gavish \textit{Nature} 2023 (3CA) & \good{methods} & Curated 77 public scRNA-seq studies (1,163 tumors, 24 tumor types). Per dataset: author annotations checked three ways (UMAP separation, top genes match markers, \textbf{inferCNA copy-number check for malignant cells}); cells with $<$1,000 genes dropped (10x); \textbf{samples with $<$10 malignant cells dropped}. NMF per tumor $\to$ robust programs $\to$ \textbf{41 consensus meta-programs} in 11 families (cell cycle, stress/hypoxia, EMT-like, interferon, epithelial senescence, ...). SCENIC to find regulators. Many carcinoma programs match programs of normal epithelium, so tumor heterogeneity partly reflects the cell of origin. Data hub: Weizmann 3CA site.\\
+Han \textit{Reprod Sci} 2024 & \good{full} & Re-analysis of 4 public sets; DoubletFinder; Seurat 4.1.1; \flag{integration method not stated}; scCODA; cell-level DE (scCODE); infercnvpy; Monocle2; ATAC from TCGA bulk. (Not used as a template.)\\
+\bottomrule\end{longtable}
+\normalsize
+
+\section{What they have in common (and where they are weak)}
+\begin{center}\small
+\begin{tabular}{@{}p{4.1cm}p{11.7cm}@{}}
+\toprule\textbf{Step} & \textbf{Methods seen across the papers}\\\midrule
+Main software & Seurat (v2.3 to v4.4) in almost every paper; Python (scanpy) in none of the cervical papers I read\\
+QC thresholds & 200--600 minimum genes; mitochondrial cutoff 10--25\% (20\% most common); some also cap genes (5,000--6,000)\\
+Doublets & DoubletFinder (Han, Cao, Wang SciRep), Scrublet (Commun Biol), or removing clusters that carry markers of two lineages (Cao, Wang J Cancer)\\
+Batch correction & Harmony (Chen, Xia, Wang SciRep), CCA (Cao, Wang J Cancer), Seurat anchors (Lei), \textbf{not described} (Li \& Hua, Han)\\
+Annotation & Marker genes by hand; SingleR in one paper; module scores to remove mixed clusters\\
+Malignant cells & inferCNV or inferCNVpy (Han, Xia, Wang J Cancer, Commun Biol, Cao); different reference cells in each paper\\
+Composition tests & scCODA (Han, Cao), ALDEx2 (Cao), odds ratios (Wang J Cancer), plain proportions (others)\\
+Differential expression & Mostly cell-level Wilcoxon tests; only Lei uses patient-level pseudobulk\\
+\bottomrule\end{tabular}\end{center}
+\textbf{Common weaknesses.} Small numbers of patients (3--13 per study); one sample per patient per stage; stage mixed up with dataset and chemistry; cell-level tests that treat cells as independent; processed matrices only; code ``on request''.
+
+\section{What to copy and what to avoid}
+\begin{center}\small
+\begin{tabular}{@{}p{7.6cm}p{8.2cm}@{}}
+\toprule\textbf{Copy} & \textbf{Avoid}\\\midrule
+Same QC for every dataset (genes, UMIs, mito; doublets per sample) & Pooling datasets with different cutoffs\\
+Benchmark integration (scIB) and pick the method by score (HLCA way) & Using one method without checking it; correcting away real biology\\
+Hierarchical annotation with marker evidence, check against authors' labels (Cao, \acc{SCP1950} provide labels) & Naming clusters from marker genes alone, without a check\\
+Patient-level pseudobulk tests (Lei, Squair) and sample-level composition (scCODA, Cao) & Cell-level p-values\\
+Reference-mapping for new patients (scArches, HLCA) & Re-integrating everything for each new patient\\
+Record HPV type, FIGO stage, chemistry, sorted or not in the sample table & Counting duplicate samples twice (we found the same tumors under 3 accessions)\\
+\bottomrule\end{tabular}\end{center}
+
+\section{What is already downloaded (Lustre, \texttt{data/raw/})}
+\begin{center}\small
+\begin{tabular}{@{}p{3.1cm}p{12.7cm}@{}}
+\toprule\textbf{Dataset} & \textbf{Status (22 Nov 2026)}\\\midrule
+\acc{E-MTAB-12305} & Downloaded (processed matrices): H1, H2 (HSIL), N1--N3, T1--T3, L1 (metastatic node); T4 (tumor paired with the node) last to finish\\
+\acc{E-MTAB-11948} & Tumor matrices only (verified identical to \acc{E-MTAB-12305} T1--T3, so nothing new)\\
+\acc{S-BSST1035} & SCC1--3 (duplicates); adenocarcinoma AD1--3 matrices downloaded, big CSVs finishing\\
+GEO \acc{GSE168652}, \acc{GSE197461}, \acc{GSE208653}, \acc{GSE171894} & RAW archives downloaded; \acc{GSE308792} finishing\\
+\acc{PRJCA008573} & Only normal NC1--3 and precancer CIN1--2 are public (tumors missing from the server); all 5 downloaded\\
+\acc{SCP1950} & On your Mac (\texttt{\textasciitilde/SCP1950}); needs copying to Lustre\\
+\acc{HRA001742}, \acc{HRA007492} & Controlled access: needs your application\\
+\bottomrule\end{tabular}\end{center}
+
+\section{The metastasis atlas: what it is and what goes in}
+\textbf{Goal (your professor's first request).} Build a single-cell atlas that can show what metastatic cervical cancer cells look like, using primary tumors, the lymph node, normal and precancer tissue as context.
+
+\textbf{Two meanings of ``metastatic'' (keep them as separate columns).}
+\begin{itemize}
+\item \texttt{is\_metastatic\_tissue}: the sequenced tissue is a metastasis. Only \acc{E-MTAB-12305} sample L1 (one patient, with paired tumor T4).
+\item \texttt{patient\_nodal\_or\_distant\_status}: the primary tumor of a stage IIIC--IV patient. Candidates: \acc{HRA001742} (CC2, CC5), \acc{HRA007492} (CC8, CC9), \acc{PRJCA008573} advanced tumors (if obtainable).
+\end{itemize}
+\textbf{What goes into the first version (open data now).}
+\begin{center}\small
+\begin{tabular}{@{}p{4.2cm}p{11.6cm}@{}}
+\toprule\textbf{Role} & \textbf{Samples}\\\midrule
+Metastasis module & \acc{E-MTAB-12305} L1 (node) with T4 (same patient's tumor)\\
+Primary tumors (reference) & \acc{E-MTAB-12305} T1--T3; \acc{GSE168652} tumor; \acc{GSE197461}; \acc{S-BSST1035} AD1--3; \acc{GSE208653} cancer samples\\
+Normal and precancer context & N1--N3 (adjacent), H1--H2 (HSIL), \acc{GSE208653} normal/HPV-infected/HSIL, \acc{PRJCA008573} NC1--3 and CIN1--2\\
+Added later (access needed) & \acc{HRA001742}, \acc{HRA007492} (stage IIIC--IVB primaries); \acc{PRJCA008573} tumors\\
+Excluded & duplicate copies, bulk \acc{GSE168009}, spatial \acc{GSE208654}; T-cell-only Lei data and \acc{SCP1950} kept as separate modules\\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{What we can and cannot say about metastasis.} With one node from one patient, the node is \emph{descriptive only}: where do its tumor cells sit in the atlas, which cancer programs do they use, which immune and stromal cells are in the node. A statistical comparison needs the nodal- and distant-stage primaries (patient-level, small groups) once access is granted.
+
+\section{Detailed plan, step by step (notebooks 00--08)}
+For each step: \textbf{do}, \textbf{packages}, \textbf{how to review}. The packages are a proposal; versions get pinned in \texttt{pixi.lock}.
+
+\subsection*{Step 0 -- Sample table (notebook 01)}
+\textbf{Do:} one row per sample with dataset, patient, tissue site, condition, histology, FIGO, HPV, age, chemistry (3$'$/5$'$, version), sorted or not, raw or processed, the two metastasis columns, and \texttt{donor\_group}. Sources: ArrayExpress sample sheets, GEO headers, supplementary tables.\\
+\textbf{Packages:} \texttt{pandas}.\\
+\textbf{Review:} no empty cells for key columns; every file on Lustre matches a row; the three duplicated tumor sets carry the same \texttt{donor\_group}.
+
+\subsection*{Step 1 -- Load and QC each dataset separately (notebook 03)}
+\textbf{Do:} read each dataset (10x matrix, mtx, csv) into one AnnData object per dataset; keep raw counts; compute genes, UMIs, mito \%, hemoglobin \%; doublets per sample; same cutoffs everywhere (start: genes $\ge$ 200, mito $<$ 20\%; adjust per chemistry after looking at distributions).\\
+\textbf{Packages:} \texttt{scanpy}, \texttt{anndata}, \texttt{scipy}, \texttt{scrublet} (or R \texttt{scDblFinder}); \texttt{SoupX}/\texttt{CellBender} only where raw droplets exist.\\
+\textbf{Review:} per-sample violin plots of genes, UMIs, mito; cells before/after; predicted doublet rate (about 0.8\% per 1,000 cells for 10x); compare the surviving cell counts with each paper (for example 59,913 for \acc{E-MTAB-12305}). \flag{Flag} any sample far from its siblings.
+
+\subsection*{Step 2 -- Duplicate-donor check (notebook 04)}
+\textbf{Do:} confirm duplicates by file checksum (done for 3 tumors); for the rest, compare barcodes; for other pairs of Fudan samples compare genotypes from the reads if raw reads exist, otherwise by barcode overlap.\\
+\textbf{Packages:} \texttt{hashlib}, \texttt{pandas}; \texttt{vireoSNP}/\texttt{souporcell} only if raw reads exist.\\
+\textbf{Review:} a table listing each sample group and the one copy kept.
+
+\subsection*{Step 3 -- Merge into one gene space (notebook 05a)}
+\textbf{Do:} map all genes to Ensembl IDs; keep genes present in all datasets (or fill zeros); concatenate; keep raw counts in \texttt{layers[`counts']}; add the sample-table columns to \texttt{obs}.\\
+\textbf{Packages:} \texttt{anndata}, \texttt{pyensembl} or a fixed GTF table.\\
+\textbf{Review:} number of genes lost per dataset (should be small); \texttt{obs} has no missing values.
+
+\subsection*{Step 4 -- Integration and benchmark (notebook 05)}
+\textbf{Do:} pick 2,000 highly variable genes \emph{per batch}; train scVI and scANVI with dataset (or sample) as batch; compare against Harmony and Scanorama; score with scIB metrics; run leave-one-dataset-out.\\
+\textbf{Packages:} \texttt{scvi-tools} (scVI, scANVI, scArches), \texttt{scib-metrics}, \texttt{harmonypy}, \texttt{scanorama}, \texttt{scikit-misc}; GPU needed for training (1 GPU, 32 GB on your cluster).\\
+\textbf{Review:} UMAPs colored by dataset, patient, chemistry and condition; scIB score table (batch removal vs biology conservation, HLCA weighting 0.4:0.6); leave-one-dataset-out label transfer accuracy; make sure normal and tumor epithelial cells have not been blended together.
+
+\subsection*{Step 5 -- Annotation (notebook 06)}
+\textbf{Do:} cluster at coarse resolution; label lineages (epithelial, T/NK, B/plasma, myeloid, fibroblast, endothelial, mast); then sub-cluster each lineage. Use the markers in \texttt{config/marker\_genes.yaml}; check against published labels (Cao, \acc{SCP1950}, \acc{GSE208653} authors) and a reference classifier.\\
+\textbf{Packages:} \texttt{scanpy} (\texttt{leiden}), \texttt{celltypist}, \texttt{scANVI} label transfer.\\
+\textbf{Review:} marker dot plot per cluster (each cluster has its markers and no clashing ones); agreement with authors' labels; list of unresolved clusters.
+
+\subsection*{Step 6 -- Cancer cells and programs (notebook 07)}
+\textbf{Do:} infer copy-number changes in epithelial cells using non-epithelial cells (and normal epithelium) as the reference; label malignant cells; \textbf{check with a second signal} (HPV transcripts where available, author labels, tumor-specific clusters); run cNMF on malignant cells per tumor, merge similar programs across tumors into shared programs, and score every cell. Follow Fan's rules for robust programs: only tumors with $>$150 malignant cells; NMF per tumor with several K (4--9); keep a program only if it recurs across K within the tumor ($\ge$70\% gene overlap) and in another tumor ($\ge$20\%), then cluster by Jaccard similarity; assign a cell to a program only if the runner-up score is $\le$85\% of the top, otherwise ``unresolved''.\\
+\textbf{Packages:} \texttt{infercnvpy} (or \texttt{copykat}), \texttt{cnmf}, \texttt{decoupler} with MSigDB Hallmark gene sets, \texttt{pySCENIC} optional.\\
+\textbf{Review:} inferCNV heatmap (tumor cells show chromosome-scale gains/losses, normal cells do not); each program's top genes make biological sense; programs appear in more than one patient before being called shared.\\
+\textbf{Ready-made reference:} Fan 2023 published its eight tumor meta-programs (\texttt{config/reference\_programs/fan2023\_nmf\_mp.csv}): MP1 mitochondrial (quality), MP2 stress/immediate-early genes (\textit{FOS, JUN}), MP3 basal/EMT-like (\textit{COL17A1, CAV1}), MP4--5 cell cycle (\textit{TOP2A, MKI67}), MP6 squamous differentiation (\textit{FABP5, SERPINB3, KRT6, S100A8}), MP7 mucin/immune (\textit{MUC1, LCN2, IDO1, HLA-DRB1}), MP8 cornified (\textit{SPRR} genes). We score our malignant cells with these and compare them with the programs we find ourselves.
+
+\subsection*{Step 7 -- Metastasis module (notebook 08)}
+\textbf{Do (descriptive):} (a) show where L1 and T4 tumor cells fall among all malignant cells; (b) list which shared programs they use compared with T4 and other primaries; (c) describe the node's immune and stromal cell types. \textbf{Do (statistical, when access arrives):} per-patient pseudobulk comparing localized vs nodal/distant-stage primaries, with scCODA for composition.\\
+\textbf{Packages:} \texttt{pertpy} (scCODA), \texttt{decoupler} (pseudobulk), \texttt{pydeseq2} or \texttt{edgeR}/\texttt{limma-voom}.\\
+\textbf{Review:} every node result is labeled ``n=1, descriptive''; no p-values for node vs cervix; statistical results report patient-level intervals and check the direction in every dataset.
+
+\subsection*{Step 8 -- Save the atlas as a reference (notebook 05, 09 later)}
+\textbf{Do:} save the trained scANVI model and the atlas object so new patients can be mapped (scArches). The lab's own patient is added at the end.\\
+\textbf{Packages:} \texttt{scvi-tools} (scArches).\\
+\textbf{Review:} map a held-out dataset first and check cell-type accuracy before using it on the lab's patient.
+
+\section{Risks, open decisions, and questions}
+\begin{itemize}
+\item \textbf{Chemistry mix} (3$'$ v2/v3, 5$'$): include chemistry as a covariate and watch for chemistry-driven clusters.
+\item \textbf{Processed-only data:} cannot be re-aligned; ambient RNA cannot be corrected for those.
+\item \textbf{Tumors missing} from \acc{PRJCA008573}: email the authors or apply through GSA.
+\item \textbf{Controlled data:} keep files on the cluster only.
+\item \textbf{\acc{SCP1950}} says single-nucleus in the title but ``whole cell'' in its file info: verify before choosing which module it joins.
+\item \textbf{Still to read:} Li \textit{J Med Virol} 2023 (\acc{S-BSST1035}); Wiley blocks my browser with a bot check, so please download that PDF yourself (doi 10.1002/jmv.28857). Fan's raw data \acc{HRA004971} is a third controlled GSA-Human request to add.
+\end{itemize}
+
+\section*{References (DOIs)}
+\small
+HLCA: Sikkema et al., \textit{Nat Med} 2023, 10.1038/s41591-023-02327-2. scIB: Luecken et al., \textit{Nat Methods} 2022, 10.1038/s41592-021-01336-8. scANVI: Xu et al., \textit{Mol Syst Biol} 2021, 10.15252/msb.20209620. scArches: Lotfollahi et al., \textit{Nat Biotechnol} 2022, 10.1038/s41587-021-01001-7. cNMF: Kotliar et al., \textit{eLife} 2019, 10.7554/eLife.43803. scCODA: B\"uttner et al., \textit{Nat Commun} 2021. Pseudobulk: Squair et al., \textit{Nat Commun} 2021.
+Cervical: Liu et al., \textit{Sci Adv} 2023, 10.1126/sciadv.add8977. Li \& Hua, \textit{Front Immunol} 2022, 10.3389/fimmu.2022.897366; Li et al., 2022, 10.3389/fimmu.2022.966291. Cao et al., \textit{EMBO J} 2023, 10.15252/embj.2022110757. Wang et al., \textit{J Cancer} 2025, 10.7150/jca.114505. Lei et al., \textit{J Med Virol} 2026, 10.1002/jmv.70912. Chen et al., \textit{World J Surg Oncol} 2025, 10.1186/s12957-025-03654-z. Xia et al., \textit{npj Precis Oncol} 2025, 10.1038/s41698-025-00948-z. Wang et al., \textit{Sci Rep} 2025, 10.1038/s41598-025-26740-4. Yuan et al., \textit{Front Immunol} 2025, 10.3389/fimmu.2025.1658705. Han et al., \textit{Reprod Sci} 2024, 10.1007/s43032-024-01695-5.
+\end{document}
