@@ -8,6 +8,14 @@ import numpy as np
 PAL = plt.get_cmap("tab20").colors + plt.get_cmap("Set3").colors
 
 
+def style_umap(ax):
+    """Labelled axes with a visible frame (UMAP units are arbitrary, so no tick numbers)."""
+    ax.set_xlabel("UMAP 1"); ax.set_ylabel("UMAP 2")
+    ax.set_xticks([]); ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_visible(True); s.set_linewidth(0.8)
+
+
 def umap_panel(a, keys, path, basis="X_umap", point=0.6, ncols=2, titles=None):
     """Scatter of a precomputed UMAP, one panel per obs column; categorical columns get a legend."""
     n = len(keys)
@@ -22,9 +30,7 @@ def umap_panel(a, keys, path, basis="X_umap", point=0.6, ncols=2, titles=None):
         col = {c: PAL[i % len(PAL)] for i, c in enumerate(cats)}
         ax.scatter(xy[order, 0], xy[order, 1], c=[col[x] for x in v[order]], s=point, linewidths=0, rasterized=True)
         ax.set_title((titles or {}).get(k, k))
-        ax.set_xticks([]); ax.set_yticks([])
-        for s in ax.spines.values():
-            s.set_visible(False)
+        style_umap(ax)
         if len(cats) <= 24:
             ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=col[c], label=c, markersize=5) for c in cats],
                       loc="center left", bbox_to_anchor=(1.0, 0.5), frameon=False, fontsize=7)

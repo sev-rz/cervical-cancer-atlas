@@ -60,7 +60,7 @@ mal.obs.to_csv(P["processed"] / "malignant_program_scores.tsv.gz", sep="\t")
 order = np.argsort(lab)
 fig, ax = plt.subplots(figsize=(6, 5.4))
 im = ax.imshow(1 - D[np.ix_(order, order)], cmap="viridis", vmin=0, vmax=0.6)
-ax.set_title("Robust NMF programs: gene overlap (Jaccard), grouped"); ax.set_xticks([]); ax.set_yticks([]); fig.colorbar(im, ax=ax, label="Jaccard similarity")
+ax.set_title("Robust NMF programs: gene overlap (Jaccard)", fontsize=10); ax.set_xlabel("programs (grouped by similarity)"); ax.set_ylabel("programs (grouped by similarity)"); ax.set_xticks([]); ax.set_yticks([]); fig.colorbar(im, ax=ax, label="Jaccard similarity", fraction=0.046, pad=0.04)
 fig.savefig(fig_dir / "program_jaccard_heatmap.png", dpi=130, bbox_inches="tight"); plt.close(fig)
 for pref, title in (("fan", "Fan 2023 meta-programs"), ("ours", "Our meta-programs")):
     t = pd.crosstab(mal.obs["sample_id"], mal.obs[f"{pref}_assigned"], normalize="index")

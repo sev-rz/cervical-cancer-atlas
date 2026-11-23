@@ -14,6 +14,7 @@ from cervatlas import load_params, project_paths
 from cervatlas.annotate import lognorm_copy
 from cervatlas.metastasis import bootstrap_fraction, knn_context
 from cervatlas.programs import score_programs
+from cervatlas.plots import style_umap
 from cervatlas.stats import paired_deseq, pseudobulk, sccoda_test
 
 params = load_params()
@@ -79,7 +80,7 @@ fig, ax = plt.subplots(figsize=(7.5, 6.5))
 for lab, colr, s_ in (("rest", "#e5e5e5", 0.2), ("other_tumours", "#9ecae1", 0.3), ("primary_T4", "#2ca02c", 1.0), ("node_L1", "#d62728", 1.0)):
     m = hl == lab
     ax.scatter(xy[m, 0], xy[m, 1], s=s_, c=colr, label=f"{lab} ({int(m.sum())})", linewidths=0, rasterized=True)
-ax.legend(markerscale=6, frameon=False); ax.set_xticks([]); ax.set_yticks([]); ax.set_title("Metastatic node (L1) and its paired primary (T4) in the atlas")
+ax.legend(markerscale=6, frameon=False); style_umap(ax); ax.set_title("All cells of the metastatic node (L1) and its paired primary (T4)", fontsize=10)
 fig.savefig(fig_dir / "umap_metastasis_highlight.png", dpi=130, bbox_inches="tight"); plt.close(fig)
 
 # ---------- C. precancer progression
