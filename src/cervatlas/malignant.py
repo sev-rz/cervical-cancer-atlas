@@ -80,3 +80,38 @@ def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_r
     nn = NearestNeighbors(n_neighbors=k).fit(Z).kneighbors(Z, return_distance=False)
     smooth = burden[nn].mean(1)
     return b.obs_names[:len(epi)], burden[:len(epi)], smooth[:len(epi)]
+
+
+def cnv_signal(a_ds, gtf, ref_lineages, samples, lineage_key="lineage", window=250, max_ref=8000, per_sample=400, seed=0):
+    """Inferred copy-number signal (cells x genes in genome order) for epithelial cells of the given samples of one dataset.
+    Same algorithm and reference as cnv_burden; returns (signal, cell names, chromosome per gene, number of reference cells)."""
+    rng = np.random.default_rng(seed)
+    obs = a_ds.obs
+    epi_all = (obs[lineage_key] == "epithelial").values
+    epi = []
+    for sname in samples:
+        idx = np.flatnonzero(epi_all & (obs["sample_id"] == sname).values)
+        if len(idx):
+            epi.append(rng.choice(idx, min(per_sample, len(idx)), replace=False))
+    if not epi:
+        return None
+    epi = np.concatenate(epi)
+    ref = np.flatnonzero(obs[lineage_key].isin(ref_lineages).values)
+    ref = rng.choice(ref, min(max_ref, len(ref)), replace=False)
+    b = a_ds[np.concatenate([epi, ref])].copy()
+    sc.pp.normalize_total(b, target_sum=1e4)
+    sc.pp.log1p(b)
+    pos = gene_positions(gtf)
+    b = b[:, b.var_names.isin(pos.index)].copy()
+    sc.pp.filter_genes(b, min_cells=max(20, int(0.01 * b.n_obs)))
+    p = pos.loc[b.var_names]
+    order = np.lexsort((p["start"].values, np.array([_chrom_key(c) for c in p["chromosome"]])))
+    b = b[:, order].copy()
+    chrom = p["chromosome"].values[order]
+    keep = ~np.isin(chrom, ["chrX", "chrY"])
+    b, chrom = b[:, keep].copy(), chrom[keep]
+    X = b.X.toarray().astype(np.float32) if hasattr(b.X, "toarray") else np.asarray(b.X, dtype=np.float32)
+    ref_mask = np.zeros(b.n_obs, bool)
+    ref_mask[len(epi):] = True
+    S = infer_cnv(X, chrom, ref_mask, window=window)
+    return S, b.obs_names, chrom, len(ref)
