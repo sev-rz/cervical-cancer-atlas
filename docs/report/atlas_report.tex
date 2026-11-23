@@ -43,8 +43,8 @@ scANVI & 0.461 & 0.666 & \textbf{0.584}\\\bottomrule\end{tabular}
 \textbf{Caveats.} (i) scANVI was trained on the same marker-based lineage labels that the biology metrics use, which favors it; the margin over Harmony (0.584 versus 0.570) should not be over-read. (ii) For \texttt{SCP1950} (nuclei data) marker labels agreed with the authors' labels in only 32.5\% of 70,995 cells, so for those cells the authors' labels were used for training (\texttt{label\_source} column; marker labels from the first run are kept). An earlier run with marker labels only is stored as \texttt{v1} on the cluster and gave scANVI 0.593.
 
 \begin{figure}[H]\centering\includegraphics[width=.7\textwidth]{scib_bar.png}\caption{scIB benchmark.}\label{fig:scib}\end{figure}
-\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_before_pca.png}\caption{UMAP before integration, colored by dataset and lineage.}\end{figure}
-\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_after_scanvi.png}\caption{UMAP of the scANVI latent space.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_before_pca.png}\caption{UMAP before integration (60,000-cell sample), colored by dataset and by condition.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{umap_after_scanvi.png}\caption{UMAP of the scANVI latent space (same cells), colored by dataset and by condition.}\end{figure}
 
 \section{Lineage annotation}
 Lineages came from marker panels and from the majority label of each Leiden cluster (resolution 1): epithelial 24 clusters, T/NK 12, fibroblast 6, smooth-muscle/pericyte 5, myeloid 4, B/plasma 3, endothelial 1, mast 1. Cluster lineages agreed with the \texttt{SCP1950} authors' labels on 73.3\% of 70,995 cells. \textbf{This number is partly circular}, because the authors' labels were used to train scANVI for those cells; the independent marker-only agreement is the 32.5\% above. A truly independent check needs another dataset with authors' labels.
@@ -78,7 +78,7 @@ Following Fan et al.\ 2023, non-negative matrix factorization was run per tumor 
 \section{Metastasis module (descriptive, n=1)}
 One patient, one lymph node (\texttt{FUD\_L1}, 835 malignant-like cells) and its primary (\texttt{FUD\_T4}). No test can generalize from this. What we can describe: the node is richer in immune cells (T/NK 48.3\% versus 26.5\%, myeloid 23.0\% versus 12.1\%) and poorer in epithelial cells (19.6\% versus 55.5\%). The 30 nearest atlas neighbors of node tumor cells come mostly from \texttt{E-MTAB-12305} (81.7\%, the same dataset), \texttt{SCP1950} (9.7\%) and \texttt{S-BSST1035} (6.9\%), and 88.9\% of those neighbors carry our meta-program MP5. Fan MP6 usage was 0.876 (bootstrap 0.854--0.898) in the node and 0.831 (0.818--0.844) in the primary. The same-dataset neighbors mean part of this may be a dataset effect rather than biology.
 
-\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{umap_metastasis_highlight.png}\caption{Node and primary tumor cells on the atlas.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{umap_metastasis_highlight.png}\caption{All cells of the lymph node (L1, red) and its primary (T4, green) on the atlas, every cell type included.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=.9\textwidth]{metastasis_L1_neighbours.png}\caption{Where the node's tumor cells sit among atlas neighbors.}\end{figure}
 \begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{metastasis_program_usage.png}\caption{Program usage with bootstrap intervals.}\end{figure}
 
