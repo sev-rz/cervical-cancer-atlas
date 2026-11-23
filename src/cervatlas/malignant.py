@@ -37,12 +37,18 @@ def _chrom_key(c):
 
 def infer_cnv(X, chrom, ref_mask, window=250, clip=3.0, dyn=1.5):
     """X: cells x genes (log-normalised, dense), genes already ordered by genomic position; chrom: chromosome per gene.
-    Returns the denoised copy-number-like signal (cells x genes)."""
+    Returns the denoised copy-number-like signal (cells x genes).
+    The moving average is taken per chromosome over the genes that exist inside the window (no edge replication), so the
+    first and last genes of a chromosome are not dominated by a single gene."""
+    chrom = np.asarray(chrom).astype(str)
     R = np.clip(X - X[ref_mask].mean(0, keepdims=True), -clip, clip)
     S = np.empty_like(R)
-    for c in pd.unique(chrom):
+    for c in list(dict.fromkeys(chrom.tolist())):
         idx = np.flatnonzero(chrom == c)
-        S[:, idx] = uniform_filter1d(R[:, idx], size=min(window, len(idx)), axis=1, mode="nearest")
+        size = int(min(window, len(idx)))
+        num = uniform_filter1d(R[:, idx], size=size, axis=1, mode="constant", cval=0.0)
+        den = uniform_filter1d(np.ones(len(idx), dtype=np.float32), size=size, mode="constant", cval=0.0)
+        S[:, idx] = num / den
     S -= np.median(S, axis=1, keepdims=True)
     S -= S[ref_mask].mean(0, keepdims=True)
     S[np.abs(S) < dyn * S[ref_mask].std()] = 0
@@ -67,7 +73,7 @@ def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_r
     p = pos.loc[b.var_names]
     order = np.lexsort((p["start"].values, np.array([_chrom_key(c) for c in p["chromosome"]])))
     b = b[:, order].copy()
-    chrom = p["chromosome"].values[order]
+    chrom = np.asarray(p["chromosome"].values[order]).astype(str)
     chrom = chrom[~np.isin(chrom, ["chrX", "chrY"])] if False else chrom
     keep = ~np.isin(chrom, ["chrX", "chrY"])
     b, chrom = b[:, keep].copy(), chrom[keep]
@@ -107,7 +113,7 @@ def cnv_signal(a_ds, gtf, ref_lineages, samples, lineage_key="lineage", window=2
     p = pos.loc[b.var_names]
     order = np.lexsort((p["start"].values, np.array([_chrom_key(c) for c in p["chromosome"]])))
     b = b[:, order].copy()
-    chrom = p["chromosome"].values[order]
+    chrom = np.asarray(p["chromosome"].values[order]).astype(str)
     keep = ~np.isin(chrom, ["chrX", "chrY"])
     b, chrom = b[:, keep].copy(), chrom[keep]
     X = b.X.toarray().astype(np.float32) if hasattr(b.X, "toarray") else np.asarray(b.X, dtype=np.float32)

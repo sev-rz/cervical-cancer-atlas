@@ -57,10 +57,19 @@ def _dense(path, row, sep="\t"):
 
 
 def _extract(tar_path, out):
+    """Extract an archive and check every file against its size in the archive. An interrupted extraction (for example a
+    Lustre I/O error) used to leave a truncated file that later runs reused as complete; now it is detected and redone."""
     out.mkdir(parents=True, exist_ok=True)
-    if not any(out.iterdir()):
-        with tarfile.open(tar_path) as t:
+    with tarfile.open(tar_path) as t:
+        members = [m for m in t.getmembers() if m.isfile()]
+
+        def complete():
+            return all((out / m.name).exists() and (out / m.name).stat().st_size == m.size for m in members)
+
+        if not complete():
             t.extractall(out)
+        if not complete():
+            raise OSError(f"extraction of {tar_path} is incomplete")
     return out
 
 
