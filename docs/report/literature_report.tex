@@ -12,9 +12,9 @@
 \maketitle
 
 \section*{How to read this report (read status)}
-Every paper carries a read-status tag. \textbf{Only one paper (tagged F) was read in full in this pass; all others are targeted or abstract-level.}
+Every paper carries a read-status tag. \textbf{Papers tagged F had their main text read in full (the PDFs you supplied); all others are targeted or abstract-level.}
 \begin{itemize}[itemsep=1pt]
-\item \RS{F} \emph{Main text read in full} (all pages of the PDF you supplied). Supplementary files, if any, are listed separately.
+\item \RS{F} \emph{Main text read in full} (PDF supplied by you). Methods sections and supplements are noted where not covered.
 \item \RS{T} \emph{Targeted full-text read}: the full text is on disk and I read the abstract plus keyword-selected passages on design, quality control, integration, tumor-cell calling, statistics and limitations. I did not read every paragraph, so details outside those topics are not covered.
 \item \RS{A} \emph{Abstract only}. Statements are limited to what the abstract says.
 \item \RS{E} \emph{Read earlier in this project} (library login, browser) but not re-checked in this pass and no text saved; statements come from my earlier notes.
@@ -22,16 +22,12 @@ Every paper carries a read-status tag. \textbf{Only one paper (tagged F) was rea
 \end{itemize}
 Two-column PDF text extracted from journals is partly garbled; where I quote a number it was visible in a clean sentence.
 
-\section*{Needs your access or a PDF}
+\section*{Access status}
+\textbf{Nothing is blocked now.} You supplied PDFs for Fan 2023, Gavish 2023, Mereu 2020, Li 2023 (J Med Virol), Li and Hua 2023 (Cancer Commun), Lei 2026, Han 2024 and a 2026 review; they are in \texttt{papers\_atlas/}. Still open for you (only if you want them read in full):
 \begin{itemize}[itemsep=1pt]
-\item \textbf{Li et al.\ 2023, J Med Virol} (Wiley, blocked by Cloudflare; doi 10.1002/jmv.28857): please download the PDF. Not read. (The Cancer Communications letter you sent is a different paper and is now read.)
-\item \textbf{Li and Hua 2023, Cancer Commun}: please send the \textbf{Supporting Information} (methods and Table S1); the letter itself has no methods.
-\item \textbf{Zhang et al.\ 2023, EBioMedicine} (122,400 cells): only the supplement is on disk; main text and the real accession are missing. PDF or link needed.
-\item \textbf{Fan et al.\ 2023, Nat Genet} and \textbf{Gavish et al.\ 2023, Nature}: read earlier with your login; for a re-check I need you to sign in again in the browser pane (or give PDFs).
-\item \textbf{Sandoval et al.\ 2026, Cancer Res}: not read; access via your library likely needed.
-\item \textbf{Mereu et al.\ 2020, Nat Biotechnol}: no open full text found; abstract only. PDF needed.
-\item \textbf{Ivich et al.\ 2026, Cell Rep Methods}, \textbf{CopyKAT} (Nat Biotechnol 2021), \textbf{Numbat} (Nat Biotechnol 2023), \textbf{SCEVAN} (Nat Commun 2023): not fetched yet; PDFs or library login needed for the first three.
-\item Preprints \textbf{Chang 2026}, \textbf{Hafemeister 2023}, \textbf{Wardhana 2026}: open on bioRxiv, abstract only so far; I can read them in the browser if you want.
+\item Li and Hua 2023, Cancer Commun: the \textbf{Supporting Information} (methods and Table S1). The PMC copy may carry it: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10508137/}.
+\item Not yet read, but open in PubMed Central (I can read them myself): Zhang 2023 EBioMedicine (PMC10277926), Sandoval 2026 Cancer Res (PMC13007708), CopyKAT (PMC8122019), Numbat (PMC10289836), SCEVAN (PMC9968345), Ivich and Greene 2026 (PMC13106970).
+\item Preprints Chang 2026, Hafemeister 2023, Wardhana 2026 (abstract only so far; open on bioRxiv).
 \end{itemize}
 
 \section{Summary: what matters for our atlas}
@@ -40,8 +36,9 @@ Two-column PDF text extracted from journals is partly garbled; where I quote a n
 \item \textbf{Tumor calling is almost always inferCNV with a hand-chosen threshold and rarely validated.} Liu 2023 uses a CNV signal $>$0.04; Han 2024 uses 0.025; others call clusters ``malignant'' by looking at CNV heatmaps or markers. Our 95th-percentile-of-normal rule is more principled but equally unvalidated (our check failed, see the atlas report). Two benchmarks show that reference choice, tumor purity and the tumor-to-normal ratio change accuracy, and that CopyKAT is recommended when only an expression matrix exists (Song 2025, Chen 2025).
 \item \textbf{Almost all dataset papers test genes cell by cell} (Wilcoxon on cells: Liu, Cao, Li\,\&\,Hua, EOCC study). Squair 2021 and Zimmerman 2021 show this inflates false positives because cells of one patient are not independent. Our pseudobulk design is the safer choice but has few pairs.
 \item \textbf{Integration:} the dataset papers mostly use Harmony or Seurat anchors on a handful of samples; Han 2024 pooled four public datasets, and Wang 2025 combined single-cell and single-nucleus data of the same datasets we use. Our scVI/scANVI atlas is more than the field does, and scIB supports the choice (highly variable genes help; scANVI is strong when labels exist).
-\item \textbf{Single nuclei vs.\ cells:} Wang 2025 builds ``nuclear-cytoplasmic consistent genes'' from the same \texttt{SCP1950} nuclei data, which supports treating \texttt{SCP1950} as a separate modality.
+\item \textbf{Single nuclei vs.\ cells:} Mereu 2020 (read) finds that nuclei show lower marker detection, more intronic reads and almost no mitochondrial genes, yet single-nucleus and single-cell data from the same protocol family still integrated well. That explains our 32.5\% marker agreement for \texttt{SCP1950}, and shows a mitochondrial filter is meaningless for nuclei. Wang 2025 builds ``nuclear-cytoplasmic consistent genes'' from the same \texttt{SCP1950} nuclei data, which supports treating \texttt{SCP1950} as a separate modality.
 \item \textbf{Metastasis:} only Li\,\&\,Hua 2022 (Front Immunol) has lymph-node samples (primary tumors, positive and negative nodes, untreated). All other ``metastatic'' wording in the cohorts we found refers to FIGO stage, not metastatic tissue.
+\item \textbf{Fan 2023 changes how I read our program result.} Fan defines MP6 (epithelial-cytokeratin) as a squamous-differentiation state that also has a normal counterpart: normal squamous cells from healthy donors express MP6 genes, and tumor cells express them higher. Gavish 2023 likewise reports that most carcinoma programs resemble programs of non-malignant epithelium. So a large MP6 share is expected biology, not necessarily a scoring fault, and it also means MP6 usage alone does not prove a cell is malignant. Fan used \emph{normal epithelial cells} from healthy donors as the inferCNV control; we used non-epithelial cells of the same dataset, which is a real difference.
 \item \textbf{Every dataset paper lists small samples as a limitation.} A claim about metastasis or progression from these data is exploratory.
 \end{enumerate}
 
@@ -68,7 +65,9 @@ CD8 prognostic (PMC11916872) & Public scRNA plus 293 TCGA patients & Mitochondri
 TSPAN1 (PMC12328340) & Public scRNA & 300--6000 genes, 500--75,000 counts, mitochondrial $<$25\%, red-cell $<$5\%; DoubletFinder; inferCNV 1.6 & Shows wide QC variation. & T\\
 Interactions (PMC12748429) & scRNA plus qPCR on 20 patients & 200--2500 genes, mitochondrial $>$10\% removed & Authors list single-cell limitations. & T\\
 Zhang 2023, EBioMedicine & 122,400 cells, 20 biopsies (normal, HSIL, microinvasive, invasive) & Only the supplement read & Main text and accession missing. \textbf{PDF needed.} & N\\
-Fan 2023, Nat Genet (\texttt{HRA004971}) & 14 SCC plus 3 normal, 163,880 cells, spatial data & My earlier notes: genes $>$200, UMI 500--30,000, mitochondrial $<$15\%, 3000 HVG, BBKNN by patient, per-tumor NMF $K{=}4$--9 giving 8 meta-programs & Basis of our program rules. \textbf{Re-check needs your login.} & E\\
+Fan 2023, Nat Genet (\texttt{HRA004971}) & 14 treatment-naive SCC plus 3 healthy-donor normals, 163,880 cells; spatial transcriptomics and proteomics; 21-patient neoadjuvant chemotherapy plus immunotherapy cohort & Genes $>$200, UMI 500--30,000, mitochondrial $<$15\%; Scanpy; BBKNN by patient; Leiden 1. NMF per tumor with $>$150 tumor cells, $K{=}4$--9 (39 programs per tumor, 468 in total); robust if $\ge$70\% overlap across $K$, $\ge$20\% with another tumor, $\le$20\% inside the tumor; 80 robust programs; UPGMA on Jaccard gave 8 meta-programs. Cells scored with \texttt{score\_genes}, assigned to the top program unless the second is $>$85\% of it (``unresolved''). inferCNV with normal epithelium as control & Our program rules are copied from this paper and the 85\% rule is confirmed in its methods. Chemotherapy shifted tumors toward the immune-interacting state (their trial data, needs larger cohorts), relevant to the treated cohorts we flag. Authors state limited sample size. \textbf{The malignant-cell definition is not spelled out in the passages I found.} & T\\
+Li 2023, J Med Virol (\texttt{S-BSST1035}; doi 10.1002/jmv.28857) & 3 SCC plus 3 adenocarcinoma, 61,723 cells; also checked against Liu 2023 data & $<$200 genes, $<$800 UMI, $>$20\% mitochondrial removed; Harmony; inferCNV on epithelial/tumor clusters; Wilcoxon markers with FDR $<$0.01; cell-type proportions compared with TCGA by CIBERSORTx & Source of the adenocarcinoma samples (AD1--3). Raw data on request; cohort size listed as a limitation. & T\\
+Pu 2026, Mol Cell Biochem (review) & Review of single-cell sequencing in cervical cancer (technologies, heterogeneity, HPV, metastasis, therapy) & No new data & Useful map of the field; I read only the abstract, intro and sections on limitations and metastasis, so do not cite it as a method source. & T\\
 Wang 2025, J Cancer; Sandoval 2026 & Stage table for \texttt{HRA007492}; chemoradiation cohort \texttt{GSE297041} & Page and tables only & Not read. \textbf{Sandoval needs access.} & N\\
 \bottomrule
 \end{longtable}
@@ -90,19 +89,20 @@ Zappia 2025 (Nat Methods) & Benchmarks feature selection beyond batch removal, i
 Song 2025 (Brief Bioinform) & Benchmarks five copy-number tools on paired DNA and RNA data; results depend on reference cells, tumor purity and the tumor-to-normal ratio; performance deteriorated when the ratio was very imbalanced; CopyKAT recommended when only an expression matrix exists & Our non-epithelial reference follows common practice, but weak tumors and imbalanced samples are a known failure mode. & T\\
 Chen 2025 (Precis Clin Med) & Benchmarks five expression-based tools on four platforms; accuracy depends on reference data, depth and read length; batch effects strongly hurt subclone detection; inferCNV or CopyKAT with batch correction recommended for pooled data & Keeps calling per dataset (as we do); supports a CopyKAT cross-check. & T\\
 Chang 2026, bioRxiv; Hafemeister 2023, bioRxiv; Wardhana 2026, bioRxiv & Larger CNV benchmark; pseudo-replicates for within-sample tests; annotation accuracy tracks cell-type separability & Leads only. & A\\
-Mereu 2020 (Nat Biotechnol); Ivich 2026 (Cell Rep Methods) & Protocols differ in marker detection; removing cross-modality DEGs helps single-nucleus references & Relevant to \texttt{SCP1950}. \textbf{Mereu needs a PDF.} & A\\
-Gavish 2023 (Nature) & Meta-programs across tumors & Basis of our program rules. \textbf{Re-check needs your login.} & E\\
+Ivich and Greene 2026 (Cell Rep Methods) & Removing cross-modality DEGs or conditional scVI helps single-nucleus references & Relevant to \texttt{SCP1950}; PMC copy available, not yet read. & A\\
+Gavish 2023 (Nature) & 77 studies, 1,163 tumors, 24 types; 41 consensus meta-programs from robust NMF programs; programs are computed within each tumor and compared across tumors rather than by integrating datasets; most carcinoma programs resemble those of non-malignant epithelium; malignant cells assigned from inferred copy-number changes after annotation checks & Supports within-tumor NMF and the caution that meta-programs describe relative states and are not tumor-specific. Read: abstract, program definition, annotation steps; not every section. & T\\
+Mereu 2020 (Nat Biotechnol) & 13 single-cell and single-nucleus protocols on one reference sample; nuclei have lower marker detection, more intronic reads and almost no mitochondrial genes; single-nucleus and single-cell Chromium data integrated well & Explains weak marker labels in \texttt{SCP1950}; supports integrating nuclei with cells but expecting lower marker sensitivity. Pages 1--8 (results, discussion) read; methods pages 9--15 not read. & F\\
 \bottomrule
 \end{longtable}
 \normalsize
 
 \section{Consequences for the atlas (proposed changes, in priority order)}
 \begin{enumerate}[itemsep=3pt]
-\item \textbf{Tumor calling.} Add CopyKAT (and SCEVAN) next to our implementation and use agreement between methods as the call; report per-sample purity and the number of reference cells; flag samples with an imbalanced tumor-to-normal ratio (Song 2025, Chen 2025). \emph{Status:} not done.
+\item \textbf{Tumor calling.} Test a normal-epithelium reference as Fan 2023 did (where matched normals exist), then add CopyKAT (and SCEVAN) next to our implementation and use agreement between methods as the call; report per-sample purity and the number of reference cells; flag samples with an imbalanced tumor-to-normal ratio (Song 2025, Chen 2025). \emph{Status:} not done.
 \item \textbf{Statistics.} Keep pseudobulk; add a mixed model and leave-one-patient-out checks (Zimmerman 2021); stop reporting cell-level $p$-values for the node versus primary comparison (Squair 2021). \emph{Status:} not done.
-\item \textbf{Programs.} Rescore with a rank-based method (Andreatta 2021) and cross-check with cNMF (Kotliar 2019). \emph{Status:} not done.
+\item \textbf{Programs.} Score the same Fan programs in normal epithelium to see whether MP6 is tumor-specific, report all program scores per cell instead of one winner, rescore with a rank-based method (Andreatta 2021) and cross-check with cNMF (Kotliar 2019). \emph{Status:} not done.
 \item \textbf{Nuclei.} Treat \texttt{SCP1950} as its own modality: stricter nuclear filter and consistent-gene restriction as in Wang 2025, plus a run without it as a sensitivity check. \emph{Status:} not done.
 \item \textbf{Mapping.} Report uncertainty and unknown cells as in scArches and HLCA, and test with labels not used in training. \emph{Status:} not done.
-\item \textbf{Reading.} Obtain the PDFs listed at the top and read them in full before they are cited in the main report.
+\item \textbf{Reading.} Read the open PubMed Central papers and the Supporting Information, then update the tags before anything is cited in the main report.
 \end{enumerate}
 \end{document}
