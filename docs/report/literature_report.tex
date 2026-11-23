@@ -12,8 +12,9 @@
 \maketitle
 
 \section*{How to read this report (read status)}
-Every paper carries a read-status tag. \textbf{No paper was read cover to cover in this pass.}
+Every paper carries a read-status tag. \textbf{Only one paper (tagged F) was read in full in this pass; all others are targeted or abstract-level.}
 \begin{itemize}[itemsep=1pt]
+\item \RS{F} \emph{Main text read in full} (all pages of the PDF you supplied). Supplementary files, if any, are listed separately.
 \item \RS{T} \emph{Targeted full-text read}: the full text is on disk and I read the abstract plus keyword-selected passages on design, quality control, integration, tumor-cell calling, statistics and limitations. I did not read every paragraph, so details outside those topics are not covered.
 \item \RS{A} \emph{Abstract only}. Statements are limited to what the abstract says.
 \item \RS{E} \emph{Read earlier in this project} (library login, browser) but not re-checked in this pass and no text saved; statements come from my earlier notes.
@@ -23,7 +24,8 @@ Two-column PDF text extracted from journals is partly garbled; where I quote a n
 
 \section*{Needs your access or a PDF}
 \begin{itemize}[itemsep=1pt]
-\item \textbf{Li et al.\ 2023, J Med Virol} (Wiley, blocked by Cloudflare): please download the PDF. Not read.
+\item \textbf{Li et al.\ 2023, J Med Virol} (Wiley, blocked by Cloudflare; doi 10.1002/jmv.28857): please download the PDF. Not read. (The Cancer Communications letter you sent is a different paper and is now read.)
+\item \textbf{Li and Hua 2023, Cancer Commun}: please send the \textbf{Supporting Information} (methods and Table S1); the letter itself has no methods.
 \item \textbf{Zhang et al.\ 2023, EBioMedicine} (122,400 cells): only the supplement is on disk; main text and the real accession are missing. PDF or link needed.
 \item \textbf{Fan et al.\ 2023, Nat Genet} and \textbf{Gavish et al.\ 2023, Nature}: read earlier with your login; for a re-check I need you to sign in again in the browser pane (or give PDFs).
 \item \textbf{Sandoval et al.\ 2026, Cancer Res}: not read; access via your library likely needed.
@@ -57,6 +59,7 @@ HPV and progression with spatial data (PMC10040725) & Normal, HPV-infected, prec
 Xia 2025, npj Precis Oncol & 9 specimens, scRNA plus spatial & $<$200 UMIs, 200--5000 genes, $>$15\% mitochondrial removed; tumor cells by $k$-means on CNV profile & Normal to cancer series; authors state small sample. & T\\
 Wang 2025, Sci Rep & 15 public samples: 3 SCC, 3 adenocarcinoma, 3 HPV$^+$ normals (scRNA; \texttt{GSE208653}, \texttt{GSE197461}, \texttt{GSE168652}) plus SCC single-nucleus samples (\texttt{SCP1950}); 39,823 cells and 29,827 nuclei after QC & UMI $>$1000 and below 97th percentile, genes $>$200, mitochondrial $<$10\% (nuclei $<$1\%); DoubletFinder; Harmony; SingleR; inferCNV against lymphocytes; nuclear-cytoplasmic consistent genes & Same datasets as our core; closest precedent. Aim is prognosis, not programs. Their nuclei filter is stricter than ours. & T\\
 Han 2024, Reprod Sci (published 2025) & 23 samples, 194,993 cells; four public datasets integrated & $<$200 UMIs or $>$20\% mitochondrial removed; DoubletFinder; CNV threshold 0.025; scCODA & Prior art for pooling public data; you asked to set it aside, kept here only as a method precedent. & T\\
+Li and Hua 2023, Cancer Commun (letter, doi 10.1002/cac2.12451) & 8 samples: 2 HPV-negative normal, 2 HPV-positive normal, 2 HSIL, 2 adenocarcinoma in situ (AIS); 80,238 cells, 33 clusters, 28,364 epithelial cells in 13 clusters & Marker-based major types; epithelial cells re-clustered; pseudotime with two diverging trajectories (HSIL-like versus AIS-like); GSVA; EMT score; CD8/NK subsets; cell-level test shown as ***$P<0.001$ ($n{=}10{,}512$ cells). QC, doublets, integration and tumor-cell calling are in the supplement, which I do not have & Precancer reference: AIS comes from proliferative epithelium, HSIL from differentiated epithelium; HPV infection raises cytotoxic CD8 infiltration. Two samples per group, cell-level test, data ``on reasonable request'' only. \textbf{Supplement (methods, Table S1) needed.} & F\\
 Li 2023, bioRxiv (\texttt{GSE168652}) & 1 tumor, 11,289 cells, HPV transcripts & Cells with $>$6000 genes or $>$25\% mitochondrial removed; STAR index extended with viral genomes; skin-epithelium markers used because cervical ones are not established & Viral-read quantification needs raw reads, which most of our data lack. & T\\
 Lei 2026, J Med Virol (\texttt{PRJCA059199}) & 13 samples, tumor core versus edge, scRNA plus TCR & 600--6000 genes, UMI $\le$20,000, mitochondrial $<$10\%; Seurat anchors & T-cell focus; limited for an atlas. & T\\
 Yuan 2025, Front Immunol (\texttt{GSE308792}) & 3 patients; 14,441 immune cells (9,560 tumor, 4,881 paratumor) & Resolve pipeline; Benjamini--Hochberg FDR & Authors call it exploratory with $n{=}3$; data returned HTTP 403. & T\\
