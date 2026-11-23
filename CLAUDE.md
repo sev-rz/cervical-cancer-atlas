@@ -8,5 +8,7 @@ Any research task in this repo (data handling, integration, analysis, reports) M
 - Data lives on Lustre: `/l/users/sevinch.zoda/schub/projects/cervical-atlas/data/raw/` (never in this repo). Controlled-access data (`HRA...`, `OMIX` controlled) stays on the cluster and is never copied elsewhere.
 - Source of truth for datasets: `metadata/sources.tsv`. Duplicate samples exist across E-MTAB-11948, E-MTAB-12305 and S-BSST1035: count each once (master copy: E-MTAB-12305).
 - Git commits and PR text carry no Claude attribution lines.
+- Reports are committed as PDFs in `docs/report/pdf/` and refreshed there whenever a report changes (PI rule). Full PDFs with figures are built on the cluster and pulled with rsync.
+- Cite a paper as a method source only if its full text was read; mark each citation full text / abstract only / not read, and flag to the user any paper that needs access or a downloaded PDF.
 - Cluster: 2 job slots (ws-ia), 1 GPU (gpu partition); use sc-hub (`mcp__schub__*`) to run on the cluster; stop the workbench to free a slot.
 - Skill adaptations for this project: no tmux compact hooks, no Telegram, no mars_* agents (desktop app). When the user is away, make the conservative choice and log it under `## Assumptions (made off-hours)` in the task notes.
