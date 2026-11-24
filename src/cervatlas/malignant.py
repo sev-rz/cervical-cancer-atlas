@@ -88,7 +88,7 @@ def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_r
     return b.obs_names[:len(epi)], burden[:len(epi)], smooth[:len(epi)]
 
 
-def cnv_signal(a_ds, gtf, ref_lineages, samples, lineage_key="lineage", window=250, max_ref=8000, per_sample=400, seed=0):
+def cnv_signal(a_ds, gtf, ref_lineages, samples, lineage_key="lineage", window=250, max_ref=8000, per_sample=400, seed=0, return_pos=False):
     """Inferred copy-number signal (cells x genes in genome order) for epithelial cells of the given samples of one dataset.
     Same algorithm and reference as cnv_burden; returns (signal, cell names, chromosome per gene, number of reference cells)."""
     rng = np.random.default_rng(seed)
@@ -120,4 +120,6 @@ def cnv_signal(a_ds, gtf, ref_lineages, samples, lineage_key="lineage", window=2
     ref_mask = np.zeros(b.n_obs, bool)
     ref_mask[len(epi):] = True
     S = infer_cnv(X, chrom, ref_mask, window=window)
+    if return_pos:
+        return S, b.obs_names, chrom, len(ref), p["start"].values[order][keep]
     return S, b.obs_names, chrom, len(ref)

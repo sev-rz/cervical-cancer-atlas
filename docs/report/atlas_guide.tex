@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,enumitem,xcolor,hyperref,float,caption}
+\usepackage[T1]{fontenc}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\title{Atlas guide: how the atlas works, every figure and every experiment}
+\author{}\date{}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth]{#1}\caption{#3}\end{figure}}
+\begin{document}
+\maketitle
+This guide goes with \texttt{atlas\_report.pdf}. The report gives results and limitations; this guide explains how each step works, how to read each figure, and what each experiment tested. All numbers are from the corrected run (347,277 cells, 44 samples, 7 datasets, 12,292 genes). Each figure entry has four parts: \textbf{shows} (what is drawn), \textbf{read} (how to read it), \textbf{conclusion} and \textbf{caveat}.
+
+\input{guide_simple.tex}
+
+\section{Data and quality control}
+\subsection*{Experiment: quality control and a dataset-specific rule}
+Every cell must pass the same rules: at least 200 genes, 500--50,000 UMIs, at most 15\% mitochondrial reads, and not a Scrublet doublet. 402,688 raw cells became 347,277. \texttt{SCP1950} is single-nucleus data, so mitochondrial reads are almost absent and a mitochondrial cap does nothing there. It therefore has its own rule (at least 500 genes, at most 10\% mitochondrial reads), checked against the 72,128 nuclei its authors kept: none breaks either limit, so the rule removed one nucleus. The authors' printed upper limits (4,000 genes, 8,000 UMIs) are not used because 5.6\% and 14.5\% of the nuclei they kept exceed them. Scrublet called 0--2 doublets in several \texttt{SCP1950} samples, so doublets are not controlled in that dataset.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule Dataset & Cells after QC\\\midrule
+E-MTAB-12305 & 93,934\\ GSE168652 & 18,136\\ GSE197461 & 28,085\\ GSE208653 & 73,115\\ PRJCA008573 & 36,324\\ S-BSST1035 & 26,588\\ SCP1950 & 71,095\\\bottomrule\end{tabular}\caption{Cells per dataset after quality control.}\end{table}
+
+\fig{qc_overview.png}{1}{Per-sample quality-control metrics.}
+\textbf{Shows:} for each sample the distribution of genes per cell, UMIs per cell and mitochondrial fraction. \textbf{Read:} one group per sample; compare samples, not cells. Differences between datasets (chemistry, nuclei versus cells) are expected and are the reason for batch correction. \textbf{Conclusion:} samples differ in depth and mitochondrial content, so a single threshold set does not fit everyone; \texttt{SCP1950} is clearly nuclei data. \textbf{Caveat:} the figure shows metrics, not a quality verdict.
+
+\section{Integration and benchmark}
+\subsection*{Experiment: which integration method?}
+Five embeddings (PCA without correction, Harmony, Scanorama, scVI, scANVI) were scored on a 60,000-cell sample with ten scIB metrics. Five measure whether \emph{batches mix} (iLISI, KBET, graph connectivity, PCR comparison, BRAS) and five whether \emph{biology is preserved} (isolated labels, k-means NMI, k-means ARI, label silhouette, cLISI). The total is 0.4 batch plus 0.6 biology. Result: scANVI 0.597, Harmony 0.586, scVI 0.584, Scanorama 0.509, PCA 0.506. The top three are close, and scANVI's biology score is optimistic because it was trained with the labels the metric uses.
+
+\fig{scib_table.png}{1}{scIB benchmark on a 60,000-cell sample.}
+\textbf{Shows:} one circle per metric and method; size and colour give the score (0--1); methods are sorted by total. \textbf{Read:} a good method has big circles in both groups. Uncorrected PCA keeps biology but fails batch mixing (iLISI 0.04, KBET 0.06). \textbf{Conclusion:} integration is needed; scANVI, Harmony and scVI are practically equivalent. \textbf{Caveat:} one 60,000-cell sample and circular labels for scANVI.
+
+\fig{umap_before_pca.png}{1}{UMAP of the uncorrected PCA space, coloured by dataset (left) and condition (right).}
+\textbf{Shows:} the same 60,000 cells in the uncorrected space. \textbf{Read:} if one colour forms its own island, that is a batch effect. \textbf{Conclusion:} cells separate by dataset (for example \texttt{SCP1950}), not only by biology. \textbf{Caveat:} UMAP distances between islands are not quantitative.
+
+\fig{umap_after_scanvi.png}{1}{UMAP of the scANVI space, same cells.}
+\textbf{Shows:} the same cells after integration. \textbf{Read:} compare with the previous figure; datasets should overlap inside each cell-type region while condition groups stay visible. \textbf{Conclusion:} datasets mix much better. \textbf{Caveat:} good mixing does not prove no biology was removed; the scIB biology scores are the check.
+
+\section{Lineage annotation}
+\subsection*{Experiment: marker lineages and the SCP1950 check}
+Each cell was scored with marker panels, and each of the 58 Leiden clusters (resolution 1) took its majority lineage: epithelial 27 clusters, T/NK 10, fibroblast 8, B/plasma 4, myeloid 3, smooth-muscle/pericyte 3, endothelial 2, mast 1. Cells: epithelial 126,441; T/NK 84,514; fibroblast 48,304; myeloid 31,767; smooth muscle/pericyte 22,015; endothelial 19,830; B/plasma 11,060; mast 3,346. For \texttt{SCP1950} the authors named cell types; markers alone agreed with them for 34.9\% of 70,998 nuclei, cluster lineages for 73.8\%, but the second number is partly circular because the authors' labels trained scANVI for those cells. The disagreement is large for proliferating clusters, which the authors named as gamma-delta T or vascular cells although their markers (\emph{TOP2A}, \emph{RRM2}) are cell-cycle genes.
+
+\fig{marker_dotplot_lineage.png}{1}{Marker genes per lineage.}
+\textbf{Shows:} for each lineage the marker genes; dot size is the fraction of cells expressing the gene and colour its mean level. \textbf{Read:} each lineage should light up on its own markers and stay pale elsewhere. \textbf{Conclusion:} the eight lineages are separable by classical markers. \textbf{Caveat:} lineages are coarse; no sub-types.
+
+\fig{umap_atlas_overview.png}{1}{UMAP of all 347,277 cells: dataset, condition, training label and scANVI prediction.}
+\textbf{Shows:} four views of the same map. \textbf{Read:} dataset panel for mixing, condition panel for tissue, label panels for lineages. \textbf{Conclusion:} lineages form compact regions; tumor-related conditions concentrate in epithelium. \textbf{Caveat:} sample sizes differ widely between datasets.
+
+\fig{lineage_composition_by_sample.png}{1}{Lineage composition per sample.}
+\textbf{Shows:} one bar per sample, the fraction of each lineage; samples are ordered by condition with a coloured band. \textbf{Read:} compare bars within a condition band. \textbf{Conclusion:} epithelial share rises toward tumors; stromal share is higher in normal and adjacent tissue. \textbf{Caveat:} proportions depend on tissue sampling and dissociation; no test is shown here (see the scCODA experiment).
+
+\fig{umap_by_patient.png}{.85}{UMAP coloured by patient.}
+\textbf{Shows:} the map coloured by patient. \textbf{Read:} immune and stromal cells of different patients should mix, tumor cells may separate by patient. \textbf{Conclusion:} patients mix in non-tumor lineages, and tumor cells form patient-specific groups, which is expected for cancer. \textbf{Caveat:} patient and dataset are partly confounded.
+
+\section{Tumor-cell calling from copy number}
+\subsection*{Experiment: copy-number burden}
+Epithelial cells were compared with the non-epithelial cells of the same dataset. Expression was centred on this reference, clipped, smoothed over 250-gene windows per chromosome (only genes inside the window, so chromosome ends are not dominated by one gene), and the mean absolute signal was the \emph{burden}, then averaged over 15 neighbours. The cutoff, 0.0100, is the 95th percentile of normal epithelium (18,296 cells), so about 5\% of normal cells are called malignant-like by construction. Fixing an edge artifact in the smoothing in an earlier run moved the cutoff from 0.0194 to 0.0101, which shows how much the calls depend on implementation details.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule Condition & CNV-low & Malignant-like\\\midrule
+Normal healthy & 11,949 & 771\\ Normal adjacent & 3,037 & 50\\ HPV-infected normal & 2,395 & 94\\ CIN & 1,868 & 91\\ HSIL & 7,546 & 2,951\\ Lymph-node metastasis & 76 & 1,424\\ Tumor & 14,558 & 79,631\\\bottomrule\end{tabular}\caption{Epithelial cells by class and condition.}\end{table}
+
+\fig{umap_lineage_malignant.png}{1}{Lineage (left) and epithelial tumor-cell calls (right).}
+\textbf{Shows:} lineages, and epithelial cells as CNV-low or malignant-like. \textbf{Read:} malignant-like cells should sit mostly in tumor samples. \textbf{Conclusion:} 85\% of tumor, 95\% of node and 28\% of HSIL epithelial cells are called malignant-like. \textbf{Caveat:} 85\% is high and the calls are provisional.
+
+\fig{cnv_burden_validation.png}{.95}{Burden by condition (left) and check against the SCP1950 authors' malignant labels (right).}
+\textbf{Shows:} burden distributions per condition, and the burden of the authors' malignant nuclei against their other epithelial nuclei. \textbf{Read:} the AUC is the chance that a random author-malignant nucleus has a higher burden than a random other epithelial nucleus (0.5 chance, 1 perfect). \textbf{Conclusion:} the AUC is 0.06 and agreement 15\%: of 40,440 epithelial nuclei, 13,447 are author-malignant but have a \emph{lower} burden. \textbf{Caveat:} the authors' label is a cluster name (cancer stem cell), not a copy-number call, and snRNA-seq is noisy for this signal; which side is wrong is unresolved. An independent arm-level signature check (gain 3q, 18, 1q; loss 3p, 5, 13) is prepared as step 11 and has not been run.
+
+\fig{cnv_heatmap_by_sample.png}{1}{Inferred copy-number signal for six samples.}
+\textbf{Shows:} up to 400 epithelial cells per sample (rows) sorted by burden, 80 reference cells at the bottom, genes in genome order (columns), black lines between chromosomes; side bar red malignant-like, blue CNV-low, grey reference. \textbf{Read:} red means gain-like and blue loss-like signal on one scale; true tumor cells show broad blocks across whole chromosome arms that normal and reference cells lack. \textbf{Conclusion:} samples with clear blocks support the calls; samples without are weak spots. \textbf{Caveat:} a high burden without blocks may be noise or cell-state shifts.
+
+\section{Tumor programs}
+\subsection*{Experiment: NMF per tumor and meta-programs}
+Non-negative matrix factorization was run per tumor with at least 150 malignant-like cells (24 of 27 tumors) at $K=4$ to 9, keeping the top 50 genes per program. Of 936 programs, 134 recurred across $K$ (at least 70\% gene overlap) and across tumors (at least 20\%); UPGMA clustering on Jaccard distance gave 10 meta-programs. MP1 and MP2 are cell cycle (\emph{MKI67}, \emph{TOP2A}, \emph{CCNB1}); MP8 and MP9 are squamous differentiation and keratinization (\emph{CNFN}, \emph{KRT14}, \emph{KRT17}); MP10 immediate-early stress (\emph{FOSB}, \emph{JUN}); MP4 mitochondrial and cytoskeletal genes (60\% of malignant-like cells; cell quality or expression level); MP3 very long genes (\emph{SYNE2}, \emph{NKTR}, \emph{DST}; 15\%; probably technical, nuclei). Each cell was assigned to a program by \texttt{score\_genes} if the runner-up was at most 85\% of the top score, else ``unresolved''. The eight Fan et al.\ programs were scored the same way: 45\% MP1 (stress and mitochondrial genes), 21\% MP6 (squamous keratinization), 19\% unresolved, 4.7\% not malignant.
+
+\fig{program_jaccard_heatmap.png}{.8}{Gene overlap between robust per-tumor programs.}
+\textbf{Shows:} Jaccard similarity of gene lists between programs, ordered by cluster. \textbf{Read:} bright blocks on the diagonal are programs found in many tumors; they define the meta-programs. \textbf{Conclusion:} several clear blocks exist, so some programs recur across patients. \textbf{Caveat:} recurrence does not make a program a tumor-specific state; Gavish et al.\ note that most carcinoma programs resemble normal epithelial ones.
+
+\fig{program_usage_ours.png}{1}{Share of malignant-like cells per sample assigned to each of our 10 meta-programs.}
+\textbf{Shows:} one bar per sample. \textbf{Read:} a sample dominated by one colour uses mainly that program; ``unresolved'' means no clear winner. \textbf{Conclusion:} MP4 dominates, which reflects quality or expression level and should not be interpreted biologically. \textbf{Caveat:} assignment is sensitive to the gene space; an earlier incomplete gene space gave different results.
+
+\fig{program_usage_fan.png}{1}{Share of malignant-like cells per sample assigned to each of the eight Fan et al.\ meta-programs.}
+\textbf{Shows:} the same bars with Fan's published programs. \textbf{Read:} MP1 (stress), MP6 (keratinization) are the large groups. \textbf{Conclusion:} program usage varies by sample, but normal squamous cells also express MP6, so usage alone does not prove malignancy. \textbf{Caveat:} no baseline in normal epithelium has been computed yet.
+
+\section{Metastasis module (one patient)}
+\subsection*{Experiment: lymph node versus primary, descriptive}
+One patient, node \texttt{FUD\_L1} (1,424 malignant-like cells) and primary \texttt{FUD\_T4}. The node is richer in T/NK (48.6\% versus 26.4\%) and myeloid cells (22.5\% versus 12.1\%) and poorer in epithelial cells (18.9\% versus 55.5\%). The 30 nearest atlas neighbours of node tumor cells (scANVI space) come from \texttt{E-MTAB-12305} (57.3\%, the same dataset), \texttt{SCP1950} (17.6\%), \texttt{S-BSST1035} (17.3\%) and \texttt{GSE208653} (3.8\%); 83.1\% carry our mitochondrial MP4, so that comparison is uninformative. Fan MP6 usage was 0.621 (bootstrap 0.595--0.647) in the node and 0.534 (0.518--0.549) in the primary; unresolved 0.228 versus 0.349. A gene-level test with pseudo-replicates (each sample's cells split at random into three, 20 splits) called 6,787 of 11,868 genes significant in at least 90\% of splits, because the two samples differ in patient, dataset and tissue at once; no p-values are reported, and the cell-level Wilcoxon ranking overlaps the pseudo-replicate result in 196 of its top 200 genes.
+
+\fig{umap_metastasis_highlight.png}{.9}{All cells of the node (L1, red) and its primary (T4, green).}
+\textbf{Shows:} where every cell of the two samples lies. \textbf{Read:} red against green overlap means similar cell types. \textbf{Conclusion:} both samples contain all lineages, with different proportions. \textbf{Caveat:} one patient.
+
+\fig{metastasis_L1_neighbours.png}{.9}{Dataset and program of the 30 nearest atlas neighbours of node tumor cells.}
+\textbf{Shows:} where node tumor cells sit among all tumor cells. \textbf{Read:} a tall bar for one dataset means neighbours come from that dataset. \textbf{Conclusion:} mostly the same dataset, so a dataset effect cannot be excluded. \textbf{Caveat:} the programs shown are dominated by the technical MP4.
+
+\fig{metastasis_program_usage.png}{.8}{Fan meta-program usage in node and primary tumor cells with 95\% bootstrap intervals.}
+\textbf{Shows:} usage with intervals from resampling cells. \textbf{Read:} non-overlapping intervals mean a difference between the two samples. \textbf{Conclusion:} the node uses more MP6 and fewer unresolved cells. \textbf{Caveat:} the intervals reflect cell sampling in one patient, not variation between patients.
+
+\section{Precancer to cancer and patient-level statistics}
+\subsection*{Experiment: pseudobulk tumor versus adjacent}
+Counts of all epithelial cells of a sample were added into one profile and compared with pyDESeq2 with a patient term. Six samples from four patients, but only two patients (\texttt{FUD\_P1}, \texttt{FUD\_P2}) have both tumor and adjacent samples; \texttt{FUD\_P3} and \texttt{G168652\_P1} have tumors only, so the test is exploratory. 12,277 genes tested, 321 significant (adjusted $p<0.05$; 130 up, 191 down); strongest lower in tumor: \emph{TP53AIP1}, \emph{SPINK5}, \emph{MAL}, \emph{DCN}, \emph{SPARCL1} (log$_2$ fold change $-5.8$ to $-7.0$).
+\subsection*{Experiment: leave-one-patient-out}
+Leaving out \texttt{FUD\_P3} or \texttt{G168652\_P1} kept about 93\% of the 321 genes significant, same direction for all, rank correlation 1.0; 299 genes stay significant in all runs. Leaving out \texttt{FUD\_P1} or \texttt{FUD\_P2} was impossible (one pair cannot estimate dispersion).
+\subsection*{Experiment: mixed model}
+A model with a patient random intercept (up to 500 cells per sample, 2,000 genes) agreed on effect sizes (rank correlation 0.91) but called 1,593 genes significant against 83 for pseudobulk (82 shared), and many fits reported a singular random-effects covariance. With two informative patients it is far too liberal; it serves only as a direction check.
+\subsection*{Experiment: composition with scCODA}
+A Bayesian model of cell-type proportions. Inclusion probabilities: epithelial 0.99, smooth muscle/pericyte 1.00, endothelial 0.97, fibroblast 0.96; T/NK 0.34, B/plasma 0.35, myeloid 0.31, mast 0.00. Leaving one patient out: epithelial stays 0.94--1.00 and smooth muscle 0.88--1.00, but endothelial falls to 0.82--0.95, fibroblast to 0.81--0.89, and T/NK rises to 0.69 without \texttt{FUD\_P2}. Only epithelial and smooth-muscle results are robust.
+
+\fig{precancer_progression_epithelium.png}{.9}{Epithelial cells across conditions, one point per sample.}
+\textbf{Shows:} the epithelial burden per sample from normal to tumor. \textbf{Read:} each point is a sample, so the spread within a group is sample-to-sample variation. \textbf{Conclusion:} burden rises from normal through HSIL to tumor. \textbf{Caveat:} few samples per group, so no test is shown.
+
+\fig{precancer_program_heatmap.png}{.9}{Mean program scores of epithelial cells per sample.}
+\textbf{Shows:} programs in columns and samples in rows, ordered by condition. \textbf{Read:} warm colours mean higher mean score. \textbf{Conclusion:} program scores shift along the progression, but several are the technical or stress lists. \textbf{Caveat:} descriptive only.
+
+\fig{pseudobulk_volcano_epithelium.png}{.8}{Pseudobulk epithelial differential expression, tumor versus adjacent.}
+\textbf{Shows:} each gene with log fold change (horizontal) and significance (vertical). \textbf{Read:} far left or right and high up means a strong, significant change; positive means higher in tumor. \textbf{Conclusion:} 321 genes pass the threshold, mostly lower in tumor. \textbf{Caveat:} two complete pairs plus two tumor-only patients.
+
+\section{Mapping a new sample}
+\subsection*{Experiment: hold out one dataset}
+The scANVI reference was retrained without \texttt{GSE197461}, a 5$'$ dataset, which was then mapped with scArches (frozen weights). The mapped cells got the right lineage in 96.4\% of 26,823 cells: T/NK 99.1\%, epithelial 98.8\%, fibroblast 97.6\%, myeloid 96.6\%, B/plasma 89.0\%, endothelial 84.5\%, mast 80.7\%, smooth muscle/pericyte 77.3\%. The ``true'' labels are marker labels that scANVI itself was trained on elsewhere, so this shows that mapping reproduces coarse marker lineages in an unseen 5$'$ dataset; it does not test finer cell types, tumor programs or uncertainty.
+
+\fig{umap_mapping_test_GSE197461.png}{.9}{Held-out dataset mapped onto the reference.}
+\textbf{Shows:} reference cells in grey tones and mapped query cells (left), lineage (right). \textbf{Read:} query cells should land in the region of their own lineage. \textbf{Conclusion:} coarse lineages map correctly. \textbf{Caveat:} an easy test; harder ones (rare states, unseen cell types) are not done.
+
+\section{Prepared but not yet run}
+\textbf{Step 11} (\texttt{scripts/11\_validate\_cna\_signature.py}) scores each dataset's malignant-like cells for the arm-level cervical-cancer signature (gains of 1q, 3q, 18; losses of 3p, 5, 13) and compares them with normal epithelium and with CNV-low tumor cells (AUC). It is the independent check for the unresolved \texttt{SCP1950} result.
+\end{document}

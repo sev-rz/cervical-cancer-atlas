@@ -22,7 +22,7 @@ fig_dir, tab_dir = P["results"] / "figures", P["results"] / "tables"
 
 # ---------- 1. overview schematic
 fig, ax = plt.subplots(figsize=(13, 3.6)); ax.set_xlim(0, 13); ax.set_ylim(0, 3.6); ax.axis("off")
-steps = [("Public data", "7 datasets, 44 samples\\nnormal, HPV, CIN, HSIL,\\ntumor, 1 lymph node"), ("QC", "genes, UMI, mito %,\\nScrublet doublets\\n352,375 cells"),
+steps = [("Public data", "7 datasets, 44 samples\\nnormal, HPV, CIN, HSIL,\\ntumor, 1 lymph node"), ("QC", "genes, UMI, mito %,\\nScrublet doublets\\n347,277 cells"),
          ("Integration", "scVI / scANVI\\nbatch = dataset\\nscIB benchmark"), ("Annotation", "marker lineages\\n+ authors' labels\\n(SCP1950)"),
          ("Tumor cells", "copy-number burden\\nvs. normal epithelium"), ("Programs", "per-tumor NMF\\nFan meta-programs"), ("Analyses", "node vs primary\\nprecancer, pseudobulk,\\nscCODA, mapping")]
 w, gap = 1.62, 0.28

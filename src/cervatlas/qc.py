@@ -26,11 +26,20 @@ def call_doublets(a, expected_rate, seed=0):
     return a
 
 
+def effective_qc(a, params):
+    """Global QC thresholds, replaced by the dataset-specific rule (params['qc_overrides']) when the sample's dataset has one."""
+    qc = dict(params["qc"])
+    ds = str(a.obs["dataset"].iloc[0]) if "dataset" in a.obs else ""
+    qc.update((params.get("qc_overrides") or {}).get(ds, {}))
+    return qc
+
+
 def filter_cells(a, qc):
     keep = (
         (a.obs["n_genes_by_counts"] >= qc["min_genes"])
         & (a.obs["total_counts"].between(qc["min_umi"], qc["max_umi"]))
         & (a.obs["pct_counts_mt"] <= qc["max_pct_mito"])
+        & (a.obs["n_genes_by_counts"] <= qc.get("max_genes", float("inf")))
         & (~a.obs["predicted_doublet"].astype(bool))
     )
     a.obs["qc_pass"] = keep.values
@@ -38,7 +47,7 @@ def filter_cells(a, qc):
 
 
 def run_qc(a, params):
-    qc = params["qc"]
+    qc = effective_qc(a, params)
     add_metrics(a)
     n0 = a.n_obs
     call_doublets(a, qc["doublet_expected_rate"], params["seed"])

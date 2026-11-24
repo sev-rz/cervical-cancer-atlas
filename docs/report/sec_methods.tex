@@ -1,21 +1,16 @@
-\section{Methods: what was done, with which package, and where the idea comes from}
+\section{Methods}
 \label{sec:methods}
-All code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{07}; every threshold is in \texttt{config/params.yaml}. Computations ran on the MBZUAI cluster (Python 3.12; CPU nodes, one RTX 5000 Ada GPU for training).
-
-\begin{longtable}{@{}p{2.7cm}p{3.9cm}p{4.7cm}p{4.3cm}@{}}
-\toprule\textbf{Step} & \textbf{Package (version)} & \textbf{What exactly was done} & \textbf{Idea taken from / why}\\\midrule\endhead
-Sample table & \texttt{pandas} & 48 samples, 44 used; copies of the same tumors in \texttt{E-MTAB-11948} and \texttt{S-BSST1035} dropped after checksum comparison & Atlas practice: harmonized metadata (Sikkema 2023, HLCA)\\
-Loading & \texttt{scipy}, \texttt{anndata} 0.13 & One reader per file format; gene symbols as keys; duplicate symbols summed & --\\
-Quality control & \texttt{scanpy} 1.12, \texttt{scrublet} 0.2 & $\ge$200 genes, 500--50,000 UMIs, $\le$15\% mitochondrial reads; doublets removed per sample & Thresholds from Fan et al.\ 2023 (Nat Genet); Scrublet used in Li et al.\ 2022 (Commun Biol)\\
-Gene space / HVG & \texttt{scanpy} (\texttt{seurat\_v3}) & 11,352 shared genes; 2,000 highly variable genes chosen \emph{per dataset} & scIB benchmark (Luecken 2022): batch-aware HVG selection improves integration\\
-Integration & \texttt{scvi-tools} 1.5 (scVI, scANVI) & Batch = dataset; 30 latent dimensions, 2 layers; scVI 60 epochs, scANVI 25 epochs, trained on lineage labels (marker-based; authors' labels for \texttt{SCP1950}; ``unknown'' unlabeled) & scANVI was the top method in the Human Lung Cell Atlas (Sikkema 2023) and scIB (Luecken 2022); scVI: Lopez 2018; scANVI: Xu 2021\\
-Benchmark & \texttt{scib-metrics} 0.6, \texttt{harmonypy} 2.1, \texttt{scanorama} 1.7 & PCA, Harmony, Scanorama, scVI, scANVI on a 60,000-cell sample; 10 metrics (batch correction vs.\ bio-conservation) & Luecken 2022; HLCA weighting of 0.4 batch / 0.6 biology\\
-Lineage labels & \texttt{scanpy} \texttt{score\_genes} & Marker panels (\texttt{config/marker\_genes.yaml}); label = highest score with margin; clusters take their majority lineage (Leiden, resolution 1) & Canonical markers as in Liu 2023, Cao 2023, Fan 2023\\
-Tumor-cell calling & own \texttt{numpy}/\texttt{scipy} code & Per dataset; reference = non-epithelial cells; 250-gene windows per chromosome; per-cell burden = mean $|$signal$|$, smoothed over neighbours; cutoff = 95th percentile of normal epithelium & inferCNV (Patel 2014; Tirosh 2016; Puram 2017); \texttt{infercnvpy} 0.6 crashed on pandas 3, so the algorithm was re-implemented\\
-Programs & \texttt{scikit-learn} 1.9 (NMF), \texttt{scipy} & Per tumor with $\ge$150 malignant cells: NMF $K=4$--9, top 50 genes; keep programs recurring across $K$ ($\ge$70\% overlap) and across tumors ($\ge$20\%); UPGMA on Jaccard distance $\to$ meta-programs; cells scored with \texttt{score\_genes} and assigned if the runner-up is $\le$85\% of the top & Fan et al.\ 2023, after Gavish et al.\ 2023 (Nature)\\
-Reference programs & Fan 2023 gene lists & Eight published tumor meta-programs from the authors' GitHub & Fan 2023\\
-Metastasis module & \texttt{scikit-learn} (k-NN) & Node tumor cells vs.\ paired tumor: nearest neighbours in the scANVI space (k=30), program usage with bootstrap intervals, exploratory Wilcoxon & Descriptive design because n=1 patient\\
-Statistics & \texttt{pydeseq2} 0.5, \texttt{pertpy} 1.4 (scCODA) & Pseudobulk per sample, paired design $\sim$ patient + condition; Bayesian composition model & Squair 2021 (pseudobulk beats cell-level tests); B\"uttner 2021 (scCODA)\\
-Mapping & \texttt{scvi-tools} (scArches) & Reference trained without \texttt{GSE197461}; query mapped with frozen weights & Lotfollahi 2022 (scArches); HLCA\\
-\bottomrule
-\end{longtable}
+Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{11}; all thresholds are in \texttt{config/params.yaml}. Runs were on the MBZUAI cluster (Python 3.12, one GPU for training).
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Samples:} 44 of 48 listed samples used; copies of the same tumors in \texttt{E-MTAB-11948} and \texttt{S-BSST1035} dropped after checksum comparison (\texttt{pandas}).
+\item \textbf{Quality control:} at least 200 genes, 500--50,000 UMIs, at most 15\% mitochondrial reads; Scrublet doublets removed per sample (\texttt{scanpy}, \texttt{scrublet}). \texttt{SCP1950}: only the authors' 72,128 nuclei, at least 500 genes, at most 10\% mitochondrial.
+\item \textbf{Genes:} 12,292 genes shared by all samples; 2,000 highly variable genes per dataset (\texttt{seurat\_v3}).
+\item \textbf{Integration:} scVI and scANVI (\texttt{scvi-tools}), batch = dataset, 30 latent dimensions, 2 layers; 60 epochs (scVI), 25 epochs (scANVI) trained on lineage labels.
+\item \textbf{Benchmark:} PCA, Harmony, Scanorama, scVI and scANVI scored with \texttt{scib-metrics} (10 metrics, batch 0.4 and biology 0.6) on 60,000 cells.
+\item \textbf{Lineages:} marker scores per cell (\texttt{score\_genes}), then the majority lineage of each Leiden cluster (resolution 1); authors' labels for \texttt{SCP1950}.
+\item \textbf{Tumor cells:} own \texttt{numpy} implementation of inferCNV per dataset; reference = non-epithelial cells; 250-gene windows; burden smoothed over 15 neighbors; cutoff = 95th percentile of normal epithelium.
+\item \textbf{Programs:} NMF per tumor with at least 150 malignant-like cells ($K=4$--9, top 50 genes); programs kept if they recur across $K$ ($\ge$70\%) and tumors ($\ge$20\%); UPGMA on Jaccard distance gives meta-programs; cells assigned by \texttt{score\_genes} when the runner-up is at most 85\% of the top score; the eight published Fan et al.\ programs scored the same way.
+\item \textbf{Metastasis:} node tumor cells against the paired primary: 30 nearest neighbors in the scANVI space, program usage with bootstrap intervals, Wilcoxon and pseudo-replicate tests (exploratory, one patient).
+\item \textbf{Statistics:} per-sample pseudobulk with a patient term (\texttt{pydeseq2}); composition with scCODA (\texttt{pertpy}); leave-one-patient-out reruns; mixed model with a patient random intercept (\texttt{statsmodels}).
+\item \textbf{Mapping:} scArches (\texttt{scvi-tools}); reference trained without \texttt{GSE197461}, which was then mapped with frozen weights.
+\end{itemize}
