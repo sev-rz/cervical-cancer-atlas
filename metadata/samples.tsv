@@ -1,1 +1,49 @@
-dataset_id	sample_id	condition	stage	tissue	hpv_status	treatment	assay
+sample_id	dataset	patient_id	condition	histology	stage	hpv	chemistry	input	site	treatment	naive	is_metastatic_tissue	patient_nodal_or_distant_status	loader	path	include	note
+FUD_H1	E-MTAB-12305	FUD_H1	HSIL				10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/H1	yes	
+FUD_H2	E-MTAB-12305	FUD_H2	HSIL				10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/H2	yes	
+FUD_N1	E-MTAB-12305	FUD_P1	normal_adjacent				10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/N1	yes	
+FUD_T1	E-MTAB-12305	FUD_P1	tumor	SCC	IB1		10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/T1	yes	
+FUD_N2	E-MTAB-12305	FUD_P2	normal_adjacent				10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/N2	yes	
+FUD_T2	E-MTAB-12305	FUD_P2	tumor	SCC	IB1		10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/T2	yes	
+FUD_N3	E-MTAB-12305	FUD_P3	normal_adjacent				10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/N3	yes	
+FUD_T3	E-MTAB-12305	FUD_P3	tumor	SCC	IB1		10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/T3	yes	
+FUD_T4	E-MTAB-12305	FUD_P4	tumor	SCC			10x_3prime	whole_cell	cervix	none	yes	no	unknown	mtx_prefix	E-MTAB-12305/T4	yes	primary tumor of the patient whose metastatic node is FUD_L1
+FUD_L1	E-MTAB-12305	FUD_P4	LN_metastasis	SCC			10x_3prime	whole_cell	lymph_node	none	yes	yes	nodal	mtx_prefix	E-MTAB-12305/L1	yes	only public metastatic tissue sample; n=1
+FUD_AD1	S-BSST1035	FUD_AD1	tumor	ADC			10x_3prime	whole_cell	cervix	none	yes	no	unknown	csv_dense	S-BSST1035/AD1.csv	yes	
+FUD_AD2	S-BSST1035	FUD_AD2	tumor	ADC			10x_3prime	whole_cell	cervix	none	yes	no	unknown	csv_dense	S-BSST1035/AD2.csv	yes	
+FUD_AD3	S-BSST1035	FUD_AD3	tumor	ADC			10x_3prime	whole_cell	cervix	none	yes	no	unknown	csv_dense	S-BSST1035/AD3.csv	yes	
+G168652_T	GSE168652	G168652_P1	tumor	SCC		HPV18	10x_3prime	whole_cell	cervix	none	yes	no	unknown	tar_mtx	GSE168652/Tumor	yes	
+G168652_N	GSE168652	G168652_P1	normal_adjacent				10x_3prime	whole_cell	cervix	none	yes	no	unknown	tar_mtx	GSE168652/Normal	yes	
+G197461_SCC_1	GSE197461	G197461_SCC_1	tumor	SCC		HPV58	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917937_SCC_1_	yes	
+G197461_SCC_2	GSE197461	G197461_SCC_2	tumor	SCC		HPV16	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917938_SCC_2_	yes	
+G197461_SCC_3	GSE197461	G197461_SCC_3	tumor	SCC		HPV16	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917939_SCC_3_	yes	
+G197461_ADC_1	GSE197461	G197461_ADC_1	tumor	ADC		HPV16	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917940_ADC_1_	yes	
+G197461_ADC_2	GSE197461	G197461_ADC_2	tumor	ADC		HPV18	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917941_ADC_2_	yes	
+G197461_ADC_3	GSE197461	G197461_ADC_3	tumor	ADC		HPV45	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917942_ADC_3_	yes	
+G197461_ADC_4	GSE197461	G197461_ADC_4	tumor	ADC		negative	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917943_ADC_4_	yes	
+G197461_ADC_5	GSE197461	G197461_ADC_5	tumor	ADC		negative	10x_5prime	whole_cell	cervix	none	yes	no	unknown	mtx_gsm	GSE197461/GSM5917944_ADC_5_	yes	ADC_5 HPV status inferred from series design (2 non-HPV-associated ADC)
+G208653_N_HPV_NEG_1	GSE208653	G208653_N_HPV_NEG_1	normal_healthy			negative	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360680_N_HPV_NEG_1.	yes	
+G208653_N_HPV_NEG_2	GSE208653	G208653_N_HPV_NEG_2	normal_healthy			negative	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360681_N_HPV_NEG_2.	yes	
+G208653_N_1	GSE208653	G208653_N_1	HPV_infected_normal			positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360682_N_1.	yes	
+G208653_N_2	GSE208653	G208653_N_2	HPV_infected_normal			positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360683_N_2.	yes	
+G208653_HSIL_1	GSE208653	G208653_HSIL_1	HSIL			positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360684_HSIL_1.	yes	
+G208653_HSIL_2	GSE208653	G208653_HSIL_2	HSIL			positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360685_HSIL_2.	yes	
+G208653_SCC_4	GSE208653	G208653_SCC_4	tumor	SCC		positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360686_SCC_4.	yes	
+G208653_SCC_5	GSE208653	G208653_SCC_5	tumor	SCC		positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360687_SCC_5.	yes	
+G208653_ADC_6	GSE208653	G208653_ADC_6	tumor	ADC		positive	10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE208653/GSM6360688_ADC_6.	yes	
+G171894_HPV+.1	GSE171894	G171894_HPV+.1	tumor	SCC	IIIC1	positive	BD_Rhapsody	whole_cell	cervix	none	unclear	no	nodal	dense_txt	GSE171894/GSM5236544_HPV+.1.txt.gz	no	EXCLUDED: only normalized values (non-integer, max 7), raw counts withheld by submitter; BD Rhapsody
+G171894_HPV+.2	GSE171894	G171894_HPV+.2	tumor	SCC	IIB	positive	BD_Rhapsody	whole_cell	cervix	none	unclear	no	no	dense_txt	GSE171894/GSM5236545_HPV+.2.txt.gz	no	EXCLUDED: only normalized values (non-integer, max 7), raw counts withheld by submitter; BD Rhapsody
+G171894_HPV-.1	GSE171894	G171894_HPV-.1	tumor	SCC	IIB	negative	BD_Rhapsody	whole_cell	cervix	none	unclear	no	no	dense_txt	GSE171894/GSM5236546_HPV-.1.txt.gz	no	EXCLUDED: only normalized values (non-integer, max 7), raw counts withheld by submitter; BD Rhapsody
+G171894_HPV-.2	GSE171894	G171894_HPV-.2	tumor	SCC	IB2	negative	BD_Rhapsody	whole_cell	cervix	none	unclear	no	no	dense_txt	GSE171894/GSM5236547_HPV-.2.txt.gz	no	EXCLUDED: only normalized values (non-integer, max 7), raw counts withheld by submitter; BD Rhapsody
+PRJCA008573_NC1	PRJCA008573	PRJCA008573_NC1	normal_healthy				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/NC1	yes	normal ectocervix from patients with endometrial cancer
+PRJCA008573_NC2	PRJCA008573	PRJCA008573_NC2	normal_healthy				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/NC2	yes	normal ectocervix from patients with endometrial cancer
+PRJCA008573_NC3	PRJCA008573	PRJCA008573_NC3	normal_healthy				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/NC3	yes	normal ectocervix from patients with endometrial cancer
+PRJCA008573_CIN1	PRJCA008573	PRJCA008573_CIN1	CIN				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CIN1	yes	
+PRJCA008573_CIN2	PRJCA008573	PRJCA008573_CIN2	CIN				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CIN2	yes	
+SCP1950_CCI_1	SCP1950	SCP1950_CCI_1	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_1	yes	flagged module: title says single-nucleus, file info says whole cell
+SCP1950_CCI_2	SCP1950	SCP1950_CCI_2	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_2	yes	flagged module: title says single-nucleus, file info says whole cell
+SCP1950_CCI_3	SCP1950	SCP1950_CCI_3	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_3	yes	flagged module: title says single-nucleus, file info says whole cell
+SCP1950_CCI_4	SCP1950	SCP1950_CCI_4	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_4	yes	flagged module: title says single-nucleus, file info says whole cell
+SCP1950_CCII_1	SCP1950	SCP1950_CCII_1	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_1	yes	flagged module: title says single-nucleus, file info says whole cell
+SCP1950_CCII_2	SCP1950	SCP1950_CCII_2	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_2	yes	flagged module: title says single-nucleus, file info says whole cell
+SCP1950_CCII_3	SCP1950	SCP1950_CCII_3	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_3	yes	flagged module: title says single-nucleus, file info says whole cell

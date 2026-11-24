@@ -1,7 +1,9 @@
-# cell-type markers (fill in)
-epithelial: [EPCAM, KRT5, KRT19]
-t_cell: [CD3D, CD3E]
-b_cell: [MS4A1, CD79A]
-fibroblast: [COL1A1, DCN]
-endothelial: [PECAM1, VWF]
-myeloid: [LYZ, CD68]
+# Lineage marker panels used for marker-based coarse labels and cluster annotation (canonical markers, as in Fan 2023 / Liu 2023 / Cao 2023)
+epithelial: [EPCAM, KRT5, KRT8, KRT18, KRT19, KRT17, SFN, TP63]
+T_NK: [CD3D, CD3E, CD2, TRAC, NKG7, GNLY]
+B_plasma: [MS4A1, CD79A, CD79B, MZB1, JCHAIN]
+myeloid: [LYZ, CD68, CD14, CSF1R, C1QA, LST1, FCGR3A]
+mast: [TPSAB1, TPSB2, CPA3, KIT]
+fibroblast: [COL1A1, COL1A2, DCN, LUM, PDGFRA]
+endothelial: [PECAM1, VWF, CLDN5, RAMP2, PLVAP]
+smooth_muscle_pericyte: [ACTA2, MYH11, RGS5, TAGLN]

@@ -1,0 +1,6 @@
+method	batch_correction	bio_conservation	total	kmeans_nmi	kmeans_ari	silhouette_label	isolated_labels	clisi	bras	ilisi	kbet	graph_connectivity	pcr_comparison
+PCA (no correction)	0.301	0.631	0.499	0.587	0.469	0.556	0.546	0.998	0.681	0.046	0.009	0.771	0.000
+Harmony	0.486	0.645	0.581	0.585	0.518	0.569	0.554	0.997	0.788	0.138	0.111	0.761	0.634
+Scanorama	0.291	0.610	0.482	0.527	0.413	0.563	0.550	0.996	0.712	0.145	0.043	0.489	0.068
+scVI	0.467	0.649	0.577	0.626	0.556	0.533	0.536	0.996	0.827	0.061	0.036	0.793	0.620
+scANVI	0.460	0.682	0.593	0.644	0.589	0.592	0.588	0.999	0.795	0.088	0.042	0.817	0.557
