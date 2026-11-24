@@ -43,22 +43,41 @@ def cluster_lineage(a, cluster_key="leiden", label_key="coarse_label"):
     return maj
 
 
+AUTHOR_LABELS = {   # SCP1950 cell_type__ontology_label -> our lineage (exact labels; checked in scripts/02 and by a test)
+    "malignant cell": "epithelial", "basal cell": "epithelial", "epithelial cell": "epithelial", "keratinocyte": "epithelial",
+    "mesenchymal stem cell": "fibroblast", "mesenchymal stem cell of adipose tissue": "fibroblast",
+    "myofibroblast cell": "smooth_muscle_pericyte", "pericyte": "smooth_muscle_pericyte",
+    "CD8-positive, alpha-beta T cell": "T_NK", "gamma-delta T cell": "T_NK", "regulatory T cell": "T_NK", "natural killer cell": "T_NK",
+    "B cell": "B_plasma", "naive B cell": "B_plasma",
+    "macrophage": "myeloid", "CD141-positive myeloid dendritic cell": "myeloid", "plasmacytoid dendritic cell": "myeloid",
+    "granulocyte monocyte progenitor cell": "myeloid",
+    "endothelial cell": "endothelial", "endothelial cell of vascular tree": "endothelial", "endothelial cell of lymphatic vessel": "endothelial",
+    "neural progenitor cell": "other",
+}
+
+
 def map_author_label(s):
-    """Map SCP1950 author cell-type ontology labels to our lineages."""
-    s = str(s).lower()
-    if "myofibroblast" in s or "pericyte" in s or "smooth" in s:
+    """Map SCP1950 author cell-type ontology labels to our lineages. Exact labels first; unseen labels fall back to whole-word
+    matching (a plain substring test once turned 'malignant cell' into a T cell because it contains 't cell')."""
+    import re
+    s = str(s)
+    if s in AUTHOR_LABELS:
+        return AUTHOR_LABELS[s]
+    t = s.lower()
+    w = lambda pat: re.search(pat, t) is not None
+    if w(r"\b(myofibroblast|pericyte|smooth)"):
         return "smooth_muscle_pericyte"
-    if "t cell" in s or "natural killer" in s:
+    if w(r"\bt cell\b") or w(r"\bnatural killer\b"):
         return "T_NK"
-    if "b cell" in s or "plasma" in s:
+    if w(r"\bb cell\b") or w(r"\bplasma cell\b"):
         return "B_plasma"
-    if any(k in s for k in ("macrophage", "myeloid", "monocyte", "dendritic", "granulocyte")):
+    if w(r"\b(macrophage|myeloid|monocyte|dendritic|granulocyte)"):
         return "myeloid"
-    if "endothelial" in s:
+    if w(r"\bendothelial\b"):
         return "endothelial"
-    if "mesenchymal" in s or "fibroblast" in s:
+    if w(r"\b(mesenchymal|fibroblast)"):
         return "fibroblast"
-    if any(k in s for k in ("basal", "epithelial", "keratinocyte", "malignant")):
+    if w(r"\b(basal|epithelial|keratinocyte|malignant)"):
         return "epithelial"
     return "other"
 
