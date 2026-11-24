@@ -10,7 +10,7 @@ We downloaded the public datasets and wrote one row per sample (a tumor, a norma
 Some ``cells'' are broken (few genes detected, many mitochondrial reads), and some are \emph{doublets}, two cells stuck together that look like one. We removed both, with the same rules for every sample. \emph{Why:} bad cells form fake groups that are mistaken for biology.
 
 \item[3. One list of genes.]
-Each dataset reports a slightly different list of genes. We kept the 11,352 genes that every sample reports, so that every cell is a row of the same 11,352 numbers.
+Each dataset reports a slightly different list of genes. We kept the 12,310 genes that every sample reports, so that every cell is a row of the same 11,352 numbers.
 
 \item[4. Integration (translate between ``dialects'').]
 Cells from one study look more like each other than like cells of the same type from another study, simply because of the lab and the kit. This is called a \emph{batch effect}. We train a small neural network (scVI) that reads a cell's 2,000 most informative genes and writes it as 30 numbers that describe the cell's \emph{biology}, with the study's accent subtracted. A second version (scANVI) is also told, for some cells, what cell type they are, which keeps different cell types from being blended together. \emph{Why:} after this step a T cell from study A sits next to a T cell from study B.

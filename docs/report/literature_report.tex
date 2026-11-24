@@ -124,7 +124,7 @@ I looked at the actual figures of Fan 2023 (Fig.\ 1--2), the Human Lung Cell Atl
 \item \textbf{Nuclei.} Treat \texttt{SCP1950} as its own modality: stricter nuclear filter and consistent-gene restriction as in Wang 2025, plus a run without it as a sensitivity check. \emph{Status:} not done.
 \item \textbf{Mapping.} Report uncertainty and unknown cells as in scArches and HLCA, and test with labels not used in training. \emph{Status:} not done.
 \item \textbf{Figures.} Add the missing figure elements listed above (schematic, labelled UMAPs, patient UMAP, copy-number heatmap per sample, ordered composition bars with group band and statistics, full captions). \emph{Status:} axis labels done; the rest not done.
-\item \textbf{Data integrity.} One sample (\texttt{PRJCA008573\_NC3}) had been loaded from an interrupted, truncated extraction and lacked chromosome 21, 22, X and mitochondrial genes, which removed those genes from the shared gene space of the whole atlas. The loader now checks every extracted file against its size in the archive, and the pipeline is being rerun. \emph{Status:} fix done, rerun in progress.
+\item \textbf{Data integrity.} One sample (\texttt{PRJCA008573\_NC3}) had been loaded from an interrupted, truncated extraction and lacked chromosome 21, 22, X and mitochondrial genes, which removed those genes from the shared gene space of the whole atlas. The loader now checks every extracted file against its size in the archive, and the pipeline was rerun on the corrected data (354,389 cells, 12,310 genes). \emph{Status:} done.
 \item \textbf{Reading.} Read the remaining preprints and the Supporting Information, then update the tags before anything is cited in the main report.
 \end{enumerate}
 \end{document}
