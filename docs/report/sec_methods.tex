@@ -1,6 +1,6 @@
 \section{Methods}
 \label{sec:methods}
-Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{11}; all thresholds are in \texttt{config/params.yaml}. Runs were on the MBZUAI cluster (Python 3.12, one GPU for training).
+Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{16}; all thresholds are in \texttt{config/params.yaml}. Runs were on the MBZUAI cluster (Python 3.12, one GPU for training).
 \begin{itemize}[itemsep=2pt]
 \item \textbf{Samples:} 44 of 48 listed samples used; copies of the same tumors in \texttt{E-MTAB-11948} and \texttt{S-BSST1035} dropped after checksum comparison (\texttt{pandas}).
 \item \textbf{Quality control:} at least 200 genes, 500--50,000 UMIs, at most 15\% mitochondrial reads; Scrublet doublets removed per sample (\texttt{scanpy}, \texttt{scrublet}). \texttt{SCP1950}: only the authors' 72,128 nuclei, at least 500 genes, at most 10\% mitochondrial.
@@ -13,4 +13,5 @@ Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{11}; all thre
 \item \textbf{Metastasis:} node tumor cells against the paired primary: 30 nearest neighbors in the scANVI space, program usage with bootstrap intervals, Wilcoxon and pseudo-replicate tests (exploratory, one patient).
 \item \textbf{Statistics:} per-sample pseudobulk with a patient term (\texttt{pydeseq2}); composition with scCODA (\texttt{pertpy}); leave-one-patient-out reruns; mixed model with a patient random intercept (\texttt{statsmodels}).
 \item \textbf{Mapping:} scArches (\texttt{scvi-tools}); reference trained without \texttt{GSE197461}, which was then mapped with frozen weights.
+\item \textbf{Checks from the literature review:} tumor calls compared with a normal-epithelium reference and an arm-level signature, with purity and a consensus (step 11); program scores in all epithelium, AUCell rescoring (\texttt{decoupler}) and per-cell scores (step 12); NMF reruns without \texttt{SCP1950}, without mitochondrial and ribosomal genes and on consensus cells (step 13); cNMF on three tumors (step 14); scANVI class probabilities and an unseen-lineage test (step 15); cell-level Wilcoxon $p$-values for node versus primary and the adjacent-sample count (step 16).
 \end{itemize}
