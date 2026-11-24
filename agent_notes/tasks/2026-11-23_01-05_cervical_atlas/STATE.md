@@ -52,3 +52,9 @@ autoresearch skill installed to ~/.claude/skills/autoresearch (passive files onl
 ## Assumptions (made off-hours)
 - Fan MP6 dominance and weak SCP1950 validation are reported as limitations, not tuned away.
 - scCODA: numpyro installed (env build 20261122-234412), step 06 rerun.
+
+## Assumptions (made off-hours) 2026-11-24
+- Found bug 6: qc.py drops zero-count genes per sample (filter_genes min_cells=1), shrinking the shared gene space from ~15,000 to 12,292 and removing KRT5, AGR2, POSTN, SERPINB3/4, LCN2, MUC4/5B/16 and 11-15 genes of Fan MP6-MP8. Conservative choice: NOT fixed and NOT rerun while the user is away (a rerun changes every number in the report); documented in the report and guide. Fix = remove the filter_genes call in run_qc, rerun steps 01-16.
+- Fan processed file: ScienceDB server cannot resume over HTTP/2 and returns errors under parallel use; chunked HTTP/1.1 range download was started as a cluster job; if it fails the user can download the file on the Mac (https://china.scidb.cn, file id 5c40984ca6c69a06fb263b34d899107a) and ask for an upload route.
+- Wardhana 2026 preprint could not be located; left open (needs title/DOI from the user).
+- Immune/stromal result sections of the dataset papers were read at summary level only (not needed for atlas decisions); this is stated in the cards and the report.
