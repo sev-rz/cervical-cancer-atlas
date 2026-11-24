@@ -74,7 +74,6 @@ def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_r
     order = np.lexsort((p["start"].values, np.array([_chrom_key(c) for c in p["chromosome"]])))
     b = b[:, order].copy()
     chrom = np.asarray(p["chromosome"].values[order]).astype(str)
-    chrom = chrom[~np.isin(chrom, ["chrX", "chrY"])] if False else chrom
     keep = ~np.isin(chrom, ["chrX", "chrY"])
     b, chrom = b[:, keep].copy(), chrom[keep]
     X = b.X.toarray().astype(np.float32) if hasattr(b.X, "toarray") else np.asarray(b.X, dtype=np.float32)
