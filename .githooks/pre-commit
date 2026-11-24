@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Keep report PDFs in sync with their sources on every commit.
+bash scripts/build_reports.sh && git add docs/report/pdf 2>/dev/null
+exit 0
