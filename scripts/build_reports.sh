@@ -11,12 +11,14 @@ if command -v tectonic >/dev/null; then
   tmp=$(mktemp -d); cp docs/report/literature_report.tex "$tmp"/ && (cd "$tmp" && tectonic literature_report.tex >/dev/null 2>&1) && cp "$tmp/literature_report.pdf" "$out/literature_report.pdf" && echo "built literature_report.pdf" || echo "WARNING: literature report failed to build"
   rm -rf "$tmp"
 else echo "WARNING: tectonic not found, literature PDF not rebuilt"; fi
-best=""
-for f in "$HOME/Desktop/cervical_report_new/atlas_report.pdf" "$HOME/Desktop/cervical_report/atlas_report.pdf"; do
-  [ -f "$f" ] && { [ -z "$best" ] || [ "$f" -nt "$best" ]; } && best="$f"
+for name in atlas_report atlas_guide; do
+  best=""
+  for f in "$HOME/Desktop/cervical_report_new/atlas_report_build/$name.pdf" "$HOME/Desktop/cervical_report_new/$name.pdf" "$HOME/Desktop/cervical_report/$name.pdf"; do
+    [ -f "$f" ] && { [ -z "$best" ] || [ "$f" -nt "$best" ]; } && best="$f"
+  done
+  if [ -n "$best" ] && { [ ! -f "$out/$name.pdf" ] || [ "$best" -nt "$out/$name.pdf" ]; }; then cp "$best" "$out/$name.pdf" && echo "copied newer $name.pdf from $best"; fi
+  if [ -f docs/report/$name.tex ] && [ docs/report/$name.tex -nt "$out/$name.pdf" ]; then
+    echo "WARNING: docs/report/pdf/$name.pdf is OLDER than $name.tex - rebuild on the cluster and pull it, then rerun scripts/build_reports.sh"
+  fi
 done
-if [ -n "$best" ] && { [ ! -f "$out/atlas_report.pdf" ] || [ "$best" -nt "$out/atlas_report.pdf" ]; }; then cp "$best" "$out/atlas_report.pdf" && echo "copied newer atlas_report.pdf from $best"; fi
-if [ -f docs/report/atlas_report.tex ] && [ docs/report/atlas_report.tex -nt "$out/atlas_report.pdf" ]; then
-  echo "WARNING: docs/report/pdf/atlas_report.pdf is OLDER than atlas_report.tex - rebuild on the cluster and pull it (scp), then rerun scripts/build_reports.sh"
-fi
 exit 0
