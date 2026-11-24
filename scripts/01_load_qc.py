@@ -9,7 +9,7 @@ from joblib import Parallel, delayed
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cervatlas import load_params, project_paths
-from cervatlas.io import load_sample
+from cervatlas.io import load_sample, restrict_to_author_nuclei
 from cervatlas.qc import run_qc
 
 params = load_params()
@@ -34,6 +34,8 @@ def _one(row):
     out_path = P["interim"] / "qc" / f"{row['sample_id']}.h5ad"
     try:
         a = load_sample(row, P["raw"], P["interim"])
+        if row["dataset"] == "SCP1950":
+            a = restrict_to_author_nuclei(a, P["raw"])
         out, metrics, stats = run_qc(a, params)
         out.write_h5ad(out_path)
         return metrics, stats

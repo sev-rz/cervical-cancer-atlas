@@ -117,3 +117,14 @@ def _scp(root, name, row):
     md = pd.read_csv(root / "metadata" / "metadata.txt", sep="\t", skiprows=[1], index_col=0, usecols=["NAME", "cell_type__ontology_label"])
     a.obs["author_cell_type"] = md["cell_type__ontology_label"].reindex(pd.Series(bc).str.replace(r"-1$", "", regex=True)).values
     return a
+
+
+def restrict_to_author_nuclei(a, raw):
+    """SCP1950: keep only the nuclei the authors kept after their own quality control (Liu et al. 2023, J Exp Clin Cancer Res:
+    genes 500-4,000 per nucleus, UMI cap, mitochondrial cap). Their metadata lists 72,128 nuclei; the matrices hold about 8,700 more
+    barcodes that they removed. Authors' barcodes lack the '-1' suffix."""
+    md = pd.read_csv(Path(raw) / "SCP1950" / "metadata" / "metadata.txt", sep="\t", skiprows=[1], usecols=["NAME"])
+    kept = set(md["NAME"])
+    sample = str(a.obs["sample_id"].iloc[0]).replace("SCP1950_", "")
+    key = sample + "_" + a.obs["barcode"].astype(str).str.replace(r"-1$", "", regex=True)
+    return a[key.isin(kept).values].copy()
