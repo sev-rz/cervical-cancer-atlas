@@ -58,3 +58,8 @@ autoresearch skill installed to ~/.claude/skills/autoresearch (passive files onl
 - Fan processed file: ScienceDB server cannot resume over HTTP/2 and returns errors under parallel use; chunked HTTP/1.1 range download was started as a cluster job; if it fails the user can download the file on the Mac (https://china.scidb.cn, file id 5c40984ca6c69a06fb263b34d899107a) and ask for an upload route.
 - Wardhana 2026 preprint could not be located; left open (needs title/DOI from the user).
 - Immune/stromal result sections of the dataset papers were read at summary level only (not needed for atlas decisions); this is stated in the cards and the report.
+
+## Update 2026-11-24 (user approved the gene-space fix)
+- Bug 6 fixed and the whole pipeline rerun (347,281 cells, 16,090 genes). Bug 7: step 03 reused a stale scIB table; fixed with scripts/03b_benchmark_only.py (new ranking: Harmony 0.595, scVI 0.584, scANVI 0.583).
+- New results are in results/tables; old ones in results/genebug_backup_20261124. Report and guide rewritten from the new tables.
+- Fan chunked download job and an automatic file-check job were left running on the gpu partition.
