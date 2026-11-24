@@ -11,7 +11,7 @@ if command -v tectonic >/dev/null; then
   tmp=$(mktemp -d); cp docs/report/literature_report.tex "$tmp"/ && (cd "$tmp" && tectonic literature_report.tex >/dev/null 2>&1) && cp "$tmp/literature_report.pdf" "$out/literature_report.pdf" && echo "built literature_report.pdf" || echo "WARNING: literature report failed to build"
   rm -rf "$tmp"
 else echo "WARNING: tectonic not found, literature PDF not rebuilt"; fi
-for name in atlas_report atlas_guide; do
+for name in atlas_report; do
   best=""
   for f in "$HOME/Desktop/cervical_report_new/atlas_report_build/$name.pdf" "$HOME/Desktop/cervical_report_new/$name.pdf" "$HOME/Desktop/cervical_report/$name.pdf"; do
     [ -f "$f" ] && { [ -z "$best" ] || [ "$f" -nt "$best" ]; } && best="$f"

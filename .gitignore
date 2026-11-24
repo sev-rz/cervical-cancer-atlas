@@ -57,3 +57,8 @@ trash/*
 .claude/
 agent_notes/**/vis/
 agent_notes/**/artifacts/
+
+# atlas guide lives only on the local machine (~/Desktop/atlas_guide)
+docs/report/atlas_guide.*
+docs/report/guide_simple.tex
+docs/report/pdf/atlas_guide.pdf
