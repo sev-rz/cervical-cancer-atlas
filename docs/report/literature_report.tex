@@ -30,6 +30,30 @@ Two-column PDF text extracted from journals is partly garbled; where I quote a n
 \item Preprints Chang 2026, Hafemeister 2023, Wardhana 2026 (abstract only so far; open on bioRxiv).
 \end{itemize}
 
+\section*{Update 2026-11-24: reading cards for the datasets we use}
+After the table below was written I read the dataset papers again in more depth and saved one card per paper (\texttt{docs/literature/cards/}). The cards give the exact parts read; where a card is more thorough than the \RS{T} tag in the table, the card is the current status. A paper counts as a method source only for the parts listed here.
+\begin{longtable}{@{}p{3.6cm}p{2.6cm}p{8.6cm}@{}}
+\toprule \textbf{Paper (card)} & \textbf{Dataset} & \textbf{Parts read; still missing}\\\midrule\endhead
+Li\,\&\,Hua 2022, Front Immunol, metastasis (01) & \texttt{E-MTAB-12305} & Full text; supplementary tables and figures not read.\\
+Liu X 2023, JECCR (02) & \texttt{SCP1950} & Background, Methods, Results (clusters, macrophages, T, B, DC), Discussion; later results and proteomics skimmed.\\
+Liu 2023, Sci Adv (03) & \texttt{PRJCA008573} & First half of Results, Methods, Discussion; later results skimmed; supplement not read.\\
+Guo 2023 (04) & \texttt{GSE208653} & Introduction, Results, Discussion. \textbf{Methods not in the copy I have}: QC thresholds unread. Needs PDF or supplement.\\
+Li 2023, J Med Virol (05) & \texttt{S-BSST1035} & Abstract, Methods and first results; later results skimmed.\\
+Li 2023, HPV (06) & \texttt{GSE168652} & Methods and first results; rest skimmed.\\
+Chen 2025, EOCC (07) & \texttt{GSE197461} & Methods, data sources, limitations; results skimmed.\\
+Qiu 2023, Cancer Commun (08) & \texttt{GSE197461} & Methods (scRNA, CNV, TCR), inclusion, limitations; results skimmed.\\
+Li\,\&\,Hua 2022, Commun Biol (09) & \texttt{E-MTAB-11948} & Results opening, CNA paragraph, Methods, data availability; rest skimmed.\\
+Wang 2025, Sci Rep (10) & combined & Abstract, Methods, atlas-construction results; later results skimmed.\\
+Fan 2023, Nat Genet (11) & \texttt{HRA004971} & Abstract, Results (atlas, meta-programs), Methods (QC, BBKNN, NMF rules, scoring), Discussion; spatial and clinical-trial parts not read.\\
+Xia 2025 (12) & \texttt{GSE208653} (re-analysis) & Methods, data collection, start of Results; spatial niches skimmed.\\
+Cao 2023, EMBO J (13) & \texttt{HRA001742} & Methods in full from supplied PDF (text partly garbled); results skimmed.\\
+Zhang 2023, EBioMedicine (14) & \texttt{HRA005765} subset & Abstract, Methods, results opening, limitations; rest skimmed.\\
+Sandoval 2026, Cancer Res (15) & \texttt{GSE297041} & Introduction, Methods, legends; results skimmed.\\
+Li\,\&\,Hua 2022, Front Immunol, premalignant (16) & \texttt{E-MTAB-12305} & Methods, abstract, design, limitations; results skimmed.\\
+\bottomrule
+\end{longtable}
+\textbf{Not finished:} Li\,\&\,Hua 2023 Cancer Commun letter (main text only; supplement missing), Wardhana 2026 preprint (abstract only), Guo 2023 Methods (missing), the OpenEvidence list beyond the papers above. Bugs and limitations found while reading are in card 00.
+
 \section{Summary: what matters for our atlas}
 \begin{enumerate}[itemsep=3pt]
 \item \textbf{Our quality control is inside the range the field uses.} The cervical papers use $\ge$200 genes (all), mitochondrial caps of 10--25\% (Liu 20\%, Li\,\&\,Hua 10\%, Xia 15\%, EOCC study 20\%, a TSPAN1 study 25\%), upper gene limits of 2,500--6,000, and DoubletFinder or Scrublet for doublets. Ours: 200 genes, 500--50,000 UMIs, 15\% mitochondrial, Scrublet. One paper that uses \texttt{SCP1950} (Wang 2025) filters nuclei at $<$1\% mitochondrial reads, which we did not do.
