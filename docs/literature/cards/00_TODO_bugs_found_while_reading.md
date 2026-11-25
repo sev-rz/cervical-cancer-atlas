@@ -12,3 +12,5 @@ qc.py `sc.pp.filter_genes(out, min_cells=1)` drops genes with zero counts in eac
 
 ## Bug 6 FIXED (2026-11-24, user approved): qc.py no longer drops zero-count genes per sample; the whole pipeline (steps 01-16) was rerun. Shared gene space 16,090 genes (was 12,292); KRT5, AGR2, POSTN, SERPINB3/4, LCN2, MUC5B now present. Old outputs are in results/genebug_backup_20261124/ and data/processed/genebug_backup_20261124/ on the cluster.
 ## Bug 7 (found during the rerun): step 03 skips the scIB benchmark when results/tables/scib_results.tsv already exists, so a rerun silently reused the old benchmark (and the before/after UMAPs); fixed by running scripts/03b_benchmark_only.py. Always delete scib_results.tsv before a rerun. Step 01b also expects _rerun QC files (empty stand-ins were created).
+
+## Item 5 resolved (2026-11-26): the adjacent normal of GSE168652 contains only 62 epithelial cells (Li 2021 Mol Ther Nucleic Acids, card 20), so the pair cannot be recovered by lowering min_cells; FUD_N3 still to check.
