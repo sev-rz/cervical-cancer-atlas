@@ -1,0 +1,6 @@
+# Wang F, Yue S, ... Yue J, Liu C. npj Precis Oncol 2024;8:145 (doi 10.1038/s41698-024-00637-3; PMC11252146) - PRJCA026222 / OMIX006446 (the "Liu C TRM" dataset)
+Read status: FULL main text (PMC full text: introduction, all results, discussion, methods, limitations). Supplement not read.
+Design: 38,572 T cells (CD2+ CD3D+) from 11 cervical cancer and 5 normal cervical tissues; 12,945 tissue-resident memory T cells (ITGAE>0.5) and 25,627 non-TRMs. New data: 3 HPV16+ tumors (stage IIIC and IB2 adenocarcinoma, IB2 SCC), FACS-sorted live CD45+CD3+ cells (7-AAD-), 10x. The other 8 tumors and 5 normals are previously published data (refs 45, 46: probably Cao 2023 and Liu 2023 data).
+Methods: Seurat 4.2.0, DoubletFinder, Harmony, t-SNE, GO/GSEA, UCell, CellChat, TCGA GSVA survival; QC thresholds not stated ("high mitochondrial content or low gene counts").
+Authors' limits: small sample, HPV status of some normals unknown, no functional validation, no spatial data.
+Relevance for us: (1) PRJCA026222 is a SORTED T-CELL dataset, not a normal-cervix reference as our catalog said: it cannot supply normal epithelium (confirms the controlled-access list entry in sources.tsv); (2) its normals/tumors partly re-use already public data, so adding it risks double counting; (3) nothing to take for tumor-cell calling or programs.

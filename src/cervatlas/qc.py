@@ -53,7 +53,8 @@ def run_qc(a, params):
     call_doublets(a, qc["doublet_expected_rate"], params["seed"])
     metrics = a.obs[["sample_id", "total_counts", "n_genes_by_counts", "pct_counts_mt", "pct_counts_hb", "doublet_score", "predicted_doublet"]].copy()
     out = filter_cells(a, qc)
-    sc.pp.filter_genes(out, min_cells=1)
+    # genes are NOT filtered per sample: dropping zero-count genes here made the shared gene space (intersection over samples) lose
+    # KRT5, AGR2, POSTN, SERPINB3/4 and others (bug found 2026-11-24); later steps filter genes on the combined data
     stats = {"sample_id": a.obs["sample_id"].iloc[0], "cells_raw": n0, "doublets": int(a.obs["predicted_doublet"].sum()),
              "cells_qc": out.n_obs, "median_genes": float(out.obs["n_genes_by_counts"].median()),
              "median_umi": float(out.obs["total_counts"].median()), "median_mito": float(out.obs["pct_counts_mt"].median())}

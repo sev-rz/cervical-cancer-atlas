@@ -4,7 +4,7 @@ Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{16}; all thre
 \begin{itemize}[itemsep=2pt]
 \item \textbf{Samples:} 44 of 48 listed samples used; copies of the same tumors in \texttt{E-MTAB-11948} and \texttt{S-BSST1035} dropped after checksum comparison (\texttt{pandas}).
 \item \textbf{Quality control:} at least 200 genes, 500--50,000 UMIs, at most 15\% mitochondrial reads; Scrublet doublets removed per sample (\texttt{scanpy}, \texttt{scrublet}). \texttt{SCP1950}: only the authors' 72,128 nuclei, at least 500 genes, at most 10\% mitochondrial.
-\item \textbf{Genes:} 12,292 genes shared by all samples; 2,000 highly variable genes per dataset (\texttt{seurat\_v3}).
+\item \textbf{Genes:} 16,090 genes shared by all samples; 2,000 highly variable genes per dataset (\texttt{seurat\_v3}).
 \item \textbf{Integration:} scVI and scANVI (\texttt{scvi-tools}), batch = dataset, 30 latent dimensions, 2 layers; 60 epochs (scVI), 25 epochs (scANVI) trained on lineage labels.
 \item \textbf{Benchmark:} PCA, Harmony, Scanorama, scVI and scANVI scored with \texttt{scib-metrics} (10 metrics, batch 0.4 and biology 0.6) on 60,000 cells.
 \item \textbf{Lineages:} marker scores per cell (\texttt{score\_genes}), then the majority lineage of each Leiden cluster (resolution 1); authors' labels for \texttt{SCP1950}.

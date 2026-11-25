@@ -6,8 +6,8 @@
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
 \newcommand{\RS}[1]{\textbf{[#1]}}
 \title{Literature review for the cervical cancer atlas:\\ what the papers did and what matters for us}
-\author{Zhao lab --- cervical cancer atlas project}
-\date{\today}
+\author{}
+\date{}
 \begin{document}
 \maketitle
 
@@ -25,9 +25,9 @@ Two-column PDF text extracted from journals is partly garbled; where I quote a n
 \section*{Access status}
 \textbf{Nothing is blocked now.} You supplied PDFs for Fan 2023, Gavish 2023, Mereu 2020, Li 2023 (J Med Virol), Li and Hua 2023 (Cancer Commun), Lei 2026, Han 2024 and a 2026 review; they are in \texttt{papers\_atlas/}. Still open for you (only if you want them read in full):
 \begin{itemize}[itemsep=1pt]
-\item Li and Hua 2023, Cancer Commun: the \textbf{Supporting Information} (methods and Table S1). The PMC copy may carry it: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10508137/}.
+\item Li and Hua 2023, Cancer Commun: Supporting Information obtained from Europe PMC and read (2026-11-24); it gives no data accession.
 \item Read from PubMed Central in this pass (targeted): Zhang 2023, Sandoval 2026, CopyKAT, Numbat, SCEVAN, Ivich and Greene 2026.
-\item Preprints Chang 2026, Hafemeister 2023, Wardhana 2026 (abstract only so far; open on bioRxiv).
+\item Preprints Chang 2026 and Hafemeister 2023 (abstract only so far; open on bioRxiv). \textbf{Wardhana 2026 could not be located} by a title search of PubMed, bioRxiv and the web; I need its title or DOI from you.
 \end{itemize}
 
 \section*{Update 2026-11-24: reading cards for the datasets we use}
@@ -37,7 +37,10 @@ After the table below was written I read the dataset papers again in more depth 
 Li\,\&\,Hua 2022, Front Immunol, metastasis (01) & \texttt{E-MTAB-12305} & Full text; supplementary tables and figures not read.\\
 Liu X 2023, JECCR (02) & \texttt{SCP1950} & Background, Methods, Results (clusters, macrophages, T, B, DC), Discussion; later results and proteomics skimmed.\\
 Liu 2023, Sci Adv (03) & \texttt{PRJCA008573} & First half of Results, Methods, Discussion; later results skimmed; supplement not read.\\
-Guo 2023 (04) & \texttt{GSE208653} & Introduction, Results, Discussion. \textbf{Methods not in the copy I have}: QC thresholds unread. Needs PDF or supplement.\\
+Guo 2023 (04) & \texttt{GSE208653} & Introduction, Results, Discussion, and now the Methods from the supplement PDF (Europe PMC): QC mean$\pm$2 SD of UMI and genes and $>$10\% mitochondrial; all epithelial cells entered inferCNV as the ``malignant'' group.\\
+Li\,\&\,Hua 2023 letter, supplement (19) & --- & Supporting Information read (methods, Table S1): 8 samples (2 HPV-negative normal, 2 HPV-positive normal, 2 AIS, 2 HSIL); $>$10\% mito removed; no accession given (data on request).\\
+Wang 2024, npj Precis Oncol (17) & \texttt{PRJCA026222} & Full text: FACS-sorted CD3$^+$ T cells only (not a normal-cervix reference).\\
+Wang 2025, J Cancer (18) & \texttt{HRA001742}, \texttt{HRA007492} & Methods, epithelial results, limits; immune/stromal results skimmed. Primaries of localized, regional and metastatic patients; all epithelial cells treated as malignant.\\
 Li 2023, J Med Virol (05) & \texttt{S-BSST1035} & Abstract, Methods and first results; later results skimmed.\\
 Li 2023, HPV (06) & \texttt{GSE168652} & Methods and first results; rest skimmed.\\
 Chen 2025, EOCC (07) & \texttt{GSE197461} & Methods, data sources, limitations; results skimmed.\\
@@ -52,7 +55,7 @@ Sandoval 2026, Cancer Res (15) & \texttt{GSE297041} & Introduction, Methods, leg
 Li\,\&\,Hua 2022, Front Immunol, premalignant (16) & \texttt{E-MTAB-12305} & Methods, abstract, design, limitations; results skimmed.\\
 \bottomrule
 \end{longtable}
-\textbf{Not finished:} Li\,\&\,Hua 2023 Cancer Commun letter (main text only; supplement missing), Wardhana 2026 preprint (abstract only), Guo 2023 Methods (missing), the OpenEvidence list beyond the papers above. Bugs and limitations found while reading are in card 00.
+\textbf{Obtained 2026-11-24:} Guo 2023 methods and supplement (Europe PMC), Li\,\&\,Hua 2023 Cancer Commun supplement, Fan 2023 supplementary note and Table S1 (Springer), Wang 2025 J Cancer, Wang 2024 TRM paper, Liu X 2023 full text. \textbf{Still open:} the Wardhana 2026 preprint (cannot be found by title; needs the DOI or title from you), Fan Tables S2--S12 beyond their names, and the immune and stromal results sections of most dataset papers, which were read at summary level only because they do not change the atlas decisions. Bugs and limitations found while reading are in card 00.
 
 \section{Summary: what matters for our atlas}
 \begin{enumerate}[itemsep=3pt]
@@ -93,7 +96,7 @@ Zhang 2023, EBioMedicine (cervical stem-like cells; PMC10277926) & About 122,400
 Fan 2023, Nat Genet (\texttt{HRA004971}) & 14 treatment-naive SCC plus 3 healthy-donor normals, 163,880 cells; spatial transcriptomics and proteomics; 21-patient neoadjuvant chemotherapy plus immunotherapy cohort & Genes $>$200, UMI 500--30,000, mitochondrial $<$15\%; Scanpy; BBKNN by patient; Leiden 1. NMF per tumor with $>$150 tumor cells, $K{=}4$--9 (39 programs per tumor, 468 in total); robust if $\ge$70\% overlap across $K$, $\ge$20\% with another tumor, $\le$20\% inside the tumor; 80 robust programs; UPGMA on Jaccard gave 8 meta-programs. Cells scored with \texttt{score\_genes}, assigned to the top program unless the second is $>$85\% of it (``unresolved''). inferCNV with normal epithelium as control & Our program rules are copied from this paper and the 85\% rule is confirmed in its methods. Chemotherapy shifted tumors toward the immune-interacting state (their trial data, needs larger cohorts), relevant to the treated cohorts we flag. Authors state limited sample size. \textbf{The malignant-cell definition is not spelled out in the passages I found.} & T\\
 Li 2023, J Med Virol (\texttt{S-BSST1035}; doi 10.1002/jmv.28857) & 3 SCC plus 3 adenocarcinoma, 61,723 cells; also checked against Liu 2023 data & $<$200 genes, $<$800 UMI, $>$20\% mitochondrial removed; Harmony; inferCNV on epithelial/tumor clusters; Wilcoxon markers with FDR $<$0.01; cell-type proportions compared with TCGA by CIBERSORTx & Source of the adenocarcinoma samples (AD1--3). Raw data on request; cohort size listed as a limitation. & T\\
 Pu 2026, Mol Cell Biochem (review) & Review of single-cell sequencing in cervical cancer (technologies, heterogeneity, HPV, metastasis, therapy) & No new data & Useful map of the field; I read only the abstract, intro and sections on limitations and metastasis, so do not cite it as a method source. & T\\
-Wang 2025, J Cancer & Stage table for \texttt{HRA007492} & Page and tables only & Not read. & N\\
+Wang 2025, J Cancer & Stage table for \texttt{HRA007492} & Methods and epithelial results read (card 18); immune/stromal results skimmed & Controlled access. & T\\
 Sandoval 2026, Cancer Res (\texttt{GSE297041}) & Two longitudinal cohorts sampled before and during chemoradiation; 15 patients in cohort 1; scRNA-seq plus mouse models and flow cytometry & Cell Ranger and Seurat 3.1.2; marker-based annotation; Wilcoxon on cells; CellChat; HPV 16/18/45 expression quantified from the single-cell reads (HPV enrichment mapping) & Treated cohort, flagged in our atlas. Shows HPV can be read from raw data, which most of our processed matrices cannot. Methods text is brief on QC. & T\\
 \bottomrule
 \end{longtable}
