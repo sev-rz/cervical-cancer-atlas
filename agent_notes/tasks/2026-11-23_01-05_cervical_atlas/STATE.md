@@ -63,3 +63,11 @@ autoresearch skill installed to ~/.claude/skills/autoresearch (passive files onl
 - Bug 6 fixed and the whole pipeline rerun (347,281 cells, 16,090 genes). Bug 7: step 03 reused a stale scIB table; fixed with scripts/03b_benchmark_only.py (new ranking: Harmony 0.595, scVI 0.584, scANVI 0.583).
 - New results are in results/tables; old ones in results/genebug_backup_20261124. Report and guide rewritten from the new tables.
 - Fan chunked download job and an automatic file-check job were left running on the gpu partition.
+
+## Assumptions (made off-hours) 2026-11-26 (user left and asked me to do the quick fixes alone)
+- All quick fixes write NEW outputs (suffix _v2/_v3, steps 18-22); the main pipeline outputs and the committed report numbers were not changed.
+- Immune/stromal filter (step 19): marker-based cell filtering removed only ~0.5% of malignant-like cells, so the v3 program set (19b) also excludes immune, stromal, housekeeping and mito/ribo genes from the NMF gene space; v3 is the proposed replacement program set, v2 is kept for comparison.
+- CopyKAT could not be installed (curl, fs, RcppParallel, parallelDist fail to compile: system libraries missing); not forced via conda. SCEVAN not tried for the same reason.
+- OOD mapping: steps 15 and 21 masked B/plasma labels but left the cells in the reference; step 21b removes the cells (fair test).
+- Fan label transfer maps Fan 'Myocyte' to our smooth_muscle_pericyte and folds our mast into myeloid; 54% agreement for pericytes is partly a label-definition difference.
+- Nothing from steps 18-22 is committed yet; scripts and the rebuilt report are staged in the view folder for the user to pull.
