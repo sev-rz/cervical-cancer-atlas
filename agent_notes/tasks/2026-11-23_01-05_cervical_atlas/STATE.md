@@ -71,3 +71,9 @@ autoresearch skill installed to ~/.claude/skills/autoresearch (passive files onl
 - OOD mapping: steps 15 and 21 masked B/plasma labels but left the cells in the reference; step 21b removes the cells (fair test).
 - Fan label transfer maps Fan 'Myocyte' to our smooth_muscle_pericyte and folds our mast into myeloid; 54% agreement for pericytes is partly a label-definition difference.
 - Nothing from steps 18-22 is committed yet; scripts and the rebuilt report are staged in the view folder for the user to pull.
+
+## Update 2026-11-26 (literature, Tier 2 finished) and Assumptions (made off-hours)
+- All Tier 2 dataset papers have main text read in full (cards 02-20, literature_report.tex updated, PDF refreshed). New card 20 = primary GSE168652 paper; card 08 renamed (Qu, not Qiu); papers_atlas/ files renamed to Author_Year_Journal_dataset.pdf.
+- Assumption: the 'Tier 3 atlas-needed' list was not stored in the repo or notes; conservative reading = method/analysis papers our pipeline relies on (scIB, scArches, scCODA, Squair 2021, cNMF, HLCA). These are still targeted reads (tag T); not fully read. Flag to user.
+- Still unread: Cao 2023 Discussion/Expanded View; supplements of Liu 2023, Fan 2023 Extended Data, Wang 2024 TRM; Wardhana 2026 (title/DOI needed).
+- Open items surfaced by reading (not acted on): add neutrophil lineage; load GSE297041 pre-RT only; check FUD_N3 epithelial count; SPP1+ macrophage replication; check AGR2/MUC5B/POSTN markers in node-vs-primary.
