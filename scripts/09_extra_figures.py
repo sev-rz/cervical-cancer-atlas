@@ -77,7 +77,7 @@ axg.imshow([[cond_order.index(cond_of[s_]) if cond_of[s_] in cond_order else 0 f
            cmap=matplotlib.colors.ListedColormap([cond_col[c] for c in cond_order]), vmin=-0.5, vmax=len(cond_order) - 0.5)
 axg.set_yticks([]); axg.set_xticks(range(len(ordered))); axg.set_xticklabels(ordered, rotation=90, fontsize=6)
 h_, l_ = axb.get_legend_handles_labels()
-fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=plt.get_cmap("tab20")(i / 20)) for i in range(len(l_))], labels=l_, loc="upper left", bbox_to_anchor=(0.905, 0.88), frameon=False, fontsize=8, title="lineage")
+fig.legend(handles=h_, labels=l_, loc="upper left", bbox_to_anchor=(0.905, 0.88), frameon=False, fontsize=8, title="lineage")
 fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=cond_col[c]) for c in cond_order], labels=cond_order, loc="center left", bbox_to_anchor=(0.905, 0.3), frameon=False, fontsize=8, title="condition")
 fig.savefig(fig_dir / "lineage_composition_by_sample.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 

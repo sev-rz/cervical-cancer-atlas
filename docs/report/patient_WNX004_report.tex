@@ -188,7 +188,7 @@ A shared arm-level pattern like this marks one clone, which is what malignant ce
 \subsection{Programs: only the quality program}
 Program scores add little here. Of the malignant-like cells, 98.6\% are assigned to the atlas's MP10 and 95.9\% to Fan MP1, against 66.1\% and 51.1\% of atlas malignant-like cells. Both programs are dominated by mitochondrial and stress genes and track cell quality (atlas report, step 12). In this stressed, high-mitochondrial sample they swamp every other program, so no tumor-cell state can be read from them.
 
-\section{\emph{SPP1}-high macrophages, with an ambient-RNA caveat}\label{sec:spp1}
+\section{\emph{SPP1}-high macrophages, with an ambient-RNA limitation}\label{sec:spp1}
 \emph{SPP1} is the second most abundant transcript in the raw BD output, and it makes up 1.6\% of all molecules after quality control. Detection rates cannot show which cells make it: at a matched depth of 5,000 UMIs, \emph{SPP1} is detected in 95\% of the patient's T/NK cells and 97\% of its B cells, against at most 25\% of T/NK cells in any atlas sample. That is ambient RNA, so the detection ranking in \cref{fig:spp1} overstates the patient. Expression levels are more informative. The patient's myeloid cells carry 150 \emph{SPP1} counts per 10,000, the highest of 41 atlas samples (next: \texttt{G197461\_ADC\_4} with 143), against 30 in its own T/NK cells. Even after removing an ambient level of that size, the macrophages remain among the most \emph{SPP1}-high in the atlas. \emph{SPP1}$^{+}$ macrophages recur in cervical tumors in the public data, for example Liu et al.\ 2023 (\emph{Sci Adv}; full text read) and Xia et al.\ 2025 (\emph{npj Precis Oncol}; full text read).
 
 \begin{figure}[H]
