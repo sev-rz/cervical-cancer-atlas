@@ -47,3 +47,27 @@ SCP1950_CCI_4	SCP1950	SCP1950_CCI_4	tumor		Stage-I		10x_3prime_v3	unclear	cervix
 SCP1950_CCII_1	SCP1950	SCP1950_CCII_1	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_1	yes	flagged module: title says single-nucleus, file info says whole cell
 SCP1950_CCII_2	SCP1950	SCP1950_CCII_2	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_2	yes	flagged module: title says single-nucleus, file info says whole cell
 SCP1950_CCII_3	SCP1950	SCP1950_CCII_3	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_3	yes	flagged module: title says single-nucleus, file info says whole cell
+G236738_P1_TN	GSE236738	G236738_P1	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE236738/GSM7574777_FXW.	yes	before CCRT (treatment-naive)
+G236738_P1_CCRT	GSE236738	G236738_P1	tumor_treated				10x_unspecified	whole_cell	cervix	CCRT	no	no	unknown	mtx_gsm_dot	GSE236738/GSM7574778_FXW2.	yes	after concurrent chemoradiotherapy: exclude from untreated comparisons
+G236738_P2_TN	GSE236738	G236738_P2	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE236738/GSM7574779_SBJ.	yes	before CCRT (treatment-naive)
+G236738_P2_CCRT	GSE236738	G236738_P2	tumor_treated				10x_unspecified	whole_cell	cervix	CCRT	no	no	unknown	mtx_gsm_dot	GSE236738/GSM7574780_SBJ2.	yes	after concurrent chemoradiotherapy: exclude from untreated comparisons
+G236738_P3_TN	GSE236738	G236738_P3	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE236738/GSM7574781_WGX.	yes	before CCRT (treatment-naive)
+G236738_P3_CCRT	GSE236738	G236738_P3	tumor_treated				10x_unspecified	whole_cell	cervix	CCRT	no	no	unknown	mtx_gsm_dot	GSE236738/GSM7574782_WGX2.	yes	after concurrent chemoradiotherapy: exclude from untreated comparisons
+G297041_CE321_onRT2	GSE297041	G297041_CE321	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT2	no	no	unknown	h5ad_subset	GSE297041/CE321_3	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE322_preRT	GSE297041	G297041_CE322	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE322_1	yes	before chemoradiation (treatment-naive)
+G297041_CE322_onRT1	GSE297041	G297041_CE322	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT1	no	no	unknown	h5ad_subset	GSE297041/CE322_2	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE322_onRT2	GSE297041	G297041_CE322	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT2	no	no	unknown	h5ad_subset	GSE297041/CE322_3	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE323_preRT	GSE297041	G297041_CE323	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE323_1	yes	before chemoradiation (treatment-naive)
+G297041_CE323_onRT1	GSE297041	G297041_CE323	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT1	no	no	unknown	h5ad_subset	GSE297041/CE323_2	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE323_onRT2	GSE297041	G297041_CE323	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT2	no	no	unknown	h5ad_subset	GSE297041/CE323_3	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE324_preRT	GSE297041	G297041_CE324	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE324_1	yes	before chemoradiation (treatment-naive)
+G297041_CE325_preRT	GSE297041	G297041_CE325	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE325_1	yes	before chemoradiation (treatment-naive)
+G297041_CE326_preRT	GSE297041	G297041_CE326	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE326_1	yes	before chemoradiation (treatment-naive)
+G297041_CE326_onRT1	GSE297041	G297041_CE326	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT1	no	no	unknown	h5ad_subset	GSE297041/CE326_2	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE326_onRT2	GSE297041	G297041_CE326	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT2	no	no	unknown	h5ad_subset	GSE297041/CE326_3	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE327_preRT	GSE297041	G297041_CE327	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE327_1	yes	before chemoradiation (treatment-naive)
+G297041_CE330_preRT	GSE297041	G297041_CE330	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE330_1	yes	before chemoradiation (treatment-naive)
+G297041_CE331_preRT	GSE297041	G297041_CE331	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE331_1	yes	before chemoradiation (treatment-naive)
+G297041_CE331_onRT1	GSE297041	G297041_CE331	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT1	no	no	unknown	h5ad_subset	GSE297041/CE331_2	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE331_onRT2	GSE297041	G297041_CE331	tumor_treated				10x_unspecified	whole_cell	cervix	CRT_onRT2	no	no	unknown	h5ad_subset	GSE297041/CE331_3	yes	during chemoradiation: exclude from untreated comparisons
+G297041_CE332_preRT	GSE297041	G297041_CE332	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	h5ad_subset	GSE297041/CE332_1	yes	before chemoradiation (treatment-naive)

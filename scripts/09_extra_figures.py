@@ -65,7 +65,7 @@ obs = a.obs
 umap_panel(a, ["patient_id"], fig_dir / "umap_by_patient.png", ncols=1, point=0.3, label_map=False, legend_max=60)
 
 # composition bars ordered by condition with a group band
-cond_order = ["normal_healthy", "HPV_infected_normal", "normal_adjacent", "HSIL", "CIN", "tumor", "LN_metastasis"]
+cond_order = ["normal_healthy", "HPV_infected_normal", "normal_adjacent", "HSIL", "CIN", "tumor", "tumor_treated", "LN_metastasis"]
 cond_col = dict(zip(cond_order, plt.get_cmap("Set2").colors))
 comp = pd.crosstab(obs["sample_id"], obs["lineage"], normalize="index")
 cond_of = obs.groupby("sample_id", observed=True)["condition"].first()
@@ -73,12 +73,12 @@ ordered = sorted(comp.index, key=lambda s_: (cond_order.index(cond_of[s_]) if co
 fig, (axb, axg) = plt.subplots(2, 1, figsize=(15, 5.4), gridspec_kw={"height_ratios": [20, 1], "hspace": 0.03}, sharex=True)
 comp.loc[ordered].plot(kind="bar", stacked=True, ax=axb, colormap="tab20", width=0.92, legend=False)
 axb.set_ylabel("fraction of cells"); axb.set_xlabel(""); axb.set_xticks([])
-axb.legend(bbox_to_anchor=(1.01, 1), frameon=False, fontsize=8, title="lineage")
 axg.imshow([[cond_order.index(cond_of[s_]) if cond_of[s_] in cond_order else 0 for s_ in ordered]], aspect="auto",
            cmap=matplotlib.colors.ListedColormap([cond_col[c] for c in cond_order]), vmin=-0.5, vmax=len(cond_order) - 0.5)
 axg.set_yticks([]); axg.set_xticks(range(len(ordered))); axg.set_xticklabels(ordered, rotation=90, fontsize=6)
-axb.legend(handles=axb.get_legend_handles_labels()[0], labels=axb.get_legend_handles_labels()[1], bbox_to_anchor=(1.01, 1), frameon=False, fontsize=8, title="lineage")
-fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=cond_col[c]) for c in cond_order], labels=cond_order, loc="center left", bbox_to_anchor=(0.905, 0.35), frameon=False, fontsize=8, title="condition")
+h_, l_ = axb.get_legend_handles_labels()
+fig.legend(handles=h_, labels=l_, loc="upper left", bbox_to_anchor=(0.905, 0.88), frameon=False, fontsize=8, title="lineage")
+fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=cond_col[c]) for c in cond_order], labels=cond_order, loc="center left", bbox_to_anchor=(0.905, 0.3), frameon=False, fontsize=8, title="condition")
 fig.savefig(fig_dir / "lineage_composition_by_sample.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
 # per-sample copy-number heatmaps

@@ -104,8 +104,18 @@ def load_sample(row, raw, interim):
         return _dense(next(d.glob("*.count.txt")), row)
     if kind == "scp":
         return _scp(raw / "SCP1950", Path(rel).name, row)
+    if kind == "h5ad_subset":
+        return _h5ad_subset(raw / ds / f"{ds}.h5ad", Path(rel).name, row)
     raise ValueError(kind)
 
+
+
+def _h5ad_subset(path, sample, row, key="sampleID_v2"):
+    """One sample from a combined per-study h5ad with raw counts in X (GSE297041: Seurat object converted by sc-hub)."""
+    import anndata as ad
+    full = ad.read_h5ad(path, backed="r")
+    sub = full[(full.obs[key] == sample).values].to_memory()
+    return _build(sub.X, sub.var_names.values, sub.var_names.values, sub.obs_names.values, row)
 
 
 def _scp(root, name, row):

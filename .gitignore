@@ -62,3 +62,6 @@ agent_notes/**/artifacts/
 docs/report/atlas_guide.*
 docs/report/guide_simple.tex
 docs/report/pdf/atlas_guide.pdf
+
+# literature review PDF stays on the local machine only (user request 2026-11-27)
+docs/report/pdf/literature_report.pdf

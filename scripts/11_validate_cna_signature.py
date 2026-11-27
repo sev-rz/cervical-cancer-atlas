@@ -70,5 +70,5 @@ for ds in sorted(obs["dataset"].unique()):
         r["auc_malignant_vs_tumor_cnvlow"] = roc_auc_score(np.r_[np.zeros(len(low)), np.ones(len(mal))], np.r_[low["score"], mal["score"]])
     rows.append(r); print(r, flush=True)
     df.groupby("sample")["score"].agg(["count", "median"]).assign(dataset=ds).to_csv(tab / f"cna_signature_by_sample_{ds}.tsv", sep="\t")
-pd.DataFrame(rows).to_csv(tab / "cna_signature_validation.tsv", sep="\t", index=False)
+pd.DataFrame(rows).to_csv(tab / "cna_signature_validation_by_dataset.tsv", sep="\t", index=False)
 print("done", flush=True)
