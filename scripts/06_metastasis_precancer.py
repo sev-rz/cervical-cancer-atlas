@@ -21,7 +21,7 @@ params = load_params()
 P = project_paths(params)
 fig_dir, tab_dir = P["results"] / "figures", P["results"] / "tables"
 a = sc.read_h5ad(P["processed"] / "atlas_final.h5ad")
-cond_order = ["normal_healthy", "HPV_infected_normal", "normal_adjacent", "HSIL", "CIN", "tumor", "LN_metastasis"]
+cond_order = ["normal_healthy", "HPV_infected_normal", "normal_adjacent", "HSIL", "CIN", "tumor", "tumor_treated", "LN_metastasis"]
 
 # ---------- A. lineage composition per sample
 comp = pd.crosstab(a.obs["sample_id"], a.obs["lineage"], normalize="index")
@@ -62,7 +62,7 @@ if (L1 & mal).sum() >= 20:
             ax_.bar(np.arange(len(cats)) + j * w, df["mean"], w, yerr=[df["mean"] - df["lo"], df["hi"] - df["mean"]], label=name, capsize=2)
             df.to_csv(tab_dir / f"program_usage_{name}.tsv", sep="\t")
         ax_.set_xticks(np.arange(len(cats)) + w / 2); ax_.set_xticklabels(cats, rotation=45); ax_.set_ylabel("fraction of malignant-like cells")
-        ax_.set_title("Fan meta-program usage: node vs paired tumour (cells resampled; n = 1 patient, descriptive)"); ax_.legend()
+        ax_.set_title("Fan meta-program usage: node vs paired tumour (cells resampled; n = 1 patient, descriptive)", fontsize=8); ax_.legend()
         plt.tight_layout(); plt.savefig(fig_dir / "metastasis_program_usage.png", dpi=130, bbox_inches="tight"); plt.close()
     # exploratory cell-level DE between the node's and the primary's tumour cells
     if (T4 & mal).sum() >= 20:

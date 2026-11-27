@@ -78,11 +78,12 @@ for stage, ids in [("I", [1, 2, 3, 4]), ("II", [1, 2, 3])]:
             stage=f"Stage-{stage}", chemistry="10x_3prime_v3", input="unclear", loader="scp", path=f"SCP1950/{name}",
             note="flagged module: title says single-nucleus, file info says whole cell")
 
+# Treated samples get condition "tumor_treated", so every "tumor" selection downstream stays treatment-naive.
 # --- GSE236738 (3 patients before = TN and after concurrent chemoradiotherapy = CCRT; GEO titles "PatientN,TN|CCRT")
 for gid, name, pat, tp in [(77, "FXW", 1, "TN"), (78, "FXW2", 1, "CCRT"), (79, "SBJ", 2, "TN"), (80, "SBJ2", 2, "CCRT"),
                            (81, "WGX", 3, "TN"), (82, "WGX2", 3, "CCRT")]:
     treated = tp == "CCRT"
-    add(sample_id=f"G236738_P{pat}_{tp}", dataset="GSE236738", patient_id=f"G236738_P{pat}", condition="tumor",
+    add(sample_id=f"G236738_P{pat}_{tp}", dataset="GSE236738", patient_id=f"G236738_P{pat}", condition="tumor_treated" if treated else "tumor",
         chemistry="10x_unspecified", loader="mtx_gsm_dot", path=f"GSE236738/GSM75747{gid}_{name}.",
         treatment="CCRT" if treated else "none", naive="no" if treated else "yes",
         note="after concurrent chemoradiotherapy: exclude from untreated comparisons" if treated else "before CCRT (treatment-naive)")
@@ -94,7 +95,7 @@ tp = {"1": "preRT", "2": "onRT1", "3": "onRT2"}
 for s in ["CE321_3", "CE322_1", "CE322_2", "CE322_3", "CE323_1", "CE323_2", "CE323_3", "CE324_1", "CE325_1", "CE326_1",
           "CE326_2", "CE326_3", "CE327_1", "CE330_1", "CE331_1", "CE331_2", "CE331_3", "CE332_1"]:
     case, t = s.split("_"); t = tp[t]; treated = t != "preRT"
-    add(sample_id=f"G297041_{case}_{t}", dataset="GSE297041", patient_id=f"G297041_{case}", condition="tumor",
+    add(sample_id=f"G297041_{case}_{t}", dataset="GSE297041", patient_id=f"G297041_{case}", condition="tumor_treated" if treated else "tumor",
         chemistry="10x_unspecified", loader="h5ad_subset", path=f"GSE297041/{s}",
         treatment=f"CRT_{t}" if treated else "none", naive="no" if treated else "yes",
         note="during chemoradiation: exclude from untreated comparisons" if treated else "before chemoradiation (treatment-naive)")

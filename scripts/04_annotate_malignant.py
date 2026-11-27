@@ -74,7 +74,7 @@ tab.to_csv(tab_dir / "epithelial_class_by_condition.tsv", sep="\t")
 print(tab.to_string(), flush=True)
 
 fig, ax = plt.subplots(1, 2, figsize=(14, 4.5))
-order = ["normal_healthy", "normal_adjacent", "HPV_infected_normal", "HSIL", "CIN", "tumor", "LN_metastasis"]
+order = ["normal_healthy", "normal_adjacent", "HPV_infected_normal", "HSIL", "CIN", "tumor", "tumor_treated", "LN_metastasis"]
 data = [epi.loc[epi["condition"] == c, "cnv_burden_smooth"].dropna() for c in order]
 ax[0].boxplot(data, showfliers=False)
 ax[0].axhline(T, color="red", ls="--", label="threshold")
