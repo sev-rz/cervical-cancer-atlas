@@ -11,6 +11,13 @@ if command -v tectonic >/dev/null; then
   tmp=$(mktemp -d); cp docs/report/literature_report.tex "$tmp"/ && (cd "$tmp" && tectonic literature_report.tex >/dev/null 2>&1) && cp "$tmp/literature_report.pdf" "$out/literature_report.pdf" && echo "built literature_report.pdf" || echo "WARNING: literature report failed to build"
   rm -rf "$tmp"
 else echo "WARNING: tectonic not found, literature PDF not rebuilt"; fi
+# - patient_WNX004_report: built here with tectonic from the aggregate figures pulled to ~/Desktop/cervical_report_new/patient_WNX004/.
+pfig="$HOME/Desktop/cervical_report_new/patient_WNX004"
+if command -v tectonic >/dev/null && [ -d "$pfig" ]; then
+  tmp=$(mktemp -d); mkdir -p "$tmp/figures"; cp docs/report/patient_WNX004_report.tex "$tmp"/; cp -R "$pfig" "$tmp/figures/patient_WNX004"
+  (cd "$tmp" && tectonic patient_WNX004_report.tex >/dev/null 2>&1) && cp "$tmp/patient_WNX004_report.pdf" "$out/patient_WNX004_report.pdf" && echo "built patient_WNX004_report.pdf" || echo "WARNING: patient report failed to build"
+  rm -rf "$tmp"
+else echo "WARNING: patient report not rebuilt (needs tectonic and $pfig)"; fi
 for name in atlas_report; do
   best=""
   for f in "$HOME/Desktop/cervical_report_new/atlas_report_build/$name.pdf" "$HOME/Desktop/cervical_report_new/$name.pdf" "$HOME/Desktop/cervical_report/$name.pdf"; do
