@@ -21,6 +21,9 @@ Results so far:
 - Stage 3 (c0481) done 14:02: 15, 21, 21b, 20, 14.
 - Stage 2 (c0480) ran 08, 09, 11_tumor_call_checks, then stopped: 11_validate_cna_signature.py was never on the cluster. Fixed: script installed (sha 70563fbc), and its output renamed to cna_signature_validation_by_dataset.tsv because it collided with the step 11 table of the same name (commit 518ece9).
 
+- 2026-11-27 16:20: atlas report text edited (intro removed, third person, limitation, 12,292->16,090), PDF rebuilt locally from the PRE-treated figures (view/atlas_figs_pretreated; qc_overview redrawn from the 44-sample tables, c0494; composition figure redrawn with fixed legend, c0496) and committed (12b88a9). Step 09 legend bug fixed in repo and cluster (sha 2e8f35a2): stage 2 ran 09 BEFORE the fix, so rerun 09 on the new atlas. Literature PDF untracked + gitignored.
+- Snapshot gotcha: results_pretreated_20261124 was copied AFTER 01b, so its qc_overview.png / qc_summary_all.tsv are the new 68-sample versions.
+
 Running:
 - c0484 (job 337426): stage 2b = 12 13 16 10 19 19b 22.
 - c0490 (job 337435, queued behind 2b): 11_validate_cna_signature.
@@ -28,6 +31,6 @@ Running:
 Next:
 1. When c0476 ends: check cell counts, shared genes, scIB, lineage, malignant calls, programs. If 8h is not enough, continue from the step that stopped.
 2. Check stage 2 and 3 logs; rerun any failed step.
-3. Report: update atlas_report numbers + scope sentence on treated samples; rebuild, pull, commit.
+3. Rerun 09 (legend fix). Report: update atlas_report numbers + figures to the new atlas + scope sentence on treated samples; rebuild, pull, commit.
 4. Patient (step 23) remap against the new reference: decide after (patient report numbers would change).
 Gotchas: %%slurm options --gpus --cpus --mem --time --partition --bash; gpu partition max 8h, budget 16 CPU/90 GB; node-local /tmp not shared; rsync only reads view/ root (copy files into view/<name>/ then rsync the whole view folder).
