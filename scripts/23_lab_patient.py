@@ -183,7 +183,7 @@ for x in axs:
     x.set_xlabel("UMAP 1"); x.set_ylabel("UMAP 2"); x.set_xticks([]); x.set_yticks([])
 f.tight_layout(); f.savefig(fig / f"{pref}umap.png", dpi=130, bbox_inches="tight"); plt.close(f)
 
-order = ["normal_healthy", "normal_adjacent", "HPV_infected_normal", "CIN", "HSIL", "tumor", "LN_metastasis"]
+order = ["normal_healthy", "normal_adjacent", "HPV_infected_normal", "CIN", "HSIL", "tumor", "tumor_treated", "LN_metastasis"]
 c2 = pd.read_csv(tab / f"{pref}composition_vs_atlas_samples.tsv", sep="\t", index_col=0)
 c2["o"] = c2["condition"].map({c: i for i, c in enumerate(order)}); c2 = c2.sort_values(["o", "distance_to_patient"])
 M = pd.concat([pd.DataFrame([pc.rename("PATIENT")]), c2[atlas_comp.columns]])
@@ -193,7 +193,7 @@ for lin in atlas_comp.columns:
 ax.set_xticks(range(len(M))); ax.set_xticklabels(M.index, rotation=90, fontsize=7); ax.set_ylabel("fraction of cells"); ax.set_xlim(-0.6, len(M) - 0.4)
 for k, c in enumerate(["patient"] + c2["condition"].tolist()):
     ax.add_patch(plt.Rectangle((k - 0.45, -0.06), 0.9, 0.03, color=plt.get_cmap("Set2")((order.index(c) + 1) if c in order else 0), clip_on=False))
-ax.legend(bbox_to_anchor=(1.01, 1), loc="upper left", fontsize=8, frameon=False); ax.set_title("Lineage composition: patient (left) and the 44 atlas samples, grouped by condition")
+ax.legend(bbox_to_anchor=(1.01, 1), loc="upper left", fontsize=8, frameon=False); ax.set_title(f"Lineage composition: patient (left) and the {len(c2)} atlas samples, grouped by condition")
 f.tight_layout(); f.savefig(fig / f"{pref}composition.png", dpi=130, bbox_inches="tight"); plt.close(f)
 
 f, axs = plt.subplots(1, 2, figsize=(15, 4.8))
