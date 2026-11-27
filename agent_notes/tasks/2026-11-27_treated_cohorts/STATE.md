@@ -10,18 +10,21 @@ Done:
 - GSE297041 converted (c0454): sc-hub data/GSE297041/data.h5ad, 81,420 cells x 33,751 genes, raw integer counts; obs sampleID_v2 (CE321_3..CE332_1), category preRT/onRT1/onRT2, caseID. 9 preRT, 4 onRT1, 5 onRT2 (c0461). Symlink data/raw/GSE297041/GSE297041.h5ad.
 - New loader h5ad_subset in src/cervatlas/io.py; 18 GSE297041 rows in 00_build_sample_table.py (treatment CRT_onRT1/2, naive=no for on-treatment). samples.tsv now 72 rows. Cluster io.py (5c3270ba) and samples.tsv (fa99832d) verified identical to repo (c0463).
 
-- c0464: GSE297041 QC done, 18 samples, 63,634 cells kept (CE322_onRT1 only 126 cells; min_cells_per_sample in params.yaml is never enforced by any step, so it stays; it is a treated sample anyway).
+- c0464: GSE297041 QC done, 18 samples, 64,653 cells kept (c0469 sum; confirmed by 01b total in c0478) (CE322_onRT1 only 126 cells; min_cells_per_sample in params.yaml is never enforced by any step, so it stays; it is a treated sample anyway).
 - User 2026-11-27: load all 24 (12 untreated + 12 treated) and rerun; routine steps need no permission.
 - Design: treated samples get condition "tumor_treated" (00_build_sample_table.py), so every existing condition=="tumor" selection (05, 06, 10, 12, 13, 16, 19, 19b, 22) stays treatment-naive with no per-step filter; "tumor_treated" added to the condition order lists of 04, 06, 09.
 - Cluster/repo drift found and merged (c0471-c0474): cluster had figure fixes in 06 (title fontsize) and 09 (legend layout); repo had comments + integrate.py assert + 06 T4 guard. Merged version installed on the cluster with a patch; 10 files hash-identical. Old cluster code backed up in work/code_backup_20261127/.
 - Old atlas snapshot (in job c0476): data/processed/pretreated_20261124/ (models, atlas_*.h5ad), results_pretreated_20261124/.
 
-Running:
-- c0476 (job 336345, gpu 8h): QC rerun of the 24 samples (condition fix), 01b, snapshot, steps 02-07.
+Running (submitted 2026-11-27 12:27-12:45 Dubai; gpu partition runs them one after another):
+- c0476 (job 336345, gpu 8h): QC rerun of 24 samples, 01b, snapshot, steps 02-07. Seen so far (c0478): 68 samples, 450,167 cells x 16,088 shared genes (was 347,281 x 16,090); scVI + scANVI trained.
+- c0480 (job 336408, CPU 8h): stage 2 = moves stale caches (interim/cnmf, tumor_calls_*.parquet) into the snapshot, then 08 09 11 11v 12 13 16 10 19 19b 22. Aborts if stage 1 log lacks 'stage 1 done'.
+- c0481 (job 336410, GPU 8h): stage 3 = 15 21 21b 20 14. Same guard.
+Logs: jobs/<cell>-*/slurm-<job>.log under the project root.
 
 Next:
 1. When c0476 ends: check cell counts, shared genes, scIB, lineage, malignant calls, programs. If 8h is not enough, continue from the step that stopped.
-2. Stage 2 (CPU job, gpu partition no GPU): 08 09 10 11_tumor_call_checks 11_validate_cna_signature 12 13 14 16 19 19b 20 22; stage 3 (GPU): 15 21 21b.
+2. Check stage 2 and 3 logs; rerun any failed step.
 3. Report: update atlas_report numbers + scope sentence on treated samples; rebuild, pull, commit.
 4. Patient (step 23) remap against the new reference: decide after (patient report numbers would change).
 Gotchas: %%slurm options --gpus --cpus --mem --time --partition --bash; gpu partition max 8h, budget 16 CPU/90 GB; node-local /tmp not shared; rsync only reads view/ root (copy files into view/<name>/ then rsync the whole view folder).
