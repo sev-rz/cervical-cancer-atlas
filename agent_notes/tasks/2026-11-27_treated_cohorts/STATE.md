@@ -16,11 +16,14 @@ Done:
 - Cluster/repo drift found and merged (c0471-c0474): cluster had figure fixes in 06 (title fontsize) and 09 (legend layout); repo had comments + integrate.py assert + 06 T4 guard. Merged version installed on the cluster with a patch; 10 files hash-identical. Old cluster code backed up in work/code_backup_20261127/.
 - Old atlas snapshot (in job c0476): data/processed/pretreated_20261124/ (models, atlas_*.h5ad), results_pretreated_20261124/.
 
-Running (submitted 2026-11-27 12:27-12:45 Dubai; gpu partition runs them one after another):
-- c0476 (job 336345, gpu 8h): QC rerun of 24 samples, 01b, snapshot, steps 02-07. Seen so far (c0478): 68 samples, 450,167 cells x 16,088 shared genes (was 347,281 x 16,090); scVI + scANVI trained.
-- c0480 (job 336408, CPU 8h): stage 2 = moves stale caches (interim/cnmf, tumor_calls_*.parquet) into the snapshot, then 08 09 11 11v 12 13 16 10 19 19b 22. Aborts if stage 1 log lacks 'stage 1 done'.
-- c0481 (job 336410, GPU 8h): stage 3 = 15 21 21b 20 14. Same guard.
-Logs: jobs/<cell>-*/slurm-<job>.log under the project root.
+Results so far:
+- Stage 1 (c0476) done 13:18: 02-07 all ran. 68 samples, 450,167 cells x 16,088 genes. scIB total scANVI 0.605 (was 0.583), Harmony 0.613 (0.595), scVI 0.591 (0.584). SCP1950 tumour-call AUC 0.064 (unchanged). Mapping test GSE197461 98.1% (98.0%). Malignant-like: tumor 99,329 (80,240), tumor_treated 6,215, LN 1,759 (1,477) (c0486).
+- Stage 3 (c0481) done 14:02: 15, 21, 21b, 20, 14.
+- Stage 2 (c0480) ran 08, 09, 11_tumor_call_checks, then stopped: 11_validate_cna_signature.py was never on the cluster. Fixed: script installed (sha 70563fbc), and its output renamed to cna_signature_validation_by_dataset.tsv because it collided with the step 11 table of the same name (commit 518ece9).
+
+Running:
+- c0484 (job 337426): stage 2b = 12 13 16 10 19 19b 22.
+- c0490 (job 337435, queued behind 2b): 11_validate_cna_signature.
 
 Next:
 1. When c0476 ends: check cell counts, shared genes, scIB, lineage, malignant calls, programs. If 8h is not enough, continue from the step that stopped.
