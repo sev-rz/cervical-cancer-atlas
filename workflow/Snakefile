@@ -1,11 +1,25 @@
-# Whole pipeline in one place. Run on the cluster with the cervical-atlas environment.
-# Stages that need a GPU: integrate, mapping_test. `snakemake --cores 12 -s workflow/Snakefile`
-import os
-PROJ = "/l/users/sevinch.zoda/schub/projects/cervical-atlas"
-PROC, INT, RES = f"{PROJ}/data/processed", f"{PROJ}/data/interim", f"{PROJ}/results"
+# The atlas pipeline of scripts/README.md as Snakemake rules, for a run on the cluster with the cervical-atlas environment.
+# `snakemake --cores 16 -s workflow/Snakefile` builds steps 00-06. Steps 07-11b need subclusters.main_resolution in
+# config/params.yaml and run with the target `later`. All steps are CPU. Slurm jobs per stage: scripts/slurm/.
+import csv
+
+import yaml
+
+PATHS = yaml.safe_load(open("config/params.yaml"))["paths"]
+PROJ = PATHS["project"]
+INT, PROC, RES = (f"{PROJ}/{PATHS[k]}" for k in ("interim", "processed", "results"))
+DATASETS = sorted({r["dataset"] for r in csv.DictReader(open("metadata/samples.tsv"), delimiter="\t") if r["include"] == "yes"})
+
+wildcard_constraints:
+    dataset="[^/]+"
 
 rule all:
-    input: f"{RES}/tables/mapping_test_GSE197461.tsv", f"{RES}/tables/pseudobulk_epithelium_tumor_vs_adjacent.tsv"
+    input: f"{PROC}/atlas_final.h5ad", f"{RES}/tables/sample_purity_and_reference.tsv"
+
+rule later:
+    input: f"{RES}/tables/L1_vs_T4_wilcoxon_top_genes_with_pvalues.tsv", f"{RES}/tables/sccoda_lopo_inclusion_probability.tsv",
+           f"{RES}/figures/cnv_heatmap_by_sample.png", f"{RES}/tables/patient_WNX004_summary.tsv",
+           f"{RES}/tables/patient_WNX004_cnv_arms.tsv"
 
 rule sample_table:
     output: "metadata/samples.tsv"
@@ -13,35 +27,65 @@ rule sample_table:
 
 rule qc:
     input: "metadata/samples.tsv"
-    output: f"{RES}/tables/qc_summary.tsv"
-    shell: "python scripts/01_load_qc.py 10"
+    output: f"{INT}/qc_tables/{{dataset}}_summary.tsv"
+    shell: "python scripts/01_load_qc.py --dataset {wildcards.dataset}"
 
-rule integrate:                               # GPU
+rule qc_figures:
+    input: expand(f"{INT}/qc_tables/{{dataset}}_summary.tsv", dataset=DATASETS)
+    output: f"{RES}/tables/qc_summary.tsv"
+    shell: "python scripts/02_qc_figures.py"
+
+rule integrate:
     input: f"{RES}/tables/qc_summary.tsv"
     output: f"{PROC}/atlas_integrated.h5ad"
-    shell: "python scripts/02_integrate.py"
+    shell: "python scripts/03_integrate.py"
 
-rule embed_benchmark:
+rule cnv:
     input: f"{PROC}/atlas_integrated.h5ad"
-    output: f"{RES}/tables/scib_results.tsv"
-    shell: "python scripts/03_embed_benchmark.py"
+    output: f"{INT}/cnv/{{dataset}}.tsv"
+    shell: "python scripts/04_annotate_malignant.py --dataset {wildcards.dataset}"
 
-rule annotate_malignant:
-    input: f"{RES}/tables/scib_results.tsv"
+rule annotate:
+    input: expand(f"{INT}/cnv/{{dataset}}.tsv", dataset=DATASETS)
     output: f"{PROC}/atlas_annotated.h5ad"
-    shell: "python scripts/04_annotate_malignant.py"
+    shell: "python scripts/04_annotate_malignant.py --merge"
 
-rule programs:
+rule tumor_call_checks:
+    input: f"{PROC}/atlas_annotated.h5ad"
+    output: f"{RES}/tables/sample_purity_and_reference.tsv"
+    shell: "python scripts/05_tumor_call_checks.py"
+
+rule subclusters:
     input: f"{PROC}/atlas_annotated.h5ad"
     output: f"{PROC}/atlas_final.h5ad"
-    shell: "python scripts/05_programs.py"
+    shell: "python scripts/06_epithelial_subclusters.py"
 
 rule metastasis_precancer:
     input: f"{PROC}/atlas_final.h5ad"
-    output: f"{RES}/tables/pseudobulk_epithelium_tumor_vs_adjacent.tsv"
-    shell: "python scripts/06_metastasis_precancer.py"
+    output: f"{RES}/tables/epithelial_progression_by_sample.tsv"
+    shell: "python scripts/07_metastasis_precancer.py"
 
-rule mapping_test:                            # GPU
-    input: f"{PROC}/atlas_integrated.h5ad"
-    output: f"{RES}/tables/mapping_test_GSE197461.tsv"
-    shell: "python scripts/07_mapping_test.py GSE197461"
+rule robust_stats:
+    input: f"{PROC}/atlas_final.h5ad"
+    output: f"{RES}/tables/sccoda_lopo_inclusion_probability.tsv"
+    shell: "python scripts/08_robust_stats.py"
+
+rule stats_checks:
+    input: f"{RES}/tables/epithelial_progression_by_sample.tsv"
+    output: f"{RES}/tables/L1_vs_T4_wilcoxon_top_genes_with_pvalues.tsv"
+    shell: "python scripts/09_stats_checks.py"
+
+rule extra_figures:
+    input: f"{PROC}/atlas_final.h5ad"
+    output: f"{RES}/figures/cnv_heatmap_by_sample.png"
+    shell: "python scripts/10_extra_figures.py"
+
+rule lab_patient:
+    input: f"{PROC}/atlas_final.h5ad"
+    output: f"{RES}/tables/patient_WNX004_summary.tsv"
+    shell: "python scripts/11_lab_patient.py"
+
+rule lab_patient_checks:
+    input: f"{PROC}/atlas_final.h5ad"
+    output: f"{RES}/tables/patient_WNX004_cnv_arms.tsv"
+    shell: "python scripts/11b_lab_patient_checks.py"

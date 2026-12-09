@@ -14,8 +14,11 @@
 ## Owners
 - This session (sc-hub-workspace) owns code, cluster, git. Peer session cervical-cancer-atlas-d5 edits nothing.
 
-## Running jobs
-- none.
+## Running jobs (21:40)
+- Refactor done: commits 17e764d..f121244 (worker report in chat; job list subagents/refactor_log.md). Installed in code/, 56 sha256 equal. Twin 00-11b OK under work/twin/ (6.0 GB).
+- FULL RUN stage A: 00 = 362154; 01 QC ws-ia 40G: E-MTAB-12305 362155, GSE168652 362156, GSE197461 362157, GSE208653 362158, GSE236738 362159, LAB_WNX004 362160, S-BSST1035 362161; 01 QC gpu partition CPU-only 44G: PRJCA008573 362162, GSE297041 362163; 02 = 362164 (afterok all). Logs: <project>/logs/rerun_20261209/.
+- Twin flags to resolve before 07: tumor DE depth-driven (malignant median 17,488 UMI vs 7,252), lab patient all 56 epithelial cells above T (myeloid-only reference), FUD_H1 0.61 malignant-like, Qu rule passes 41/84 normal cells above T, Scrublet 0-2 doublets in several samples, 09 top-gene table sorted by log2FC without significance filter (bug).
+- sacct does not work (slurmdbd connection refused): no MaxRSS; memory sized from twin success.
 
 ## Next steps
 1. Refactor (one worker): code per refactor_plan.md + PLAN.md decisions; local smoke test; commit; push.

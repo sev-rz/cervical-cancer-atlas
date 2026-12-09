@@ -65,16 +65,18 @@ for k, st, hpv in [("HPV+.1", "IIIC1", "positive"), ("HPV+.2", "IIB", "positive"
         naive="unclear", patient_nodal_or_distant_status="nodal" if st == "IIIC1" else "no", include="no",
         note="EXCLUDED: only normalized values (non-integer, max 7), raw counts withheld by submitter; BD Rhapsody")
 # --- PRJCA008573 (OMIX001005; NC1-3 = files -14/-15/-16, tumors CESC1-8 open since 2026-12-08)
+# All 13 samples are FACS-sorted compartments (Liu 2023 Sci Adv PDF p14: CD45+, CD45-CD31+, CD45-EpCAM+, CD45-EpCAM-CD31-),
+# so input = FACS_sorted keeps every one of them out of the composition analyses.
 for k, cond in [("NC1", "normal_healthy"), ("NC2", "normal_healthy"), ("NC3", "normal_healthy"),
                 ("CIN1", "CIN"), ("CIN2", "CIN")]:
     add(sample_id=f"PRJCA008573_{k}", dataset="PRJCA008573", patient_id=f"PRJCA008573_{k}", condition=cond,
-        chemistry="10x_3prime_v3", loader="count_tar", path=f"PRJCA008573/{k}",
+        chemistry="10x_3prime_v3", input="FACS_sorted", loader="count_tar", path=f"PRJCA008573/{k}",
         note="normal ectocervix from patients with endometrial cancer" if k.startswith("NC") else "")
 # Stage is the Liu 2023 group only (CESC1-3 early, CESC4-8 advanced); per-sample stages exist only in Han 2024.
 for i in range(1, 9):
     add(sample_id=f"PRJCA008573_CESC{i}", dataset="PRJCA008573", patient_id=f"PRJCA008573_CESC{i}", condition="tumor",
-        stage="IB2 (early group)" if i <= 3 else "IIB-IIIC (advanced group)", chemistry="10x_3prime_v3",
-        loader="count_tar", path=f"PRJCA008573/CESC{i}", note="FACS-sorted fractions: exclude from composition")
+        stage="IB2 (early group)" if i <= 3 else "IIB-IIIC (advanced group)", chemistry="10x_3prime_v3", input="FACS_sorted",
+        loader="count_tar", path=f"PRJCA008573/CESC{i}")
 
 # Treated samples get condition "tumor_treated", so every "tumor" selection downstream stays treatment-naive.
 # --- GSE236738 (3 patients before = TN and after concurrent chemoradiotherapy = CCRT; GEO titles "PatientN,TN|CCRT")
@@ -97,6 +99,13 @@ for s in ["CE321_3", "CE322_1", "CE322_2", "CE322_3", "CE323_1", "CE323_2", "CE3
         chemistry="10x_unspecified", loader="h5ad_subset", path=f"GSE297041/{s}",
         treatment=f"CRT_{t}" if treated else "none", naive="no" if treated else "yes",
         note="during chemoradiation: exclude from untreated comparisons" if treated else "before chemoradiation (treatment-naive)")
+
+# --- lab patient (Zhao lab, BD Rhapsody WTA; restricted lab-internal data, see sources.tsv): its own batch in every step.
+# Diagnosis, tissue and enrichment are unknown, so condition = unknown keeps it out of every test.
+add(sample_id="LAB_WNX_004_CTL_2", dataset="LAB_WNX004", patient_id="LAB_WNX_004", condition="unknown",
+    chemistry="BD_Rhapsody_WTA", site="unknown", treatment="unknown", naive="unknown", is_metastatic_tissue="unknown",
+    loader="mex_zip", path="lab_patient/WNX_004_CTL_2/WNX_004_CTL_2_RSEC_MolsPerCell_MEX.zip",
+    note="lab patient; restricted, stays on the cluster")
 
 with open("metadata/samples.tsv", "w", newline="") as f:
     w = csv.DictWriter(f, COLS, delimiter="\t", lineterminator="\n")

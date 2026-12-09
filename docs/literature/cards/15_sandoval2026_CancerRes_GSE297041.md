@@ -1,5 +1,5 @@
 # Sandoval TA et al. Cancer Res 2026;86:1639 (doi 10.1158/0008-5472.CAN-25-3776; PMC13007708) - GSE297041
-Read status: FULL main text (Introduction, Methods, all Results sections, Fig 1-6 legends; PMC13007708 page read in the built-in browser 2026-11-26); Discussion and supplementary tables/figures not read.
+Read status: NO PDF in papers_atlas: full text not available locally; the user must provide the PDF. The main text (Introduction, Methods, all Results sections, Fig 1-6 legends) was read online from the PMC author manuscript PMC13007708 (built-in browser 2026-11-26; NCBI BioC copy fetched 2026-12-09 and saved as notes/PMC13007708.txt, gitignored). Discussion, supplementary tables/figures and the 'Extended Materials and Methods' file not read.
 Design: two longitudinally sampled chemoradiation cohorts (cohort 1: 15 patients with HPV genotypes and ancestry; samples before, during and after therapy), scRNA-seq plus mouse models and flow cytometry; HPV16/18/45 expression read directly from single-cell reads ("HPV enrichment mapping").
 Methods: Cell Ranger 3.1.0 GRCh38; Seurat 3.1.2 ("stringent filtering" without thresholds in the text); marker annotation; Wilcoxon; ssGSEA; CellChat; legends show one dot per patient in violins.
 Relevance: treated samples (flag, naive-only comparisons); public processed Seurat object; HPV quantification is feasible only with raw reads.
@@ -10,3 +10,9 @@ Relevance: treated samples (flag, naive-only comparisons); public processed Seur
 - Treatment effect: after chemoradiation lymphoid cells fall and myeloid cells (monocytes, macrophages, CCL3/4+ and CXCR2+ neutrophils) rise; tumour cells fall in number, HPV transcripts fall in 3 of 4 patients, MDM2 and type-I interferon programmes rise in persisting tumour cells; MDM2 inhibitor AMG-232 plus RT works in CRT-edited PDX of patient 323 and in TC-1 mice.
 - DECISION FOR THE ATLAS: only pre-RT samples are treatment-naive; the on-RT#1/#2 samples must be excluded from every comparison with untreated tumours (tumour cell loss and myeloid shift would bias composition and DE). To check: whether our samples table for GSE297041 keeps only pre-RT (open item; to verify against metadata/samples.tsv before the next rerun).
 - Caveat: stage/histology covariates are not given beyond HPV type; ancestry (EUR, AFR, AMR) is reported for Cohort 1 only.
+
+## Check 2026-12-09 (against notes/PMC13007708.txt)
+- Methods for scRNA-seq are one paragraph (psg 32): Cell Ranger 3.1.0, Seurat 3.1.2, "stringent quality filtering" without numbers; details are in the Extended Materials and Methods, not obtained. No malignant-cell method is stated in the main text.
+- Table 1 (psg 171): Cohort 2 = 10 patients, samples Pre-RT 10, On-RT#1 4, On-RT#2 4 (18). metadata/samples.tsv holds 18 rows with 9 preRT, 4 onRT1 and 5 onRT2: CE321 has only an onRT2 sample and no preRT sample, while the paper says all 10 patients were sampled before chemoradiation (psg 49). The label of CE321 needs a check against the GEO sample records.
+- The open item of the 2026-11-26 decision is done: metadata/samples.tsv marks on-RT samples as tumor_treated with naive = no.
+- Cancer Res 2026;86(7):1639-1656, doi 10.1158/0008-5472.CAN-25-3776, PMID 41860764.

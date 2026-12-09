@@ -1,7 +1,9 @@
 """Readers for every raw format in the atlas. Output is always an AnnData with raw counts (cells x genes),
-gene symbols as var_names (duplicates summed), and the sample-table row copied into obs."""
+gene symbols as var_names (duplicates summed), the sample-table row copied into obs, and obs['author_cluster']
+(the authors' cluster of the cell where a deposit has one, GSE297041; '' elsewhere)."""
 import glob
 import tarfile
+import zipfile
 from pathlib import Path
 
 import anndata as ad
@@ -35,6 +37,7 @@ def _build(X, symbols, ids, barcodes, row):
     a.obs["barcode"] = list(barcodes)
     for c in META_COLS:
         a.obs[c] = row[c]
+    a.obs["author_cluster"] = ""        # every sample needs the column: the atlas merge keeps only columns all samples share
     return a
 
 
@@ -45,7 +48,7 @@ def _mtx(mtx, barcodes, features, row, features_have_header=False):
         keep = (feat[2] == "Gene Expression").values
         X, feat = X[:, np.flatnonzero(keep)], feat[keep]
     ids, sym = feat[0].values, (feat[1] if feat.shape[1] > 1 else feat[0]).values
-    bc = pd.read_csv(barcodes, sep="\t", header=None)[0].values
+    bc = pd.read_csv(barcodes, sep="\t", header=None, dtype=str)[0].values   # BD Rhapsody barcodes are integers
     return _build(X, sym, ids, bc, row)
 
 
@@ -70,6 +73,22 @@ def _extract(tar_path, out):
             t.extractall(out)
         if not complete():
             raise OSError(f"extraction of {tar_path} is incomplete")
+    return out
+
+
+def _extract_zip(zip_path, out):
+    """Same as _extract for a zip archive (lab patient BD Rhapsody MEX files)."""
+    out.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path) as z:
+        members = [m for m in z.infolist() if not m.is_dir()]
+
+        def complete():
+            return all((out / m.filename).exists() and (out / m.filename).stat().st_size == m.file_size for m in members)
+
+        if not complete():
+            z.extractall(out)
+        if not complete():
+            raise OSError(f"extraction of {zip_path} is incomplete")
     return out
 
 
@@ -102,39 +121,19 @@ def load_sample(row, raw, interim):
         tarf = glob.glob(str(raw / ds / f"{name}_*.tar.gz"))[0]
         d = _extract(Path(tarf), ext / name)
         return _dense(next(d.glob("*.count.txt")), row)
-    if kind == "scp":
-        return _scp(raw / "SCP1950", Path(rel).name, row)
     if kind == "h5ad_subset":
         return _h5ad_subset(raw / ds / f"{ds}.h5ad", Path(rel).name, row)
+    if kind == "mex_zip":
+        d = _extract_zip(raw / rel, ext / row["sample_id"])
+        return _mtx(d / "matrix.mtx.gz", d / "barcodes.tsv.gz", d / "features.tsv.gz", row)
     raise ValueError(kind)
 
 
-
 def _h5ad_subset(path, sample, row, key="sampleID_v2"):
-    """One sample from a combined per-study h5ad with raw counts in X (GSE297041: Seurat object converted by sc-hub)."""
-    import anndata as ad
+    """One sample from a combined per-study h5ad with raw counts in X (GSE297041: Seurat object converted by sc-hub).
+    The authors' Seurat cluster of each cell ('seurat_clusters', unnamed) goes to obs['author_cluster']."""
     full = ad.read_h5ad(path, backed="r")
     sub = full[(full.obs[key] == sample).values].to_memory()
-    return _build(sub.X, sub.var_names.values, sub.var_names.values, sub.obs_names.values, row)
-
-
-def _scp(root, name, row):
-    d = next(root.glob(f"expression/*/{name}_matrix.mtx")).parent
-    X = sio.mmread(d / f"{name}_matrix.mtx").T.tocsr()
-    genes = pd.read_csv(next(d.glob(f"{name}_genes*.tsv")), sep="\t", header=None)
-    bc = pd.read_csv(d / f"{name}_barcodes_mod.tsv", sep="\t", header=None)[0].values
-    a = _build(X, genes[1].values, genes[0].values, [b.split("_", 2)[-1] for b in bc], row)
-    md = pd.read_csv(root / "metadata" / "metadata.txt", sep="\t", skiprows=[1], index_col=0, usecols=["NAME", "cell_type__ontology_label"])
-    a.obs["author_cell_type"] = md["cell_type__ontology_label"].reindex(pd.Series(bc).str.replace(r"-1$", "", regex=True)).values
+    a = _build(sub.X, sub.var_names.values, sub.var_names.values, sub.obs_names.values, row)
+    a.obs["author_cluster"] = sub.obs["seurat_clusters"].astype(str).values
     return a
-
-
-def restrict_to_author_nuclei(a, raw):
-    """SCP1950: keep only the nuclei the authors kept after their own quality control (Liu et al. 2023, J Exp Clin Cancer Res:
-    genes 500-4,000 per nucleus, UMI cap, mitochondrial cap). Their metadata lists 72,128 nuclei; the matrices hold about 8,700 more
-    barcodes that they removed. Authors' barcodes lack the '-1' suffix."""
-    md = pd.read_csv(Path(raw) / "SCP1950" / "metadata" / "metadata.txt", sep="\t", skiprows=[1], usecols=["NAME"])
-    kept = set(md["NAME"])
-    sample = str(a.obs["sample_id"].iloc[0]).replace("SCP1950_", "")
-    key = sample + "_" + a.obs["barcode"].astype(str).str.replace(r"-1$", "", regex=True)
-    return a[key.isin(kept).values].copy()

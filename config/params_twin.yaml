@@ -1,0 +1,13 @@
+# Twin run: a small subset through every step, written only under <project>/work/twin/.
+# Use: ATLAS_PARAMS=config/params_twin.yaml python scripts/<step>.py (or prefix sbatch the same way).
+# The datasets cover normal (FUD_N, PRJCA008573 NC), HSIL (FUD_H), CIN (PRJCA008573), untreated tumour, the lymph-node
+# metastasis (FUD_L1), treated tumour (GSE236738 CCRT) and the lab patient.
+paths:
+  interim: work/twin/data/interim
+  processed: work/twin/data/processed
+  results: work/twin/results
+twin:
+  datasets: [E-MTAB-12305, PRJCA008573, GSE236738, LAB_WNX004]
+  cells_per_sample: 1500
+subclusters:
+  main_resolution: 0.8     # twin only, so that steps 07-11b run; the full run waits for the user's pick

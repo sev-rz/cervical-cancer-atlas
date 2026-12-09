@@ -35,13 +35,19 @@ def effective_qc(a, params):
 
 
 def filter_cells(a, qc):
+    """Keep cells within the QC bounds. A missing or null max_umi / max_genes means no upper bound
+    (pandas 3: Series.between(200, None) is False for every cell, which once would have dropped all cells)."""
+    o = a.obs
     keep = (
-        (a.obs["n_genes_by_counts"] >= qc["min_genes"])
-        & (a.obs["total_counts"].between(qc["min_umi"], qc["max_umi"]))
-        & (a.obs["pct_counts_mt"] <= qc["max_pct_mito"])
-        & (a.obs["n_genes_by_counts"] <= qc.get("max_genes", float("inf")))
-        & (~a.obs["predicted_doublet"].astype(bool))
+        (o["n_genes_by_counts"] >= qc["min_genes"])
+        & (o["total_counts"] >= qc["min_umi"])
+        & (o["pct_counts_mt"] <= qc["max_pct_mito"])
+        & (~o["predicted_doublet"].astype(bool))
     )
+    if qc.get("max_umi") is not None:
+        keep &= o["total_counts"] <= qc["max_umi"]
+    if qc.get("max_genes") is not None:
+        keep &= o["n_genes_by_counts"] <= qc["max_genes"]
     a.obs["qc_pass"] = keep.values
     return a[keep.values].copy()
 

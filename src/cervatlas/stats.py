@@ -1,29 +1,18 @@
-"""Patient-level statistics: pseudobulk differential expression (pyDESeq2) and compositional tests (scCODA)."""
-import numpy as np
-import pandas as pd
-import scipy.sparse as sp
+"""Statistics: Wilcoxon rank-sum tests on cells with Benjamini-Hochberg correction, and compositional tests (scCODA)."""
+import scanpy as sc
 
 
-def pseudobulk(a, group_key, layer="counts", min_cells=50):
-    """Sum raw counts per group. Returns (counts DataFrame samples x genes, cells per group)."""
-    g = a.obs[group_key].astype(str).values
-    levels = [x for x in pd.unique(g) if (g == x).sum() >= min_cells]
-    X = a.layers[layer] if layer in a.layers else a.X
-    rows = []
-    for lv in levels:
-        rows.append(np.asarray(X[np.flatnonzero(g == lv)].sum(0)).ravel())
-    return pd.DataFrame(np.vstack(rows), index=levels, columns=a.var_names).round().astype(int), pd.Series({lv: int((g == lv).sum()) for lv in levels})
-
-
-def paired_deseq(counts, meta, contrast, design="~ patient_id + condition", min_total=10):
-    from pydeseq2.dds import DeseqDataSet
-    from pydeseq2.ds import DeseqStats
-    keep = counts.columns[counts.sum(0) >= min_total]
-    dds = DeseqDataSet(counts=counts[keep], metadata=meta, design=design, quiet=True)
-    dds.deseq2()
-    st = DeseqStats(dds, contrast=contrast, quiet=True)
-    st.summary()
-    return st.results_df.sort_values("padj")
+def wilcoxon_de(b, groupby, de, groups="all", reference="rest"):
+    """Wilcoxon rank-sum test on cells, BH-corrected (b.X log-normalised). Returns the full table of every tested group
+    (columns group, names, scores, logfoldchanges, pvals, pvals_adj) with 'significant' = |log2FC| > de['min_abs_log2fc']
+    and BH FDR < de['max_fdr']."""
+    sc.tl.rank_genes_groups(b, groupby, groups=groups, reference=reference, method="wilcoxon", corr_method="benjamini-hochberg")
+    tested = list(b.uns["rank_genes_groups"]["names"].dtype.names)
+    df = sc.get.rank_genes_groups_df(b, group=None)
+    if "group" not in df.columns:                      # scanpy omits the column when one group was tested
+        df.insert(0, "group", tested[0])
+    df["significant"] = (df["logfoldchanges"].abs() > de["min_abs_log2fc"]) & (df["pvals_adj"] < de["max_fdr"])
+    return df
 
 
 def sccoda_test(a, cell_type_key, sample_key, covariate, fdr=0.2, num_samples=4000):

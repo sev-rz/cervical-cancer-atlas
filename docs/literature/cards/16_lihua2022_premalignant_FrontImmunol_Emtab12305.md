@@ -12,3 +12,6 @@ Relevance: (1) together with the metastasis paper this explains why E-MTAB-12305
 - B cells (880 cells): follicular (MS4A1, CD19, PAX5), mostly from lymph node, plasma cells (IGHG4, MZB1, XBP1) mostly from tumour; cluster 6 flagged low quality and dropped by the authors.
 - Communication: MHC, MIF-CD74 higher in HSIL/node; checkpoints (LGALS9-HAVCR2, ICOSL-CTLA4) higher in tumour.
 - Atlas implications: (1) the metastatic node here is ONE sample (patient with tumour), same n = 1 problem as our metastasis axis; (2) our B_plasma/immune labels will contain the ambient-contaminated clusters described (plasma genes in macrophages, S100 in T cells): these support strict doublet/ambient handling, not new labels; (3) 'normal' samples are stroma-rich, so epithelial counts per normal sample are small (compare the 62 epithelial cells in the GSE168652 normal).
+
+## Note 2026-12-09: local text file name is misleading
+The text of THIS paper (doi 10.3389/fimmu.2022.897366) is notes/lihua2022_fimmu_metastasis.pdftxt (and notes/PMC9263187.txt); the file named ...fimmu_966291.pdftxt holds the metastasis paper (card 01). The file names were kept because subagents/dataset_paper_methods.md cites line numbers in them. PDF: papers_atlas/Li_Hua_2022_FrontImmunol_premalignant_E-MTAB-12305.pdf. The paper has no CNV analysis and no epithelial sub-clustering.

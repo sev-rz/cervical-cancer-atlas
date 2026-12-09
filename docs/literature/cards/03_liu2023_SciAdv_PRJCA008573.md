@@ -15,3 +15,6 @@ Relevance for our atlas: (1) our PRJCA008573 samples (NC1-3, CIN1-2) are FACS-en
 
 ## Update 2026-12-09: tumour files now open
 - The OMIX001005 FTP has held all 13 samples since 2026-12-08: CESC1-8 as OMIX001005-20-NN.count.tar.gz, 52,433 cells before QC. Relevance item (3) above is out of date. NC1-3 exist in two different versions. Details: agent_notes/tasks/2026-11-23_01-05_cervical_atlas/omix001005_check.md.
+
+## Note 2026-12-09
+Lei 2026 (card 22) reuses NC1-3 as its normal samples ("the scRNA-seq data of NC1, NC2, and NC3 have been published in our previous study", its ref 9 = this paper) and confirms they are ectocervix from patients with endometrial cancer. Dai 2024 (card 21) uses nearly the same QC rule: cells with < 2001 UMIs, > 6000 genes or > 20% mitochondrial UMIs removed in both; the gene minimum is 501 here and 201 in Dai.
