@@ -97,6 +97,9 @@ missing = [ds for ds in datasets if not (cnv_dir / f"{ds}.tsv").exists()]
 if missing:
     raise SystemExit(f"CNV results missing for {missing}: run --dataset for each first")
 tabs = {ds: pd.read_csv(cnv_dir / f"{ds}.tsv", sep="\t") for ds in datasets}
+stale = [ds for ds in datasets if (cnv_dir / f"{ds}.tsv").stat().st_mtime < (P["processed"] / "atlas_integrated.h5ad").stat().st_mtime]
+if stale:
+    raise SystemExit(f"CNV results older than atlas_integrated.h5ad for {stale}: rerun --dataset for each")
 cnv = pd.concat([t for t in tabs.values() if len(t)]).set_index("cell")
 a.obs["cnv_burden"] = cnv["burden"].reindex(a.obs_names).values
 a.obs["cnv_burden_smooth"] = cnv["burden_smooth"].reindex(a.obs_names).values

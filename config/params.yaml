@@ -14,6 +14,7 @@ qc:
   max_genes: null          # no upper bound (same decision)
   max_pct_mito: 20         # Qu 2023 p3; Li 2023 J Med Virol p3; Liu 2023 Sci Adv p14
   doublet_expected_rate: 0.06   # Scrublet as in Li 2022 Commun Biol p9; no dataset paper states a rate
+  doublet_score_threshold: 0.28   # user 2026-12-09 (S-b): one cutoff for all samples; Scrublet's automatic threshold failed in several samples (highest kept score where it worked: 0.28)
 qc_overrides:            # dataset-specific rules replace the global ones above
 integration:
   n_hvg: 2000              # every dataset paper that states a number (e.g. Li & Hua 2022 p3, Li 2023 J Med Virol p3)
