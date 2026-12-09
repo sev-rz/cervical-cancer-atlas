@@ -13,22 +13,34 @@ You need [Pixi](https://pixi.prefix.dev/latest/).
 ```bash
 pixi install
 pixi run validate-metadata
-pixi run reproduce     # download open datasets, QC each, harmonize, integrate
+pixi run reproduce     # pipeline steps 00-06 (workflow/Snakefile)
 ```
 
 Some datasets need an account or manual download (see `access` in
 `metadata/sources.tsv` and `docs/data_access.md`).
+
+## Pipeline
+
+The atlas is built on the cluster, where the data live, by the numbered
+steps in `scripts/`: sample table (00), QC per dataset (01-02), Harmony
+integration with Louvain clusters (03), lineages and tumour-cell calls from
+inferred copy number (04-05), epithelial sub-clusters (06), metastasis,
+precancer and composition analyses (07-10) and the lab patient (11, 11b).
+Every step runs on CPU and reads its thresholds from `config/params.yaml`,
+where each one names its dataset-paper source. `scripts/README.md` lists the
+steps, the Slurm commands for a full or a twin run, and the old and new step
+numbers of the 2026-12-09 rerun.
 
 ## What is where
 
 | Folder | What goes in it | Rule |
 |--------|-----------------|------|
 | `data/raw/<dataset_id>/` | Data exactly as downloaded | Read-only. Not committed. |
-| `data/interim/` | One QC'd, standardized `.h5ad` per dataset | Regenerated. Not committed. |
+| `data/interim/` | One QC'd `.h5ad` per sample, per-dataset QC tables and CNV signal | Regenerated. Not committed. |
 | `data/processed/` | Merged / integrated atlas objects | Regenerated. Not committed. |
 | `metadata/` | Dataset catalog, sources, samples, checksums, data dictionary, references | Small text files, committed. |
-| `scripts/` | Python code (download, QC, harmonize) | Committed. |
-| `workflow/` | Snakemake pipeline: QC → harmonize → integrate → annotate | Committed. |
+| `scripts/` | Pipeline steps 00-11b, Slurm files in `scripts/slurm/` | Committed. |
+| `workflow/` | Snakemake version of the same steps | Committed. |
 | `config/` | `params.yaml` (thresholds, integration settings), `marker_genes.yaml` | Committed. |
 | `notebooks/` | Exploration | Committed, outputs cleared. |
 | `results/` | Figures, tables, logs | Regenerated. Not committed. |
