@@ -84,7 +84,7 @@ for gid, name, pat, tp in [(77, "FXW", 1, "TN"), (78, "FXW2", 1, "CCRT"), (79, "
                            (81, "WGX", 3, "TN"), (82, "WGX2", 3, "CCRT")]:
     treated = tp == "CCRT"
     add(sample_id=f"G236738_P{pat}_{tp}", dataset="GSE236738", patient_id=f"G236738_P{pat}", condition="tumor_treated" if treated else "tumor",
-        chemistry="10x_unspecified", loader="mtx_gsm_dot", path=f"GSE236738/GSM75747{gid}_{name}.",
+        chemistry="10x_3prime", loader="mtx_gsm_dot", path=f"GSE236738/GSM75747{gid}_{name}.",
         treatment="CCRT" if treated else "none", naive="no" if treated else "yes",
         note="after concurrent chemoradiotherapy: exclude from untreated comparisons" if treated else "before CCRT (treatment-naive)")
 
