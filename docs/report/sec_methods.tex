@@ -1,6 +1,6 @@
 \section{Methods}
 \label{sec:methods}
-Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{16}; all thresholds are in \texttt{config/params.yaml}. Runs were on the MBZUAI cluster (Python 3.12, one GPU for training).
+Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{22}; all thresholds are in \texttt{config/params.yaml}. Runs were on the MBZUAI cluster (Python 3.12, one GPU for training).
 \begin{itemize}[itemsep=2pt]
 \item \textbf{Samples:} 44 of 48 listed samples used; copies of the same tumors in \texttt{E-MTAB-11948} and \texttt{S-BSST1035} dropped after checksum comparison (\texttt{pandas}).
 \item \textbf{Quality control:} at least 200 genes, 500--50,000 UMIs, at most 15\% mitochondrial reads; Scrublet doublets removed per sample (\texttt{scanpy}, \texttt{scrublet}). \texttt{SCP1950}: only the authors' 72,128 nuclei, at least 500 genes, at most 10\% mitochondrial.
@@ -8,7 +8,7 @@ Code is in \texttt{src/cervatlas} and \texttt{scripts/00}--\texttt{16}; all thre
 \item \textbf{Integration:} scVI and scANVI (\texttt{scvi-tools}), batch = dataset, 30 latent dimensions, 2 layers; 60 epochs (scVI), 25 epochs (scANVI) trained on lineage labels.
 \item \textbf{Benchmark:} PCA, Harmony, Scanorama, scVI and scANVI scored with \texttt{scib-metrics} (10 metrics, batch 0.4 and biology 0.6) on 60,000 cells.
 \item \textbf{Lineages:} marker scores per cell (\texttt{score\_genes}), then the majority lineage of each Leiden cluster (resolution 1); authors' labels for \texttt{SCP1950}.
-\item \textbf{Tumor cells:} own \texttt{numpy} implementation of inferCNV per dataset; reference = non-epithelial cells; 250-gene windows; burden smoothed over 15 neighbors; cutoff = 95th percentile of normal epithelium.
+\item \textbf{Tumor cells:} \texttt{numpy} implementation of inferCNV per dataset; reference = non-epithelial cells; 250-gene windows; burden smoothed over 15 neighbors; cutoff = 95th percentile of normal epithelium.
 \item \textbf{Programs:} NMF per tumor with at least 150 malignant-like cells ($K=4$--9, top 50 genes); programs kept if they recur across $K$ ($\ge$70\%) and tumors ($\ge$20\%); UPGMA on Jaccard distance gives meta-programs; cells assigned by \texttt{score\_genes} when the runner-up is at most 85\% of the top score; the eight published Fan et al.\ programs scored the same way.
 \item \textbf{Metastasis:} node tumor cells against the paired primary: 30 nearest neighbors in the scANVI space, program usage with bootstrap intervals, Wilcoxon and pseudo-replicate tests (exploratory, one patient).
 \item \textbf{Statistics:} per-sample pseudobulk with a patient term (\texttt{pydeseq2}); composition with scCODA (\texttt{pertpy}); leave-one-patient-out reruns; mixed model with a patient random intercept (\texttt{statsmodels}).

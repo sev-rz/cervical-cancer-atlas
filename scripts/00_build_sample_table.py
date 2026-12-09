@@ -64,19 +64,17 @@ for k, st, hpv in [("HPV+.1", "IIIC1", "positive"), ("HPV+.2", "IIB", "positive"
         stage=st, hpv=hpv, chemistry="BD_Rhapsody", loader="dense_txt", path=f"GSE171894/GSM52365{n}_{k}.txt.gz",
         naive="unclear", patient_nodal_or_distant_status="nodal" if st == "IIIC1" else "no", include="no",
         note="EXCLUDED: only normalized values (non-integer, max 7), raw counts withheld by submitter; BD Rhapsody")
-# --- PRJCA008573 (open files only: normals and CIN)
+# --- PRJCA008573 (OMIX001005; NC1-3 = files -14/-15/-16, tumors CESC1-8 open since 2026-12-08)
 for k, cond in [("NC1", "normal_healthy"), ("NC2", "normal_healthy"), ("NC3", "normal_healthy"),
                 ("CIN1", "CIN"), ("CIN2", "CIN")]:
     add(sample_id=f"PRJCA008573_{k}", dataset="PRJCA008573", patient_id=f"PRJCA008573_{k}", condition=cond,
         chemistry="10x_3prime_v3", loader="count_tar", path=f"PRJCA008573/{k}",
         note="normal ectocervix from patients with endometrial cancer" if k.startswith("NC") else "")
-# --- SCP1950 (stage I/II; nuclei vs whole cells unclear)
-for stage, ids in [("I", [1, 2, 3, 4]), ("II", [1, 2, 3])]:
-    for i in ids:
-        name = f"CC{'I' * (1 if stage == 'I' else 2)}_{i}"
-        add(sample_id=f"SCP1950_{name}", dataset="SCP1950", patient_id=f"SCP1950_{name}", condition="tumor",
-            stage=f"Stage-{stage}", chemistry="10x_3prime_v3", input="unclear", loader="scp", path=f"SCP1950/{name}",
-            note="flagged module: title says single-nucleus, file info says whole cell")
+# Stage is the Liu 2023 group only (CESC1-3 early, CESC4-8 advanced); per-sample stages exist only in Han 2024.
+for i in range(1, 9):
+    add(sample_id=f"PRJCA008573_CESC{i}", dataset="PRJCA008573", patient_id=f"PRJCA008573_CESC{i}", condition="tumor",
+        stage="IB2 (early group)" if i <= 3 else "IIB-IIIC (advanced group)", chemistry="10x_3prime_v3",
+        loader="count_tar", path=f"PRJCA008573/CESC{i}", note="FACS-sorted fractions: exclude from composition")
 
 # Treated samples get condition "tumor_treated", so every "tumor" selection downstream stays treatment-naive.
 # --- GSE236738 (3 patients before = TN and after concurrent chemoradiotherapy = CCRT; GEO titles "PatientN,TN|CCRT")

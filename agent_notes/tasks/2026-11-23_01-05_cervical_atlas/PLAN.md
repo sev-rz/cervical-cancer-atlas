@@ -1,36 +1,36 @@
-# PLAN: cervical cancer single-cell atlas (metastasis first)
+# PLAN v2: cervical cancer atlas rerun (2026-12-09)
 
-Status: APPROVED by the user on 2026-11-23 (decisions 1-4 accepted; commit at milestones and push the task branch without asking).
+Status: APPROVED by the user on 2026-12-09 (decisions below, confirmed 16:05 Dubai). Replaces the plan of 2026-11-23 (in git history).
 
 ## Objective
-Build a batch-aware integrated scRNA-seq atlas of cervical cancer from public datasets, in the PI's order:
-1. metastasis atlas, 2. whole atlas, 3. include precancer, 4. place the lab's own patient on the atlas (cancer-program heterogeneity, which cluster the patient represents).
-Success = reproducible pipeline + saved scANVI reference model + figures/tables + LaTeX report with a plain-language explanation chapter.
+Rebuild the atlas with criteria taken only from the papers of the datasets the atlas uses, in the PI's order: (1) metastasis atlas, (2) whole atlas, (3) precancer, (4) the lab patient. Deliverables: renumbered pipeline in `scripts/` + `src/cervatlas/`, atlas objects on Lustre, figures and tables, rewritten atlas report and patient report (PDFs in `docs/report/pdf/`), task REPORT.md, pushed branch `task/cervical_atlas` (no PR, no merge).
 
-## Deliverables
-- Package `src/cervatlas/` + numbered notebooks `notebooks/00-09` + `config/params.yaml` + Snakemake `workflow/`.
-- `metadata/samples.tsv` (one row per sample, donor_group for duplicates).
-- Atlas object + model on Lustre `/l/users/sevinch.zoda/schub/projects/cervical-atlas/data/processed/`.
-- Report: `docs/report/atlas_report.tex` -> PDF (progress, methods, results, simple explanation).
+## Data
+`metadata/samples.tsv`: 73 rows (69 included; GSE171894 excluded). Datasets: E-MTAB-12305, S-BSST1035 (AD1-3), GSE168652, GSE197461, GSE208653, PRJCA008573 (NC1-3 set B, CIN1-2, CESC1-8), GSE236738, GSE297041, plus the lab patient WNX_004_CTL_2 (new row). SCP1950 and Fan 2023 removed entirely.
 
-## Baseline / metrics (pinned at intake)
-- Baseline integration methods: Harmony, Scanorama, BBKNN vs scVI/scANVI; score with scib-metrics (batch removal vs biology conservation, 0.4:0.6 as in HLCA); leave-one-dataset-out label-transfer accuracy.
-- Malignant calling: infercnvpy, checked against SCP1950 author labels.
-- Programs: per-tumor NMF with Fan 2023 robust-program rules (K 4-9, >=150 malignant cells, >=70% overlap across K, >=20% across tumors, <=20% within tumor, UPGMA on Jaccard, assign if runner-up <=85% of top) + Fan's 8 published meta-programs.
-- Statistics: per-patient pseudobulk (decoupler + pydeseq2), scCODA (pertpy); metastasis node results descriptive only (n=1).
+## Decisions (user, 2026-12-09)
+- QC: genes >= 200, UMI >= 200, mito <= 20%, no upper bound, Scrublet. (`Series.between(200, None)` is all False under pandas 3: handle a missing max explicitly.)
+- Integration: Harmony only (batch = dataset), 2,000 HVG, 30 PCs, Louvain resolution 0.8 for the atlas. No scVI/scANVI/scIB, no scArches mapping.
+- Lab patient: a row of samples.tsv, its own batch, through every step (needs a sources.tsv row, lab-internal).
+- Lineages: marker panels `config/marker_genes.yaml` (48 genes, 8 panels), majority label per cluster; check against author labels where a deposit has them (GSE297041 Seurat object).
+- Tumor call: own caller (window 250, mean-absolute burden, kNN-smoothed, threshold T = 95th pct of normal epithelium) AND Qu 2023 rule r > 0.5: Pearson r per cell against the leave-one-out mean CNV signal of the sample's cells with burden > T. No infercnvpy, no CopyKAT.
+- Epithelial sub-clusters (replace NMF): all epithelial cells of all conditions pooled; new 2,000 HVGs, regress total_counts and pct_counts_mt, 30 PCs, Harmony batch = dataset; Louvain at 0.2, 0.6, 0.8; malignancy read per cluster. User picks the main resolution after seeing cluster counts and patient shares (pause point).
+- DE: Wilcoxon on cells, BH; significant = |log2FC| > 0.5 and FDR < 0.01; full tables kept.
+- Composition: scCODA stays; all 13 PRJCA008573 samples (FACS-sorted) and treated samples left out.
+- Treated samples (condition tumor_treated): integrated, kept out of every test.
+- Tumor comparison: malignant vs non-malignant epithelium within tumors (Qu 2023 section 2.6), all untreated tumors.
+- Node vs primary (Li & Hua 2022): sub-cluster shares per sample (descriptive), Wilcoxon node vs same-patient primary.
+- Arm-level CNA check: arms from Li 2022 Commun Biol only; 1q dropped; `config/reference_programs/wang2025_NCCG_46.txt` to trash.
+- Repo: dropped scripts to trash/, kept steps renumbered (old->new table in scripts/README.md). Commits without Claude attribution.
 
-## Data (from metadata/sources.tsv, on Lustre data/raw)
-Include: E-MTAB-12305 (H1,H2,N1-3,T1-4,L1; master copy), S-BSST1035 AD1-3, GSE168652, GSE197461, GSE208653, PRJCA008573 NC1-3 + CIN1-2, GSE171894, SCP1950 (flagged module), GSE297041 + GSE236738 (treated, flagged; naive pre-treatment samples only in main comparisons).
-Exclude: duplicate copies (E-MTAB-11948, S-BSST1035 SCC1-3), bulk (GSE168009, GSE297038), spatial (GSE208654), GSE308792 (HTTP 403), controlled sets (HRA001742, HRA007492, HRA004971, PRJCA059199, PRJCA026222) until access.
+## Pipeline (detail: refactor_plan.md section 1, method detail section 3)
+00 sample table -> 01 load + QC (per dataset, parallel) -> 02 QC figures -> 03 integrate (Harmony, Louvain, UMAP) -> 04 lineages + tumor calls (CNV per dataset, parallel) -> 05 tumor-call checks -> 06 epithelial sub-clusters (3 resolutions; PAUSE for user pick) -> 07 metastasis / precancer / tumor comparison / scCODA -> 08 scCODA LOPO -> 09 stats checks -> 10 figures -> 11, 11b lab patient -> reports.
 
-## Steps
-0 sample table + dedup + config; 1 load + QC per dataset (genes>200, UMI 500-30000, mito<15% start, Scrublet); 2 merge in Ensembl gene space, 2000 HVG per batch; 3 integration + benchmark (GPU job, one at a time); 4 hierarchical annotation (markers, CellTypist, author labels); 5 malignant cells + programs; 6 metastasis module (L1 vs T4, descriptive) + precancer progression; 7 mapping function tested by holding out a dataset; 8 report + cleanup.
+## Compute
+All CPU (harmonypy 2.1.0 is C++ CPU; no step needs a GPU). ws-ia: 2 running jobs, 24 CPU, 107 GB per user. gpu partition: 16 CPU, 90 GB, 1 GPU per user; used for CPU work only when it accepts CPU-only jobs and ws-ia is full. GPU (torch 2.11, CUDA 12.8) only if the CNV step profiles as slow. Twin (small subset) run before the full run.
 
-## Decisions awaiting the user
-1. Treated samples included but flagged; main tumor comparisons use treatment-naive only.
-2. SCP1950 kept as flagged module until nuclei-vs-cells is resolved.
-3. GPU: one job at a time, up to 8 h.
-4. Git: task branch `task/cervical_atlas`, commit at milestones, no merging; push policy to be confirmed.
+## Metrics / outputs reported
+Cells per sample after QC; lineage composition; agreement with author labels (GSE297041); malignant-like counts by condition and per sample; arm-level CNA check per dataset; sub-cluster counts and patient shares at each resolution; node vs primary shares and DE; precancer progression; within-tumor malignant vs non-malignant DE; scCODA credible effects; lab patient placement.
 
 ## Assumptions (made off-hours)
-(none yet)
+- 2026-12-09 05:55: infercnvpy conflict (05:50 "run as check" in the other session vs 05:55 "not used" here): the later answer holds.

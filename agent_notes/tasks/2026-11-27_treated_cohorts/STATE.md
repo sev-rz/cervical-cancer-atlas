@@ -24,13 +24,18 @@ Results so far:
 - 2026-11-27 16:20: atlas report text edited (intro removed, third person, limitation, 12,292->16,090), PDF rebuilt locally from the PRE-treated figures (view/atlas_figs_pretreated; qc_overview redrawn from the 44-sample tables, c0494; composition figure redrawn with fixed legend, c0496) and committed (12b88a9). Step 09 legend bug fixed in repo and cluster (sha 2e8f35a2): stage 2 ran 09 BEFORE the fix, so rerun 09 on the new atlas. Literature PDF untracked + gitignored.
 - Snapshot gotcha: results_pretreated_20261124 was copied AFTER 01b, so its qc_overview.png / qc_summary_all.tsv are the new 68-sample versions.
 
-Running:
-- c0484 (job 337426): stage 2b = 12 13 16 10 19 19b 22.
-- c0490 (job 337435, queued behind 2b): 11_validate_cna_signature.
+- 16:35 atlas report fully rewritten (summary first, master-student style; user rule saved in memory feedback-report-writing-style) on the OLD 44-sample numbers; pushed 06cb592, 685efbd. Literature report .tex and .pdf untracked (local only).
+- 16:50 user: "push changes to atlas" (= put the 68-sample rerun into the atlas report) and "patient experiments and report should be updated and rewritten like the main atlas".
+- Patient follow-up checks (old cells c0439-c0446) are now a script: scripts/23b_lab_patient_checks.py (sha 0444bab8); step 23 fixed for tumor_treated (sha 95bdcf5c). Both installed on cluster, hash-checked. NOT yet committed in git.
 
-Next:
-1. When c0476 ends: check cell counts, shared genes, scIB, lineage, malignant calls, programs. If 8h is not enough, continue from the step that stopped.
-2. Check stage 2 and 3 logs; rerun any failed step.
-3. Rerun 09 (legend fix). Report: update atlas_report numbers + figures to the new atlas + scope sentence on treated samples; rebuild, pull, commit.
-4. Patient (step 23) remap against the new reference: decide after (patient report numbers would change).
-Gotchas: %%slurm options --gpus --cpus --mem --time --partition --bash; gpu partition max 8h, budget 16 CPU/90 GB; node-local /tmp not shared; rsync only reads view/ root (copy files into view/<name>/ then rsync the whole view folder).
+Running (gpu partition, sequential):
+- c0484 job 337426: stage 2b, at 22_cnmf_more_tumours (12,13,16,10,19,19b done; LOPO FUD_P1/P2 fail = expected).
+- c0490 job 337435: 11_validate_cna_signature (writes cna_signature_validation_by_dataset.tsv).
+- c0499 job 337715: snapshot old lab_patient -> pretreated_20261124/lab_patient, then 09 (legend fix), 23, 23b. Log ends 'patient done'.
+
+Next (after compact):
+1. Check logs of 337426, 337435, 337715 (grep '=====\|Traceback').
+2. Commit scripts/23_lab_patient.py + scripts/23b_lab_patient_checks.py.
+3. Collect NEW numbers from results/tables (qc_summary_all, scib_results, epithelial_class_by_condition, annotation_validation, mapping_test, meta_programs, step 10/16/19/22 tables, patient_WNX004_*) and compare with results_pretreated_20261124/tables.
+4. Copy all report figures from results/figures to view/atlas_figs_new + patient figures to view/patient_WNX004, rsync, rebuild atlas_report.tex with new numbers (keep the new short structure; add treated-cohort section: tumor_treated kept out of untreated comparisons), and rewrite patient_WNX004_report.tex in the same style (Summary first, Result/Limitations per section, third person, no invented numbers). Build with latex-report build.sh, check pages, copy PDFs to docs/report/pdf, commit, push.
+Gotchas: %%slurm --gpus --cpus --mem --time --partition --bash; gpu max 8h; rsync only view/ root; build_reports.sh copies the newest ~/Desktop/cervical_report_new/atlas_report_build/atlas_report.pdf.

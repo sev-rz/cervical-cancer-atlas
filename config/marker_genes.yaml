@@ -1,9 +1,27 @@
-# Lineage marker panels used for marker-based coarse labels and cluster annotation (canonical markers, as in Fan 2023 / Liu 2023 / Cao 2023)
-epithelial: [EPCAM, KRT5, KRT8, KRT18, KRT19, KRT17, SFN, TP63]
-T_NK: [CD3D, CD3E, CD2, TRAC, NKG7, GNLY]
-B_plasma: [MS4A1, CD79A, CD79B, MZB1, JCHAIN]
-myeloid: [LYZ, CD68, CD14, CSF1R, C1QA, LST1, FCGR3A]
-mast: [TPSAB1, TPSB2, CPA3, KIT]
-fibroblast: [COL1A1, COL1A2, DCN, LUM, PDGFRA]
-endothelial: [PECAM1, VWF, CLDN5, RAMP2, PLVAP]
-smooth_muscle_pericyte: [ACTA2, MYH11, RGS5, TAGLN]
+# Lineage marker panels used for marker-based coarse labels and cluster annotation.
+# Rule (decision L1, 2026-12-09): each gene is named as a marker of that lineage in at least one paper of a dataset
+# the atlas uses. Source papers, by card number in docs/literature/cards/:
+#   01 Li 2022 Front Immunol, metastasis (E-MTAB-12305)     16 Li & Hua 2022 Front Immunol, premalignant (E-MTAB-12305)
+#   09 Li 2022 Commun Biol (E-MTAB-11948)                   20 Li 2021 Mol Ther Nucleic Acids (GSE168652)
+#   05 Li 2023 J Med Virol (S-BSST1035)                     08 Qu 2023 Cancer Commun (GSE197461)
+#   04 Guo 2023 Clin Transl Med (GSE208653)                 03 Liu 2023 Sci Adv (PRJCA008573)
+#   15 Sandoval 2026 Cancer Res (GSE297041) names no lineage genes in its main text.
+# Per-gene quotes and dropped genes: agent_notes/tasks/2026-11-23_01-05_cervical_atlas/marker_sources.tsv
+# Neutrophils (CSF3R, FCGR3B, ...) have no panel yet.
+
+# EPCAM 8 papers; CDH1 01 05 09 20; TP63 20 03; KRT5 KRT17 03; KRT8 05; KRT18 08
+epithelial: [EPCAM, CDH1, KRT5, TP63, KRT17, KRT8, KRT18]
+# CD3D 01 05 08 09 04 03; CD3E 01 16 09 04; CD2 09 08 03; NKG7 01 16 05 04; CD3G GZMA CCL5 04
+T_NK: [CD3D, CD3E, CD3G, CD2, NKG7, GZMA, CCL5]
+# MZB1 6 papers; CD79A 01 16 05 03; CD19 01 16 05 04; MS4A1 16 05 04; JCHAIN 08 04; CD79B 01
+B_plasma: [MS4A1, CD79A, CD79B, CD19, MZB1, JCHAIN]
+# CD68 01 16 09 05 04; CD163 01 09 20 05 04; CD14 01 16 05; LYZ 09 08 04; CSF1R 04 03; ITGAX 03; C1QB 08
+myeloid: [CD68, CD163, CD14, LYZ, CSF1R, ITGAX, C1QB]
+# TPSAB1 01 04; TPSB2 01 09; CPA3 08 04 03; MS4A2 01 16 05; KIT 05
+mast: [TPSAB1, TPSB2, CPA3, MS4A2, KIT]
+# COL1A2 01 16 09 20 05; DCN 16 09 05 04 03; COL1A1 05 08 04 03; LUM 08 05 03; APOD 09 20; PDGFRA 03
+fibroblast: [COL1A1, COL1A2, DCN, LUM, APOD, PDGFRA]
+# PECAM1 01 16 09 20 05 04; VWF 05 08 04; CDH5 09 04 03; ENG 01 09 05; EMCN 01 20 05; EGFL7 16 20; PLVAP 08
+endothelial: [PECAM1, VWF, CDH5, ENG, EMCN, EGFL7, PLVAP]
+# ACTG2 09 16 20; RGS5 04 03; MYH11 03. ACTA2 and TAGLN left out: 01 and 05 list them under fibroblasts.
+smooth_muscle_pericyte: [ACTG2, RGS5, MYH11]

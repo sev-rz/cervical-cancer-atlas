@@ -1,0 +1,7 @@
+group	cells	composition_pct	pct_ge2_present	pct_epi_and_immune	median_genes	pct_MKI67_or_TOP2A_gt0	median_pct_mt	pct_mt_le15	median_scrublet_score	pct_scrublet_top6	pct_ge2_present_ref_le50k
+<=50k	49877	epithelial 41.6, T_NK 23.9, B_plasma 8.9, myeloid 7.5, endothelial 6.8, smooth_muscle_pericyte 6.2, fibroblast 4.9, none 0.1, mast 0.1	26.683641758726466	6.117047937927301	2828.0	24.273713334803617	5.5159817	94.29195821721434	0.034246575342465745	5.80628345730497	26.05008320468352
+>50k	2556	epithelial 69.6, B_plasma 27.8, myeloid 1.1, fibroblast 0.7, T_NK 0.4, endothelial 0.2, smooth_muscle_pericyte 0.2	13.419405320813771	7.433489827856025	6632.5	42.72300469483568	4.3886015	99.4131455399061	0.056397152765103126	9.624413145539906	13.262910798122066
+>100k	17	B_plasma 70.6, epithelial 23.5, smooth_muscle_pericyte 5.9	11.76470588235294	5.88235294117647	4131.0	5.88235294117647	0.700651	100.0	0.04706734250543084	5.88235294117647	11.76470588235294
+20k-50k thinned	12794	epithelial 72.6, B_plasma 13.2, endothelial 4.3, myeloid 4.1, fibroblast 3.3, smooth_muscle_pericyte 1.7, T_NK 0.8	15.616695325934032	5.862122870095357	4398.5	42.28544630295451					
+>50k thinned	2556	epithelial 69.5, B_plasma 28.0, myeloid 1.2, fibroblast 0.7, endothelial 0.2, T_NK 0.2, smooth_muscle_pericyte 0.2	13.34115805946792	7.433489827856025	4077.0	34.31142410015649					
+>100k thinned	17	B_plasma 70.6, epithelial 23.5, smooth_muscle_pericyte 5.9	17.647058823529413	5.88235294117647	1405.0	0.0					
