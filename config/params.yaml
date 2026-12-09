@@ -27,6 +27,7 @@ annotation:
 tumor_call:
   normal_percentile: 95    # threshold T = this percentile of the smoothed CNV burden of normal epithelium (own caller, user decision)
   min_cnv_corr: 0.5        # Qu 2023 Cancer Commun section 2.5 ("CNV correlation > 0.5")
+  depth_bins: 5            # user decision D-a 2026-12-09: T computed per UMI quintile of normal epithelium (shallow cells have noisier burden)
 subclusters:               # all epithelial cells of all conditions, pooled (as 9 dataset papers do, e.g. Li & Hua 2022 p5, Liu 2023 p3)
   n_hvg: 2000              # as integration.n_hvg
   n_pcs: 30                # as integration.n_pcs

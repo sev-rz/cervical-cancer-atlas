@@ -32,12 +32,11 @@ pm = (ao["dataset"] == DS).values
 if not pm.any():
     raise SystemExit(f"no cells of {DS} in atlas_final.h5ad")
 po, ro = ao[pm], ao[~pm]
-T = float(pd.read_csv(tab / "annotation_validation.tsv", sep="\t")["threshold"].iloc[0])
 
 # ---------- 1. summary and lineages
 epi_p = po[po["lineage"] == "epithelial"]
 summ = {"cells_after_qc": int(pm.sum()), "median_genes": float(po["n_genes_by_counts"].median()), "median_umi": float(po["total_counts"].median()),
-        "median_pct_mito": float(po["pct_counts_mt"].median()), "cnv_threshold": T, "epithelial_cells": len(epi_p)} \
+        "median_pct_mito": float(po["pct_counts_mt"].median()), "cnv_threshold_median": float(po.loc[po["lineage"] == "epithelial", "cnv_threshold"].median()), "epithelial_cells": len(epi_p)} \
        | {f"epithelial_{k}": int(v) for k, v in epi_p["epi_class"].astype(str).value_counts().items()}
 pd.Series(summ).to_csv(tab / f"{pref}summary.tsv", sep="\t", header=False)
 po["lineage"].value_counts().to_csv(tab / f"{pref}lineage_counts.tsv", sep="\t")
@@ -137,14 +136,14 @@ f.tight_layout(); f.savefig(fig / f"{pref}qc.png", dpi=130, bbox_inches="tight")
 
 if len(epi_p):
     epi_a = ro[ro["lineage"] == "epithelial"]
-    groups = [("atlas normal epithelium", epi_a.loc[epi_a["condition"].isin(NORMAL), "cnv_burden_smooth"]),
-              ("atlas HSIL/CIN", epi_a.loc[epi_a["condition"].isin(["HSIL", "CIN"]), "cnv_burden_smooth"]),
-              ("atlas tumor", epi_a.loc[epi_a["condition"] == "tumor", "cnv_burden_smooth"]),
-              ("atlas lymph node", epi_a.loc[epi_a["condition"] == "LN_metastasis", "cnv_burden_smooth"]),
-              ("PATIENT", epi_p["cnv_burden_smooth"])]
+    groups = [("atlas normal epithelium", (epi_a.loc[epi_a["condition"].isin(NORMAL), "cnv_burden_smooth"] / epi_a.loc[epi_a["condition"].isin(NORMAL), "cnv_threshold"])),
+              ("atlas HSIL/CIN", (epi_a.loc[epi_a["condition"].isin(["HSIL", "CIN"]), "cnv_burden_smooth"] / epi_a.loc[epi_a["condition"].isin(["HSIL", "CIN"]), "cnv_threshold"])),
+              ("atlas tumor", (epi_a.loc[epi_a["condition"] == "tumor", "cnv_burden_smooth"] / epi_a.loc[epi_a["condition"] == "tumor", "cnv_threshold"])),
+              ("atlas lymph node", (epi_a.loc[epi_a["condition"] == "LN_metastasis", "cnv_burden_smooth"] / epi_a.loc[epi_a["condition"] == "LN_metastasis", "cnv_threshold"])),
+              ("PATIENT", epi_p["cnv_burden_smooth"] / epi_p["cnv_threshold"])]
     f, ax = plt.subplots(figsize=(11, 4.5))
     ax.boxplot([g.dropna().values for _, g in groups], showfliers=False); ax.set_xticks(range(1, 6)); ax.set_xticklabels([n for n, _ in groups])
-    ax.axhline(T, color="red", ls="--", label="threshold (95th pct of atlas normal epithelium)"); ax.set_ylabel("smoothed CNV burden (epithelial cells)"); ax.legend(frameon=False)
+    ax.axhline(1, color="red", ls="--", label="depth-matched threshold (95th pct of atlas normal epithelium)"); ax.set_ylabel("CNV burden / own threshold (epithelial cells)"); ax.legend(frameon=False)
     f.tight_layout(); f.savefig(fig / f"{pref}cnv_burden.png", dpi=130, bbox_inches="tight"); plt.close(f)
 
 sp = spp.sort_values("frac_SPP1_pos")

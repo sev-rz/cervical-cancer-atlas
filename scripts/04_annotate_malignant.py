@@ -104,9 +104,22 @@ cnv = pd.concat([t for t in tabs.values() if len(t)]).set_index("cell")
 a.obs["cnv_burden"] = cnv["burden"].reindex(a.obs_names).values
 a.obs["cnv_burden_smooth"] = cnv["burden_smooth"].reindex(a.obs_names).values
 epi_mask = (a.obs["lineage"] == "epithelial").values
-normals = a.obs.loc[epi_mask & a.obs["condition"].isin(NORMAL).values, "cnv_burden_smooth"].dropna()
-T = float(np.percentile(normals, tc["normal_percentile"]))
-print(f"threshold T ({tc['normal_percentile']}th percentile of normal epithelium): {T:.5f} from {len(normals)} cells", flush=True)
+# Depth-matched threshold (user decision D-a, 2026-12-09): the burden of shallow cells is noisier, so T is the
+# percentile of normal-epithelium burden within each UMI bin of normal epithelium, and each cell uses its bin's T.
+nobs = a.obs.loc[epi_mask & a.obs["condition"].isin(NORMAL).values, ["cnv_burden_smooth", "total_counts", "dataset"]].dropna()
+edges = np.quantile(nobs["total_counts"], np.linspace(0, 1, tc["depth_bins"] + 1)[1:-1])
+nbin = np.searchsorted(edges, nobs["total_counts"].values, side="right")
+T_bins = np.array([np.percentile(nobs["cnv_burden_smooth"].values[nbin == k], tc["normal_percentile"]) for k in range(tc["depth_bins"])])
+a.obs["cnv_threshold"] = T_bins[np.searchsorted(edges, a.obs["total_counts"].values, side="right")]
+lo = np.r_[nobs["total_counts"].min(), edges]; hi = np.r_[edges, nobs["total_counts"].max()]
+pd.DataFrame({"depth_bin": range(tc["depth_bins"]), "umi_from": lo, "umi_to": hi, "threshold": T_bins,
+              "normal_cells": np.bincount(nbin, minlength=tc["depth_bins"])}).to_csv(tab_dir / "cnv_threshold_by_depth.tsv", sep="\t", index=False)
+nobs["above"] = nobs["cnv_burden_smooth"].values > T_bins[nbin]; nobs["depth_bin"] = nbin
+chk = nobs.groupby(["dataset", "depth_bin"], observed=True)["above"].agg(["mean", "size"]).rename(columns={"mean": "share_above_threshold", "size": "cells"})
+chk.to_csv(tab_dir / "cnv_normal_share_above_threshold.tsv", sep="\t")
+print("depth-matched thresholds:", np.round(T_bins, 5).tolist(), "UMI edges:", np.round(edges).tolist(), f"from {len(nobs)} normal epithelial cells", flush=True)
+print(chk.to_string(), flush=True)
+T = float(np.percentile(nobs["cnv_burden_smooth"], tc["normal_percentile"]))   # pooled value, reported for reference only
 a.obs["cnv_corr"] = np.nan
 for ds, t in tabs.items():
     if not len(t):
@@ -114,14 +127,14 @@ for ds, t in tabs.items():
     S = np.load(cnv_dir / f"{ds}.npy", mmap_mode="r")
     if S.shape[0] != len(t):
         raise SystemExit(f"{ds}: CNV signal has {S.shape[0]} rows, its table {len(t)}; rerun --dataset {ds}")
-    a.obs.loc[t["cell"].values, "cnv_corr"] = cnv_correlation(S, t["sample_id"].values, t["burden_smooth"].values > T)
-high = (a.obs["cnv_burden_smooth"] > T).values
+    a.obs.loc[t["cell"].values, "cnv_corr"] = cnv_correlation(S, t["sample_id"].values, t["burden_smooth"].values > a.obs["cnv_threshold"].reindex(t["cell"]).values)
+high = (a.obs["cnv_burden_smooth"] > a.obs["cnv_threshold"]).values
 corr_ok = (a.obs["cnv_corr"] > tc["min_cnv_corr"]).values
 a.obs["epi_class"] = np.select([~epi_mask, a.obs["cnv_burden_smooth"].isna().values, high & corr_ok, high],
                                ["non_epithelial", "cnv_not_computed", "malignant_like", "cnv_high_uncorrelated"], default="cnv_low")
 epi = a.obs[epi_mask]
 counts = epi["epi_class"].value_counts()
-pd.DataFrame([{"threshold": T, "normal_percentile": tc["normal_percentile"], "normal_epithelial_cells": len(normals),
+pd.DataFrame([{"threshold_pooled": T, "depth_bins": tc["depth_bins"], "normal_percentile": tc["normal_percentile"], "normal_epithelial_cells": len(nobs),
                "min_cnv_corr": tc["min_cnv_corr"]} | {f"cells_{k}": int(v) for k, v in counts.items()}]) \
     .to_csv(tab_dir / "annotation_validation.tsv", sep="\t", index=False)
 tab = pd.crosstab(epi["condition"], epi["epi_class"])
