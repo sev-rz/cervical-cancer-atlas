@@ -4,7 +4,8 @@ New HVGs on the subset, total_counts and pct_counts_mt regressed out, scaling, P
 UMAP, and Louvain at each resolution of subclusters.resolutions (obs epi_louvain_r<res>; 'non_epithelial' for other cells).
 Malignancy is read per cluster as its share of malignant_like cells. The tables written here are what the user reads to pick
 subclusters.main_resolution: clusters per resolution, and per cluster the cells, patients, largest single-patient share,
-malignant_like share and condition mix. Also Wilcoxon markers (BH) per resolution, mean lineage scores per cluster, UMAPs."""
+malignant_like share and condition mix. Also Wilcoxon markers (BH) per resolution on the untreated, non-patient cells, mean
+lineage scores per cluster, UMAPs."""
 import sys
 from pathlib import Path
 
@@ -66,13 +67,24 @@ byres = summ.groupby("resolution").agg(clusters=("cluster", "size"), smallest=("
 byres.to_csv(tab_dir / "epithelial_subclusters_by_resolution.tsv", sep="\t")
 print(byres.to_string(), flush=True)
 
-# --- markers per resolution (Wilcoxon one-vs-rest on cells, BH; full tables)
-b = lognorm_copy(epi)
+# --- markers per resolution (Wilcoxon one-vs-rest on cells, BH; full tables). Treated samples and the lab patient are
+# clustered but left out of the test; clusters with fewer than 2 tested cells are not tested.
+t = epi[~epi.obs["condition"].isin(["tumor_treated", "unknown"]).values].copy()
+print("marker tests use", t.n_obs, "of", epi.n_obs, "epithelial cells (tumor_treated and unknown left out)", flush=True)
+tl = lognorm_copy(t)
 for r, k in zip(cfg["resolutions"], keys):
-    de = wilcoxon_de(b, k, params["de"])
+    n = t.obs[k].value_counts()
+    tested = sorted(n.index[n >= 2], key=int)
+    if len(tested) < len(n[n > 0]):
+        print(k, "clusters not tested (fewer than 2 cells):", sorted(set(n.index[n > 0]) - set(tested)), flush=True)
+    de = wilcoxon_de(t, k, params["de"], groups=tested)
     de.to_csv(tab_dir / f"epithelial_subcluster_markers_r{r}.tsv.gz", sep="\t", index=False)
     print(k, "significant marker rows:", int(de["significant"].sum()), "of", len(de), flush=True)
-    sc.pl.rank_genes_groups_dotplot(b, groupby=k, n_genes=3, dendrogram=False, show=False)
+    top = de[de["significant"] & (de["log2fc_seurat"] > 0)].sort_values("log2fc_seurat", ascending=False).groupby("group").head(3)
+    genes = {g: top.loc[top["group"] == g, "names"].tolist() for g in tested if (top["group"] == g).any()}
+    d = tl[tl.obs[k].isin(tested).values].copy()
+    d.obs[k] = d.obs[k].cat.remove_unused_categories()
+    sc.pl.dotplot(d, genes, groupby=k, show=False)
     plt.savefig(fig_dir / f"epithelial_subcluster_markers_dotplot_r{r}.png", dpi=130, bbox_inches="tight")
     plt.close("all")
 umap_panel(epi, keys + ["epi_class", "condition", "dataset", "patient_id"], fig_dir / "umap_epithelial_subclusters.png", ncols=3,

@@ -36,6 +36,8 @@ subclusters:               # all epithelial cells of all conditions, pooled (as 
 de:                        # Wilcoxon on cells, Benjamini-Hochberg; full tables are always written
   min_abs_log2fc: 0.5      # Li 2023 J Med Virol p3 ("|log2(fold change)|>0.50 and a false discovery rate < 0.01")
   max_fdr: 0.01            # same source
+sccoda:
+  est_fdr: 0.05            # pertpy default; no dataset paper uses scCODA (steps 07 and 08 also print the credible set at 0.2)
 twin:                      # small test run; set only in config/params_twin.yaml
   datasets: null           # null = full run
   cells_per_sample: null   # QC-passing cells kept per sample in a twin run

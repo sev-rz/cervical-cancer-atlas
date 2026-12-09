@@ -63,14 +63,30 @@ pd.Series({"atlas_threshold": T, "threshold_myeloid_ref_normals_95pct": T2, "nor
     .to_csv(tab / f"{pref}cnv_matched_threshold.tsv", sep="\t", header=False)
 print("thresholds", T, T2, flush=True)
 
-# (d) arm-level calls
+# (d) arm-level calls of the patient's epithelium, with a baseline: the same calls on PRJCA008573 normal epithelium scored with a
+# myeloid-only reference (the patient's reference is almost all myeloid), columns baseline_*
 S, names, chrom, nref, pos = cnv_signal(p, gtf, NONEPI, [p.obs["sample_id"].iloc[0]], per_sample=400, return_pos=True)
 cen = {"chr1": 123.4, "chr2": 93.9, "chr3": 90.9, "chr4": 50.0, "chr5": 48.8, "chr6": 59.8, "chr7": 60.1, "chr8": 45.2, "chr9": 43.0, "chr10": 39.8, "chr11": 53.4,
        "chr12": 35.5, "chr13": 17.7, "chr14": 17.2, "chr15": 19.0, "chr16": 36.8, "chr17": 25.1, "chr18": 18.5, "chr19": 26.2, "chr20": 28.1, "chr21": 12.0, "chr22": 15.0}
-arm = np.array([c.replace("chr", "") + ("p" if x / 1e6 < cen[c] else "q") for c, x in zip(chrom, pos)])
+
+
+def arm_table(S, ne, chrom, pos):
+    """Per chromosome arm: mean signal and share of gain-like / loss-like values of the first ne rows (epithelial cells), mean of
+    the reference rows, number of genes."""
+    arm = np.array([c.replace("chr", "") + ("p" if x / 1e6 < cen[c] else "q") for c, x in zip(chrom, pos)])
+    t = pd.DataFrame({"arm": arm, "epi_mean": S[:ne].mean(0), "epi_frac_gain": (S[:ne] > 0).mean(0), "epi_frac_loss": (S[:ne] < 0).mean(0),
+                      "ref_mean": S[ne:].mean(0)}).groupby("arm").mean()
+    t["genes"] = pd.Series(arm).value_counts()
+    return t
+
+
 ne = int((p.obs.loc[names, "lineage"] == "epithelial").sum())
-arms = pd.DataFrame({"arm": arm, "epi_mean": S[:ne].mean(0), "epi_frac_gain": (S[:ne] > 0).mean(0), "epi_frac_loss": (S[:ne] < 0).mean(0), "ref_mean": S[ne:].mean(0)}).groupby("arm").mean()
-arms["genes"] = pd.Series(arm).value_counts(); arms = arms[arms["genes"] >= 30]; arms.round(4).to_csv(tab / f"{pref}cnv_arms.tsv", sep="\t")
+arms = arm_table(S, ne, chrom, pos)
+nb = A[((obs["dataset"] == "PRJCA008573") & (obs["condition"] == "normal_healthy")).values].to_memory()
+Sb, names_b, chrom_b, nref_b, pos_b = cnv_signal(nb, gtf, ["myeloid"], sorted(nb.obs["sample_id"].unique()), per_sample=400, return_pos=True)
+arms = arms.join(arm_table(Sb, len(names_b) - nref_b, chrom_b, pos_b).add_prefix("baseline_"))
+arms = arms[arms["genes"] >= 30]; arms.round(4).to_csv(tab / f"{pref}cnv_arms.tsv", sep="\t")
+print("arm baseline: PRJCA008573 normal epithelium,", len(names_b) - nref_b, "cells,", nref_b, "myeloid reference cells", flush=True)
 
 # (e) SPP1: depth-matched detection (binomial thinning to 5,000 UMIs) and CP10k levels per sample
 rng = np.random.default_rng(0)
@@ -84,9 +100,15 @@ deep = d[d["tot"] >= 5000].copy(); deep["pos_ds"] = rng.binomial(deep["x"].astyp
 g = deep.groupby(["s", "l"]).agg(cells=("pos_ds", "size"), frac=("pos_ds", "mean")).reset_index(); g = g[g["cells"] >= 30]
 g.pivot(index="s", columns="l", values="frac").sort_values("myeloid", ascending=False).round(3).to_csv(tab / f"{pref}spp1_depth_matched.tsv", sep="\t")
 lv = d.groupby(["s", "l"])["cp10k"].agg(["mean", "size"]).reset_index(); lv = lv[lv["size"] >= 30].pivot(index="s", columns="l", values="mean").dropna()
-lv["ratio_myeloid_over_T"] = lv["myeloid"] / lv["T_NK"]; lv = lv.sort_values("myeloid", ascending=False)
+lv["ratio_myeloid_over_T"] = lv["myeloid"] / lv["T_NK"]; lv["ratio_T_NK_over_myeloid"] = lv["T_NK"] / lv["myeloid"]
+lv = lv.sort_values("myeloid", ascending=False)
 lv.round(3).to_csv(tab / f"{pref}spp1_levels.tsv", sep="\t")
-print("SPP1 rank of patient (myeloid level):", list(lv.index).index("PATIENT") + 1, "of", len(lv), flush=True)
+r_atlas = lv.drop("PATIENT")["ratio_T_NK_over_myeloid"]
+spp1 = {"patient_myeloid_cp10k": lv.loc["PATIENT", "myeloid"], "patient_T_NK_cp10k": lv.loc["PATIENT", "T_NK"],
+        "patient_ratio_T_NK_over_myeloid": lv.loc["PATIENT", "ratio_T_NK_over_myeloid"], "patient_rank_myeloid_level": list(lv.index).index("PATIENT") + 1,
+        "atlas_samples": len(r_atlas), "atlas_ratio_min": r_atlas.min(), "atlas_ratio_median": r_atlas.median(), "atlas_ratio_max": r_atlas.max()}
+pd.Series(spp1).to_csv(tab / f"{pref}spp1_summary.tsv", sep="\t", header=False)
+print("SPP1:", {k: round(float(v), 3) for k, v in spp1.items()}, flush=True)
 
 # (f) figures
 E = S[:ne][np.argsort(-np.abs(S[:ne]).mean(1))]; ref = ne + rng.choice(S.shape[0] - ne, min(150, S.shape[0] - ne), replace=False); M = np.vstack([E, S[ref]])
