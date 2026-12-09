@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 
 
-def knn_context(a, query_mask, ref_mask, rep="X_scANVI", k=30, cols=("sample_id", "dataset", "fan_program", "our_program")):
+def knn_context(a, query_mask, ref_mask, rep="X_harmony", k=30, cols=("sample_id", "dataset")):
     """For every query cell, find its k nearest reference cells in the latent space; return neighbour composition per column."""
     Q, R = a.obsm[rep][query_mask], a.obsm[rep][ref_mask]
     idx = NearestNeighbors(n_neighbors=k).fit(R).kneighbors(Q, return_distance=False)

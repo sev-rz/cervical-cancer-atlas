@@ -1,5 +1,5 @@
-"""Tumour-cell calling from inferred copy-number burden, calibrated on normal epithelium.
-The inferCNV idea (Patel 2014, Tirosh 2016) is implemented directly: infercnvpy 0.6.1 crashes with pandas 3 / pyarrow."""
+"""Tumour-cell calling from inferred copy-number signal: burden calibrated on normal epithelium, plus the correlation of each
+cell's signal with its sample's copy-number profile (Qu 2023). The inferCNV idea (Patel 2014, Tirosh 2016) is implemented here."""
 import urllib.request
 from pathlib import Path
 
@@ -55,9 +55,11 @@ def infer_cnv(X, chrom, ref_mask, window=250, clip=3.0, dyn=1.5):
     return S
 
 
-def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_ref=8000, seed=0, k=15, **_):
+def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_ref=8000, seed=0, k=15, return_signal=False):
     """Per-dataset copy-number burden of epithelial cells. Reference = non-epithelial cells of the same dataset.
-    Returns (cell names, burden = mean |signal|, kNN-smoothed burden) for the epithelial cells."""
+    Returns (cell names, burden = mean |signal|, kNN-smoothed burden) for the epithelial cells, None when the dataset has
+    fewer than 50 epithelial or 100 reference cells. With return_signal, also the signal of the epithelial cells
+    (cells x genes of chr1-22 in genome order, float32)."""
     rng = np.random.default_rng(seed)
     epi = np.flatnonzero((a_ds.obs[lineage_key] == "epithelial").values)
     ref = np.flatnonzero(a_ds.obs[lineage_key].isin(ref_lineages).values)
@@ -84,7 +86,40 @@ def cnv_burden(a_ds, gtf, ref_lineages, lineage_key="lineage", window=250, max_r
     Z = PCA(n_components=30, svd_solver="randomized", random_state=seed).fit_transform(S)
     nn = NearestNeighbors(n_neighbors=k).fit(Z).kneighbors(Z, return_distance=False)
     smooth = burden[nn].mean(1)
-    return b.obs_names[:len(epi)], burden[:len(epi)], smooth[:len(epi)]
+    n = len(epi)
+    if return_signal:
+        return b.obs_names[:n], burden[:n], smooth[:n], S[:n].astype(np.float32)
+    return b.obs_names[:n], burden[:n], smooth[:n]
+
+
+def cnv_correlation(S, groups, in_profile):
+    """Qu 2023 'CNV correlation': Pearson r of each cell's copy-number signal with the mean signal of the profile cells of its
+    group (a sample), the cell itself left out of that mean. S: (cells, genes) signal; groups: (cells,) group label;
+    in_profile: (cells,) bool, the cells that form their group's profile. Returns r: (cells,), NaN where the profile has no
+    cell other than the cell itself, or where the cell's signal or its profile is constant."""
+    groups, in_profile = np.asarray(groups), np.asarray(in_profile, dtype=bool)
+    r = np.full(len(groups), np.nan)
+    for g in pd.unique(groups):
+        idx = np.flatnonzero(groups == g)
+        prof = in_profile[idx]
+        n = int(prof.sum())
+        if n == 0:
+            continue
+        X = np.asarray(S[idx], dtype=np.float64)
+        constant = X.max(1) == X.min(1)
+        X -= X.mean(1, keepdims=True)
+        t = X[prof].sum(0)                       # centred sum of the profile; centring commutes with the sum
+        xx, xt, tt = np.einsum("ij,ij->i", X, X), X @ t, t @ t
+        with np.errstate(divide="ignore", invalid="ignore"):
+            # outside the profile: corr(x, t); inside: corr(x, t - x), the profile without the cell (scale does not change r)
+            out = xt / np.sqrt(xx * tt)
+            loo = (xt - xx) / np.sqrt(xx * (tt - 2 * xt + xx))
+        rr = np.where(prof, loo, out)
+        if n == 1:
+            rr[prof] = np.nan
+        rr[constant | ~np.isfinite(rr)] = np.nan
+        r[idx] = rr
+    return r
 
 
 def cnv_signal(a_ds, gtf, ref_lineages, samples, lineage_key="lineage", window=250, max_ref=8000, per_sample=400, seed=0, return_pos=False):

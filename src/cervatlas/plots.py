@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.patheffects as pe
 
 PAL = plt.get_cmap("tab20").colors + plt.get_cmap("Set3").colors
-LABEL_KEYS = ("lineage", "coarse_label", "scanvi_pred", "epi_class")   # names written on the map only where a category forms compact groups
+LABEL_KEYS = ("lineage", "coarse_label", "epi_class")   # names written on the map only where a category forms compact groups
 
 
 def style_umap(ax):
