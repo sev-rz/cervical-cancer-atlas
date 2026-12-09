@@ -48,7 +48,7 @@ def _mtx(mtx, barcodes, features, row, features_have_header=False):
         keep = (feat[2] == "Gene Expression").values
         X, feat = X[:, np.flatnonzero(keep)], feat[keep]
     ids, sym = feat[0].values, (feat[1] if feat.shape[1] > 1 else feat[0]).values
-    bc = pd.read_csv(barcodes, sep="\t", header=None)[0].values
+    bc = pd.read_csv(barcodes, sep="\t", header=None, dtype=str)[0].values   # BD Rhapsody barcodes are integers
     return _build(X, sym, ids, bc, row)
 
 

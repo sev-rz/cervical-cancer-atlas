@@ -38,7 +38,7 @@ T = float(pd.read_csv(tab / "annotation_validation.tsv", sep="\t")["threshold"].
 epi_p = po[po["lineage"] == "epithelial"]
 summ = {"cells_after_qc": int(pm.sum()), "median_genes": float(po["n_genes_by_counts"].median()), "median_umi": float(po["total_counts"].median()),
         "median_pct_mito": float(po["pct_counts_mt"].median()), "cnv_threshold": T, "epithelial_cells": len(epi_p)} \
-       | {f"epithelial_{k}": int(v) for k, v in epi_p["epi_class"].value_counts().items()}
+       | {f"epithelial_{k}": int(v) for k, v in epi_p["epi_class"].astype(str).value_counts().items()}
 pd.Series(summ).to_csv(tab / f"{pref}summary.tsv", sep="\t", header=False)
 po["lineage"].value_counts().to_csv(tab / f"{pref}lineage_counts.tsv", sep="\t")
 pd.crosstab(po["coarse_label"], po["lineage"]).to_csv(tab / f"{pref}marker_vs_lineage.tsv", sep="\t")
