@@ -1,6 +1,6 @@
-"""Step 23b (CPU): follow-up checks of the lab patient mapping (step 23), formerly notebook cells c0439-c0446.
-(a) atlas base rates of each condition per lineage (to read the neighbour shares of step 23); (b) marker genes of the patient's epithelium and
-the histology of its nearest atlas cells; (c) copy-number calibration: atlas epithelium scored with a myeloid-only reference (the patient's
+"""Step 11b (CPU): follow-up checks of the lab patient (step 11); the patient's cells are read from the atlas (dataset LAB_WNX004).
+(a) atlas base rates of each condition per lineage (to read the neighbour shares of step 11); (b) marker genes of the patient's epithelium and
+the histology of its 30 nearest cells of other samples in X_harmony; (c) copy-number calibration: atlas epithelium scored with a myeloid-only reference (the patient's
 reference is almost all myeloid) and a matched threshold; (d) arm-level copy-number calls of the patient's epithelium; (e) SPP1 in myeloid
 and T/NK cells, depth-matched detection and CP10k levels per atlas sample; (f) copy-number heatmap and arm figure."""
 import sys
@@ -17,16 +17,19 @@ from sklearn.neighbors import NearestNeighbors
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cervatlas import load_params, project_paths
-from cervatlas.malignant import cnv_burden, cnv_signal
+from cervatlas.malignant import cnv_burden, cnv_signal, ensure_gtf
+from cervatlas.utils import main_subcluster_key
 
-P = project_paths(load_params()); tab = P["results"] / "tables"; fig = P["results"] / "figures"; pref = "patient_WNX004_"
-gtf = P["interim"] / "gencode.v44.basic.annotation.gtf.gz"
+params = load_params(); main_subcluster_key(params)   # steps 07 onwards run only after the user picked the sub-cluster resolution
+P = project_paths(params); tab = P["results"] / "tables"; fig = P["results"] / "figures"; pref = "patient_WNX004_"
+gtf = ensure_gtf(P["gtf"])
 NONEPI = ["T_NK", "B_plasma", "myeloid", "endothelial", "fibroblast", "smooth_muscle_pericyte", "mast"]
 A = ad.read_h5ad(P["processed"] / "atlas_final.h5ad", backed="r"); obs = A.obs
-p = ad.read_h5ad(P["processed"] / "lab_patient" / "patient_mapped.h5ad")
+pm = (obs["dataset"] == "LAB_WNX004").values
+p = A[pm].to_memory()
 
-# (a) base rates: share of each condition among atlas cells of a lineage
-pd.crosstab(obs["lineage"], obs["condition"], normalize="index").round(4).to_csv(tab / f"{pref}atlas_base_rates.tsv", sep="\t")
+# (a) base rates: share of each condition among atlas cells (other samples) of a lineage
+pd.crosstab(obs.loc[~pm, "lineage"], obs.loc[~pm, "condition"], normalize="index").round(4).to_csv(tab / f"{pref}atlas_base_rates.tsv", sep="\t")
 
 # (b) epithelial markers and histology of the nearest atlas cells
 epi = p[p.obs["lineage"] == "epithelial"].copy(); sc.pp.normalize_total(epi, target_sum=1e4); sc.pp.log1p(epi)
@@ -34,8 +37,8 @@ genes = [g for g in ["KRT5", "TP63", "KRT6A", "KRT17", "SFN", "CDKN2A", "MKI67",
                      "EPCAM", "PTPRC", "LYZ", "CD68", "SPP1", "COL1A1"] if g in epi.var_names]
 X = epi[:, genes].X.toarray()
 pd.DataFrame({"frac_pos": (X > 0).mean(0), "mean_log": X.mean(0)}, index=genes).round(3).to_csv(tab / f"{pref}epithelial_markers.tsv", sep="\t")
-idx = NearestNeighbors(n_neighbors=30).fit(A.obsm["X_scANVI"][:]).kneighbors(epi.obsm["X_scANVI"], return_distance=False)
-pd.concat({c: pd.Series(obs[c].astype(str).values[idx.ravel()]).value_counts(normalize=True).head(8).round(4) for c in ["histology", "epi_class", "condition"]}) \
+idx = NearestNeighbors(n_neighbors=30).fit(np.asarray(A.obsm["X_harmony"])[~pm]).kneighbors(epi.obsm["X_harmony"], return_distance=False)
+pd.concat({c: pd.Series(obs.loc[~pm, c].astype(str).values[idx.ravel()]).value_counts(normalize=True).head(8).round(4) for c in ["histology", "epi_class", "condition"]}) \
     .to_csv(tab / f"{pref}epithelial_neighbour_histology.tsv", sep="\t", header=["share"])
 print("epithelial cells", epi.n_obs, flush=True)
 
@@ -71,7 +74,7 @@ arms["genes"] = pd.Series(arm).value_counts(); arms = arms[arms["genes"] >= 30];
 
 # (e) SPP1: depth-matched detection (binomial thinning to 5,000 UMIs) and CP10k levels per sample
 rng = np.random.default_rng(0)
-m = np.flatnonzero(obs["lineage"].isin(["myeloid", "T_NK"]).values); sub = A[m]
+m = np.flatnonzero(obs["lineage"].isin(["myeloid", "T_NK"]).values & ~pm); sub = A[m]
 sv = np.asarray(sub[:, "SPP1"].X.todense()).ravel(); pv = np.asarray(p[:, "SPP1"].X.todense()).ravel()
 d = pd.concat([pd.DataFrame({"s": "PATIENT", "l": p.obs["lineage"].astype(str).values, "x": pv, "tot": p.obs["total_counts"].values}),
                pd.DataFrame({"s": sub.obs["sample_id"].astype(str).values, "l": sub.obs["lineage"].astype(str).values, "x": sv, "tot": sub.obs["total_counts"].values})])

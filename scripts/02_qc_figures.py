@@ -1,4 +1,5 @@
-"""Step 1b: QC overview figure and merged QC summary (reads qc_metrics*.parquet and qc_summary*.tsv)."""
+"""Step 2 (CPU): merge the per-dataset QC tables of step 1 into results/tables/qc_summary.tsv and draw qc_overview.png.
+Stops when a dataset's tables are missing or a sample failed QC, so the atlas is never built from an incomplete QC run."""
 import sys
 from pathlib import Path
 
@@ -10,18 +11,26 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cervatlas import load_params, project_paths
+from cervatlas.utils import included_samples
 
 P = project_paths(load_params())
-samples = pd.read_csv("metadata/samples.tsv", sep="\t", dtype=str, keep_default_na=False).set_index("sample_id")
-redo = pd.read_csv(P["results"] / "tables" / "qc_summary_rerun.tsv", sep="\t")
-stats = pd.read_csv(P["results"] / "tables" / "qc_summary.tsv", sep="\t")
-stats = pd.concat([stats[~stats["sample_id"].isin(redo["sample_id"])], redo], ignore_index=True)
+samples = included_samples(load_params()).set_index("sample_id")
+qdir = P["interim"] / "qc_tables"
+datasets = sorted(samples["dataset"].unique())
+missing = [d for d in datasets if not (qdir / f"{d}_summary.tsv").exists()]
+if missing:
+    raise SystemExit(f"step 1 tables missing for datasets {missing} (expected in {qdir})")
+stats = pd.concat([pd.read_csv(qdir / f"{d}_summary.tsv", sep="\t") for d in datasets], ignore_index=True)
+if "error" in stats and stats["error"].notna().any():
+    raise SystemExit("samples failed QC in step 1:\n" + stats.loc[stats["error"].notna(), ["sample_id", "error"]].to_string())
+absent = sorted(set(samples.index) - set(stats["sample_id"]))
+if absent:
+    raise SystemExit(f"samples without a QC row: {absent}")
 stats["dataset"] = stats["sample_id"].map(samples["dataset"])
 stats["condition"] = stats["sample_id"].map(samples["condition"])
-stats.to_csv(P["results"] / "tables" / "qc_summary_all.tsv", sep="\t", index=False)
-m = pd.concat([pd.read_parquet(P["interim"] / "qc_metrics.parquet"), pd.read_parquet(P["interim"] / "qc_metrics_rerun.parquet")])
-m = m[~m["sample_id"].isin(redo["sample_id"]) | m.index.isin(pd.read_parquet(P["interim"] / "qc_metrics_rerun.parquet").index)]
-m = m.drop_duplicates()
+(P["results"] / "tables").mkdir(parents=True, exist_ok=True)
+stats.to_csv(P["results"] / "tables" / "qc_summary.tsv", sep="\t", index=False)
+m = pd.concat([pd.read_parquet(qdir / f"{d}_metrics.parquet") for d in datasets])
 order = stats.sort_values(["dataset", "sample_id"])["sample_id"].tolist()
 ds = sorted(stats["dataset"].unique())
 col = dict(zip(ds, plt.get_cmap("tab10").colors))
