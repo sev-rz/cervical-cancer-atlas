@@ -14,9 +14,6 @@ qc:                      # starting values from Fan et al. 2023 (Nat Genet), adj
   doublet_expected_rate: 0.06
   min_cells_per_sample: 300
 qc_overrides:            # dataset-specific rules replace the global ones above
-  SCP1950:               # single nuclei. Limits checked against the 72,128 nuclei the authors kept (Liu X et al. 2023): none has < 500 genes or > 10% mito,
-    min_genes: 500       # but 5.6% have > 4,000 genes and 14.5% have > 8,000 UMI, so the upper caps in their garbled text are not used
-    max_pct_mito: 10
 integration:
   n_hvg: 2000
   hvg_flavor: seurat_v3

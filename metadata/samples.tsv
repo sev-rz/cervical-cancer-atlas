@@ -40,13 +40,14 @@ PRJCA008573_NC2	PRJCA008573	PRJCA008573_NC2	normal_healthy				10x_3prime_v3	whol
 PRJCA008573_NC3	PRJCA008573	PRJCA008573_NC3	normal_healthy				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/NC3	yes	normal ectocervix from patients with endometrial cancer
 PRJCA008573_CIN1	PRJCA008573	PRJCA008573_CIN1	CIN				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CIN1	yes	
 PRJCA008573_CIN2	PRJCA008573	PRJCA008573_CIN2	CIN				10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CIN2	yes	
-SCP1950_CCI_1	SCP1950	SCP1950_CCI_1	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_1	yes	flagged module: title says single-nucleus, file info says whole cell
-SCP1950_CCI_2	SCP1950	SCP1950_CCI_2	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_2	yes	flagged module: title says single-nucleus, file info says whole cell
-SCP1950_CCI_3	SCP1950	SCP1950_CCI_3	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_3	yes	flagged module: title says single-nucleus, file info says whole cell
-SCP1950_CCI_4	SCP1950	SCP1950_CCI_4	tumor		Stage-I		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCI_4	yes	flagged module: title says single-nucleus, file info says whole cell
-SCP1950_CCII_1	SCP1950	SCP1950_CCII_1	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_1	yes	flagged module: title says single-nucleus, file info says whole cell
-SCP1950_CCII_2	SCP1950	SCP1950_CCII_2	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_2	yes	flagged module: title says single-nucleus, file info says whole cell
-SCP1950_CCII_3	SCP1950	SCP1950_CCII_3	tumor		Stage-II		10x_3prime_v3	unclear	cervix	none	yes	no	unknown	scp	SCP1950/CCII_3	yes	flagged module: title says single-nucleus, file info says whole cell
+PRJCA008573_CESC1	PRJCA008573	PRJCA008573_CESC1	tumor		IB2 (early group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC1	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC2	PRJCA008573	PRJCA008573_CESC2	tumor		IB2 (early group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC2	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC3	PRJCA008573	PRJCA008573_CESC3	tumor		IB2 (early group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC3	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC4	PRJCA008573	PRJCA008573_CESC4	tumor		IIB-IIIC (advanced group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC4	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC5	PRJCA008573	PRJCA008573_CESC5	tumor		IIB-IIIC (advanced group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC5	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC6	PRJCA008573	PRJCA008573_CESC6	tumor		IIB-IIIC (advanced group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC6	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC7	PRJCA008573	PRJCA008573_CESC7	tumor		IIB-IIIC (advanced group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC7	yes	FACS-sorted fractions: exclude from composition
+PRJCA008573_CESC8	PRJCA008573	PRJCA008573_CESC8	tumor		IIB-IIIC (advanced group)		10x_3prime_v3	whole_cell	cervix	none	yes	no	unknown	count_tar	PRJCA008573/CESC8	yes	FACS-sorted fractions: exclude from composition
 G236738_P1_TN	GSE236738	G236738_P1	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE236738/GSM7574777_FXW.	yes	before CCRT (treatment-naive)
 G236738_P1_CCRT	GSE236738	G236738_P1	tumor_treated				10x_unspecified	whole_cell	cervix	CCRT	no	no	unknown	mtx_gsm_dot	GSE236738/GSM7574778_FXW2.	yes	after concurrent chemoradiotherapy: exclude from untreated comparisons
 G236738_P2_TN	GSE236738	G236738_P2	tumor				10x_unspecified	whole_cell	cervix	none	yes	no	unknown	mtx_gsm_dot	GSE236738/GSM7574779_SBJ.	yes	before CCRT (treatment-naive)
