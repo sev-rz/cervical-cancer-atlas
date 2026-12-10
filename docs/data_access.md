@@ -3,7 +3,7 @@
 Verified 2026-11-21 against the portals themselves. Full table: `metadata/sources.tsv`.
 Screenshots: `docs/literature/screenshots/` (GEO, BioStudies, Single Cell Portal).
 Machine-readable portal metadata: `docs/literature/access/` (GEO headers, GSA page text) and
-`docs/literature/notes/sdrf_*.txt` (ArrayExpress sample sheets). Review PDF: `docs/literature/latex/atlas_review.pdf`.
+`docs/literature/notes/sdrf_*.txt` (ArrayExpress sample sheets). Literature review: `docs/literature/literature_review.pdf`.
 
 ## Catalog corrections
 - GSE168009 is **bulk** RNA-seq; the 4-sample CCRT single-cell set is GSE171894 (raw reads withheld).

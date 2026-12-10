@@ -2,7 +2,8 @@
 (a) atlas base rates of each condition per lineage (to read the neighbour shares of step 11); (b) marker genes of the patient's epithelium and
 the histology of its 30 nearest cells of other samples in X_harmony; (c) copy-number calibration: atlas epithelium scored with a myeloid-only reference (the patient's
 reference is almost all myeloid) and a matched threshold; (d) arm-level copy-number calls of the patient's epithelium; (e) SPP1 in myeloid
-and T/NK cells, depth-matched detection and CP10k levels per atlas sample; (f) copy-number heatmap and arm figure."""
+and T/NK cells, depth-matched detection and CP10k levels per atlas sample; (f) copy-number heatmap and arm figure; (g) mixing: share of
+each cell's 30 nearest cells from its own sample, the patient against whole-cell samples of similar size."""
 import sys
 from pathlib import Path
 
@@ -127,4 +128,21 @@ ax.bar(x, -a["epi_frac_loss"], color="steelblue", label="share with loss-like si
 ax.set_xticks(x); ax.set_xticklabels(a.index, fontsize=8, rotation=90); ax.axhline(0, color="k", lw=0.6); ax.set_ylabel("share of cells"); ax.legend(frameon=False, fontsize=8, loc="lower left")
 ax.set_title("Chromosome-arm copy-number calls of the patient's epithelial cells (arms with at least 30 genes)")
 f.tight_layout(); f.savefig(fig / f"{pref}cnv_arms.png", dpi=130, bbox_inches="tight"); plt.close(f)
+
+# (g) mixing: the neighbour shares of step 11 exclude the patient's own cells, so they cannot show whether the patient (BD Rhapsody) forms an
+# island in X_harmony; peers = whole-cell samples with 0.5-2x the patient's cells (own-share grows with sample size), up to 1,000 cells each
+sid = obs["sample_id"].astype(str).to_numpy(); psid = sid[pm][0]; size = pd.Series(sid).value_counts()
+whole = set(obs.loc[(obs["input"] == "whole_cell").values, "sample_id"].astype(str))
+peers = [s for s in size.index if s != psid and s in whole and 0.5 * pm.sum() <= size[s] <= 2 * pm.sum()]
+rng = np.random.default_rng(params["seed"])
+q = np.concatenate([np.flatnonzero(pm)] + [rng.choice(np.flatnonzero(sid == s), min(1000, size[s]), replace=False) for s in peers])
+H = np.asarray(A.obsm["X_harmony"])
+nn = NearestNeighbors(n_neighbors=31, n_jobs=-1).fit(H).kneighbors(H[q], return_distance=False)[:, 1:]   # column 0 is the cell itself
+mix = pd.DataFrame({"sample_id": sid[q], "lineage": obs["lineage"].astype(str).to_numpy()[q], "own_share": (sid[nn] == sid[q][:, None]).mean(1)})
+mt = mix.groupby(["sample_id", "lineage"])["own_share"].median().unstack()
+mt.insert(0, "all_lineages", mix.groupby("sample_id")["own_share"].median()); mt.insert(0, "cells_in_sample", size.reindex(mt.index))
+mt.insert(0, "is_patient", mt.index == psid)
+mt.sort_values("all_lineages", ascending=False).round(3).to_csv(tab / f"{pref}mixing.tsv", sep="\t")
+print("mixing: patient median own-share", round(float(mt.loc[psid, "all_lineages"]), 3), "| peers", len(peers),
+      "median", round(float(mt.loc[mt.index != psid, "all_lineages"].median()), 3), flush=True)
 print("done", flush=True)

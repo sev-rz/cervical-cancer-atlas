@@ -3,4 +3,4 @@
 - `samples.tsv`: one row per sample/patient: dataset_id, sample_id, condition, stage, tissue, HPV status, treatment, assay.
 - `checksums.sha256`: checksums of raw files.
 - `data_dictionary.md`: column meanings and controlled vocabularies.
-- `references.bib`: citations [1]-[9] used in the catalog.
+- `references.bib`: BibTeX entries of the dataset papers and tools cited in the reports.

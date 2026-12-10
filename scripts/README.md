@@ -19,12 +19,15 @@ The scripts build the cervical cancer atlas from the samples in `metadata/sample
 | 10 | `10_extra_figures.py` | overview schematic, UMAP before and after Harmony, composition bars, CNV heatmaps | figures |
 | 11 | `11_lab_patient.py` | the lab patient read from the atlas: composition, neighbours, CNV, sub-clusters, SPP1 | `patient_WNX004_*` |
 | 11b | `11b_lab_patient_checks.py` | follow-up checks of the lab patient | `patient_WNX004_*` |
+| 12 | `12_node_primary_subclones.py` | node-primary copy-number subclones (exploratory, one patient: FUD_T4 and its node FUD_L1) | `node_primary_subclones_*.tsv`, `node_primary_subclones.png` |
+
+Each step reads what the steps before it wrote: 01 reads the raw files that `samples.tsv` points to, 03 the QC'd samples, 04 `atlas_integrated.h5ad`, 05 and 06 `atlas_annotated.h5ad`, and 07 to 12 `atlas_final.h5ad`. Step 09 also reads a table of step 07.
 
 Steps 01 and 04 have a per-dataset part, so their datasets can run as parallel Slurm jobs. Step 02 collects the QC jobs, and `04 --merge` collects the CNV jobs. Run without arguments, both steps handle every dataset in one process.
 
 Step 06 clusters at three resolutions and stops there. Steps 07 to 11b exit with a message until `subclusters.main_resolution` in `config/params.yaml` names one of them. The tables `epithelial_subclusters_by_resolution.tsv` and `epithelial_subclusters_summary.tsv` give, per resolution and cluster, the cells, the number of patients, the largest single-patient share, the share of malignant-like cells and the condition mix.
 
-`list_datasets.py` prints the datasets of the current run, and `validate_metadata.py` and `build_reports.sh` are helpers outside the pipeline.
+Three helpers sit outside the pipeline. `list_datasets.py` prints the datasets of the current run. `build_reports.sh` rebuilds the report PDFs. `validate_metadata.py` is meant to check that `metadata/samples.tsv` and `metadata/sources.tsv` agree on dataset ids, but it reads a column `dataset_id` that `samples.tsv` calls `dataset`, so it stops with a KeyError.
 
 ## Running on the cluster
 
@@ -43,7 +46,7 @@ sbatch scripts/slurm/05_tumor_call_checks.sbatch
 sbatch scripts/slurm/06_epithelial_subclusters.sbatch
 ```
 
-Wait for each stage to finish before the next, or chain them with `--dependency=afterok:<job ids>`. The per-user limit on `ws-ia` is 2 running jobs, so the per-dataset jobs queue two at a time. After step 06, set `subclusters.main_resolution`, reinstall the config, and run 07, 08, 09, 10, 11 and 11b the same way.
+Wait for each stage to finish before the next, or chain them with `--dependency=afterok:<job ids>`. The per-user limit on `ws-ia` is 2 running jobs, so the per-dataset jobs queue two at a time. After step 06, set `subclusters.main_resolution`, reinstall the config, and run 07, 08, 09, 10, 11, 11b and 12 the same way, with 09 after 07.
 
 ## Twin run
 
@@ -56,34 +59,24 @@ sbatch -J twin00 --cpus-per-task=1 --mem=2G --time=00:10:00 scripts/slurm/00_sam
 
 The other stages follow as in the full run, with smaller requests such as `--cpus-per-task=4 --mem=32G --time=01:00:00`. The twin config sets `main_resolution: 0.8` so that steps 07 to 11b run.
 
-## Old and new step numbers
+<details>
+<summary>Step numbers before the rerun of 2026-12-09</summary>
 
-The rerun of 2026-12-09 dropped SCP1950, Fan 2023, scVI/scANVI, the scIB benchmark, scArches mapping, pseudobulk DESeq2 and NMF programs. Dropped scripts are in the repository's `trash/` folder and in git history.
+Older notes, such as the literature cards, use the step numbers of the first run. The rerun dropped SCP1950, Fan 2023, scVI/scANVI, the scIB benchmark, scArches mapping, pseudobulk DESeq2 and NMF programs, and renumbered the steps that stayed:
 
-| Old script | New script | Fate |
-|---|---|---|
-| 00_build_sample_table.py | 00_build_sample_table.py | edited |
-| 01_load_qc.py | 01_load_qc.py | edited |
-| 01b_qc_figures.py | 02_qc_figures.py | renamed, edited |
-| 02_integrate.py | 03_integrate.py | renamed, rewritten (Harmony) |
-| 03_embed_benchmark.py | neighbours, UMAP and clustering moved to 03, before/after UMAP to 10 | trashed |
-| 03b_benchmark_only.py | - | trashed |
-| 04_annotate_malignant.py | 04_annotate_malignant.py | edited |
-| 05_programs.py | 06_epithelial_subclusters.py (new code) | trashed |
-| 06_metastasis_precancer.py | 07_metastasis_precancer.py | renamed, edited |
-| 07_mapping_test.py | - | trashed |
-| 08_replot_umaps.py | figures come from 03 and 10 | trashed |
-| 09_extra_figures.py | 10_extra_figures.py | renamed, edited |
-| 10_robust_stats.py | 08_robust_stats.py | renamed, scCODA part kept |
-| 11_tumor_call_checks.py | 05_tumor_call_checks.py | renamed, edited |
-| 11_validate_cna_signature.py | merged into 05 | trashed |
-| 12_program_baselines.py, 13_program_variants.py, 14_cnmf_check.py | - | trashed |
-| 15_mapping_uncertainty.py | - | trashed |
-| 16_stats_checks.py | 09_stats_checks.py | renamed, edited |
-| 17_fan_file_checks.py, 18_fan_caller_check.py | - | trashed |
-| 19_clean_programs.py, 19b_clean_programs_v3.py | - | trashed |
-| 20_fan_label_transfer.py | - | trashed |
-| 21_mapping_ood.py, 21b_mapping_unseen_lineage_removed.py | - | trashed |
-| 22_cnmf_more_tumours.py | - | trashed |
-| 23_lab_patient.py | 11_lab_patient.py | renamed, rewritten (patient read from the atlas) |
-| 23b_lab_patient_checks.py | 11b_lab_patient_checks.py | renamed, edited |
+| Old script | New script |
+|---|---|
+| 00_build_sample_table, 01_load_qc, 04_annotate_malignant | same number |
+| 01b_qc_figures | 02_qc_figures |
+| 02_integrate (neighbours, UMAP and clustering of 03_embed_benchmark added) | 03_integrate |
+| 11_tumor_call_checks (with 11_validate_cna_signature) | 05_tumor_call_checks |
+| 05_programs | replaced by new code in 06_epithelial_subclusters |
+| 06_metastasis_precancer | 07_metastasis_precancer |
+| 10_robust_stats (scCODA part) | 08_robust_stats |
+| 16_stats_checks | 09_stats_checks |
+| 09_extra_figures | 10_extra_figures |
+| 23_lab_patient, 23b_lab_patient_checks | 11_lab_patient, 11b_lab_patient_checks |
+
+All other old scripts (03b, 07, 08, 12 to 15, 17 to 22) were dropped. They are in the repository's `trash/` folder and in git history.
+
+</details>

@@ -1,31 +1,23 @@
 #!/usr/bin/env bash
-# Rebuild the report PDFs kept in docs/report/pdf/ (rule: the repo PDFs must always match the report sources).
-# - literature_report: built here with tectonic (needs no figures).
-# - atlas_report: its figures live on the cluster, so it is built there; this script copies the newest cluster build that has
-#   been pulled to this machine (~/Desktop/cervical_report_new or ~/Desktop/cervical_report) and warns when the repo PDF is older
-#   than the .tex source.
+# Rebuild the two committed PDFs with tectonic (rule: the repo PDFs always match their sources):
+#   docs/report/cervical_atlas_report.tex  -> docs/report/pdf/cervical_atlas_report.pdf  (figures in docs/report/figures/)
+#   docs/literature/literature_review.tex  -> docs/literature/literature_review.pdf      (bibliography inside the .tex)
+# A PDF is rebuilt only when its source (or a report figure) is newer, so an unchanged report does not produce a new binary on
+# every commit, and it is replaced only when the build succeeds.
 set -u
 cd "$(git rev-parse --show-toplevel)"
-out=docs/report/pdf; mkdir -p "$out"
-if command -v tectonic >/dev/null; then
-  tmp=$(mktemp -d); cp docs/report/literature_report.tex "$tmp"/ && (cd "$tmp" && tectonic literature_report.tex >/dev/null 2>&1) && cp "$tmp/literature_report.pdf" "$out/literature_report.pdf" && echo "built literature_report.pdf" || echo "WARNING: literature report failed to build"
-  rm -rf "$tmp"
-else echo "WARNING: tectonic not found, literature PDF not rebuilt"; fi
-# - patient_WNX004_report: built here with tectonic from the aggregate figures pulled to ~/Desktop/cervical_report_new/patient_WNX004/.
-pfig="$HOME/Desktop/cervical_report_new/patient_WNX004"
-if command -v tectonic >/dev/null && [ -d "$pfig" ]; then
-  tmp=$(mktemp -d); mkdir -p "$tmp/figures"; cp docs/report/patient_WNX004_report.tex "$tmp"/; cp -R "$pfig" "$tmp/figures/patient_WNX004"
-  (cd "$tmp" && tectonic patient_WNX004_report.tex >/dev/null 2>&1) && cp "$tmp/patient_WNX004_report.pdf" "$out/patient_WNX004_report.pdf" && echo "built patient_WNX004_report.pdf" || echo "WARNING: patient report failed to build"
-  rm -rf "$tmp"
-else echo "WARNING: patient report not rebuilt (needs tectonic and $pfig)"; fi
-for name in atlas_report; do
-  best=""
-  for f in "$HOME/Desktop/cervical_report_new/atlas_report_build/$name.pdf" "$HOME/Desktop/cervical_report_new/$name.pdf" "$HOME/Desktop/cervical_report/$name.pdf"; do
-    [ -f "$f" ] && { [ -z "$best" ] || [ "$f" -nt "$best" ]; } && best="$f"
-  done
-  if [ -n "$best" ] && { [ ! -f "$out/$name.pdf" ] || [ "$best" -nt "$out/$name.pdf" ]; }; then cp "$best" "$out/$name.pdf" && echo "copied newer $name.pdf from $best"; fi
-  if [ -f docs/report/$name.tex ] && [ docs/report/$name.tex -nt "$out/$name.pdf" ]; then
-    echo "WARNING: docs/report/pdf/$name.pdf is OLDER than $name.tex - rebuild on the cluster and pull it, then rerun scripts/build_reports.sh"
+command -v tectonic >/dev/null || { echo "WARNING: tectonic not found, report PDFs not rebuilt"; exit 0; }
+build() {  # build <tex> <pdf> [other inputs...]
+  local tex=$1 pdf=$2; shift 2
+  if [ -f "$pdf" ] && [ -z "$(find "$tex" "$@" -newer "$pdf" 2>/dev/null | head -1)" ]; then return; fi
+  local tmp; tmp=$(mktemp -d)
+  if tectonic -o "$tmp" "$tex" >"$tmp/build.log" 2>&1; then
+    mkdir -p "$(dirname "$pdf")" && cp "$tmp/$(basename "${tex%.tex}").pdf" "$pdf" && echo "built $pdf"
+  else
+    echo "WARNING: $tex failed to build; $pdf not replaced"; tail -n 15 "$tmp/build.log"
   fi
-done
+  rm -rf "$tmp"
+}
+build docs/report/cervical_atlas_report.tex docs/report/pdf/cervical_atlas_report.pdf docs/report/figures
+build docs/literature/literature_review.tex docs/literature/literature_review.pdf
 exit 0

@@ -1,0 +1,368 @@
+% Literature review of the cervical cancer atlas: dataset papers and papers added by the user.
+% Committed with its PDF (literature_review.pdf, rebuilt by scripts/build_reports.sh). Self-contained: the bibliography at the end
+% is the .bbl generated from metadata/references.bib, so tectonic builds this file alone.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\usepackage[parfill]{parskip}
+\setlength{\parskip}{0.55\baselineskip}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries}
+\titlespacing*{\section}{0pt}{1.4\baselineskip}{0.5\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.0\baselineskip}{0.3\baselineskip}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.4em}
+\setlist[description]{nosep, itemsep=3pt, leftmargin=0pt, labelsep=0.5em, font=\normalfont\bfseries}
+
+\usepackage{booktabs,longtable,array}
+\usepackage[labelfont=bf,font=small,skip=6pt]{caption}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1F4E9A}
+\usepackage[colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage[numbers,sort&compress]{natbib}
+
+% read status attached to every citation
+\newcommand{\cf}[1]{\citep[full text]{#1}}
+\newcommand{\cpmc}[1]{\citep[PMC text, no PDF]{#1}}
+\newcommand{\acc}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\vspace{-1.5em}The papers behind the cervical cancer atlas}
+\author{Literature review of the dataset papers and the papers added on 9 December 2026}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+The atlas takes its samples from eight public single-cell datasets, and each dataset has a paper that describes how its authors generated and analysed it. This review reads those papers to state what the atlas can take from them. The papers use the same tools, Seurat, inferCNV and Wilcoxon tests, but not the same settings. No two of them call malignant cells in the same way, their differential-expression thresholds range from a log$_2$ fold change of 0.25 to 2, and none of them states a test of single-cell expression on patient-level (pseudobulk) profiles. The atlas therefore cannot copy the method of one dataset paper. It can only show where each of its own choices falls within the range that the papers span (\cref{tab:methods}).
+
+Five facts from the papers bound what the atlas can claim.
+\begin{itemize}
+\item \textbf{Metastasis rests on one sample.} The only lymph-node metastasis in the dataset papers is the positive node of the Fudan metastasis study, taken from the same patient as its tumour 3 \cf{li2022metastasis}. Its node-versus-primary results are tests on cells of this single node.
+\item \textbf{Malignant cells are mostly called per cluster.} Eight of the twelve dataset papers run inferCNV. Six of these read its output per cluster or per sample, or give no threshold. Two give a threshold per cell, a CNV signal above 0.04 \cf{liu2023,qu2023}, and one of them adds a ``CNV correlation $>$ 0.5'' that it does not define \cf{qu2023}.
+\item \textbf{Two datasets contain treated tumours.} \acc{GSE236738} holds biopsies taken before and three weeks after the start of chemoradiotherapy \cf{dai2024}, and \acc{GSE297041} holds biopsies taken before and during chemoradiation \cpmc{sandoval2026}. Only the pre-treatment samples are treatment-naive.
+\item \textbf{Cell proportions are not natural in every dataset.} \acc{PRJCA008573} was sorted by FACS into immune, endothelial, epithelial and fibroblast fractions before sequencing, and its three normal samples are ectocervix of patients with endometrial cancer \cf{liu2023}.
+\item \textbf{One copy-number pattern is stated per chromosome arm.} Epithelial sub-clusters C1--C4 of the Fudan tumours gain 3q and 18 and lose 3p, 5 and 13 \cf{li2022commbiol}. It is the only arm-level pattern in the dataset papers that can serve as an external check of malignant calls.
+\end{itemize}
+
+Five further papers were added by the user and are not atlas datasets. One of them studies esophageal, not cervical, cancer \cf{chenw2025}.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Methods of the dataset papers. Malignant calls and differential-expression (DE) thresholds differ in every paper, and no paper states a pseudobulk DE test for single cells. ``n.s.'' means not stated in the text that was read.}
+\label{tab:methods}
+\begin{tabular}{@{}L{2.9cm}L{1.6cm}L{1.8cm}L{4.2cm}L{4.3cm}@{}}
+\toprule
+Dataset, paper & Chemistry & Integration & Malignant-cell call & DE test and threshold\\\midrule
+\acc{E-MTAB-12305}, metastasis \cite{li2022metastasis} & 10x 3$'$ v1 & n.s. & inferCNV 1.6.0 per sample and cluster; no per-cell call & FindAllMarkers, adj.\ $p<0.05$; node vs tumour $\log_2$FC $>2$\\
+\acc{E-MTAB-12305}, premalignant \cite{li2022premalignant} & 10x 3$'$ v1 & n.s. & none & FindAllMarkers, min.pct 0.25, adj.\ $p<0.05$\\
+\acc{E-MTAB-11948} (same tumours) \cite{li2022commbiol} & 10x 3$'$ & n.s. & inferCNV per sub-cluster (C1--C4 high) & $|\log_2\mathrm{FC}|>0.585$, $\ge$20\% cells, adj.\ $p<0.01$\\
+\acc{S-BSST1035} \cite{li2023jmv} & 10x 3$'$ v2 & Harmony & inferCNV in epithelial clusters; reference and threshold n.s. & Wilcoxon, $|\log_2\mathrm{FC}|>0.5$, FDR $<0.01$\\
+\acc{GSE197461} + \acc{GSE208653} \cite{qu2023} & n.s.\ in text & fastMNN & inferCNV 0.8.2; signal $>0.04$ and ``CNV correlation'' $>0.5$ & Wilcoxon, $\ln\mathrm{FC}>0.25$, min.pct 0.1, raw $p<0.05$\\
+\acc{GSE197461} + \acc{S-BSST1035} \cite{chen2025} & mixed & Harmony & inferCNV 1.20; score, no threshold & Wilcoxon, $|\log_2\mathrm{FC}|>0.25$, adj.\ $p<0.05$\\
+\acc{GSE168652} \cite{li2021} & 10x 3$'$ v1 & one patient & none: EPCAM, TP63, CDH1, CDKN2A & FindMarkers, FC $>1.5$, BH adj.\ $p<0.01$\\
+\acc{GSE208653} \cite{guo2023} & n.s.\ in main text & n.s. & inferCNV per cluster (6, 7, 9, 13) & $|\log_2\mathrm{FC}|>0.58$, raw $p<0.05$ (supplement)\\
+\acc{PRJCA008573} \cite{liu2023} & 10x 3$'$ v3 & Harmony & inferCNV; signal $>0.04$ per cell & default FindAllMarkers; GO on $|\log\mathrm{FC}|>0.5$, adj.\ $p<0.05$\\
+\acc{GSE236738} \cite{dai2024} & 10x 3$'$ & MNN & inferCNV score with markers; no threshold & FindAllMarkers, min.pct 0.25\\
+\acc{GSE297041} \cite{sandoval2026} & n.s. & n.s. & n.s.\ in main text & n.s.\ for single cells\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Sources and read status}
+Every citation in this review carries its read status. ``Full text'' means that the main text (Results, Methods and, unless noted in \cref{tab:status}, Discussion) was read from the PDF in \nolinkurl{docs/literature/papers/}; supplements were not read unless noted. One paper has no PDF in the repository, and its main text was read from the PubMed Central (PMC) author manuscript. One further paper is named but was not read. A paper counts as a method source only when its full text was read. The cards in \texttt{docs/literature/cards/} hold the line-level notes.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Read status of the papers in this review.}
+\label{tab:status}
+\begin{tabular}{@{}L{4.6cm}L{3.2cm}L{0.9cm}L{6.4cm}@{}}
+\toprule
+Paper & Data & Card & Read status\\\midrule
+Li et al.\ 2022, Front Immunol, metastasis \cite{li2022metastasis} & \acc{E-MTAB-12305} & 01 & full text; supplement not read\\
+Li and Hua 2022, Front Immunol, premalignant \cite{li2022premalignant} & \acc{E-MTAB-12305} & 16 & full text; supplement not read\\
+Li et al.\ 2022, Commun Biol \cite{li2022commbiol} & \acc{E-MTAB-11948} & 09 & full text; Discussion at headline level\\
+Li and Hua 2023, Cancer Commun, letter \cite{li2023letter} & none (on request) & 19 & full text and Supporting Information\\
+Li et al.\ 2023, J Med Virol \cite{li2023jmv} & \acc{S-BSST1035} & 05 & full text\\
+Qu et al.\ 2023, Cancer Commun \cite{qu2023} & \acc{GSE197461}, \acc{GSE208653} & 08 & full text; supplement searched for CNV terms only\\
+Chen et al.\ 2025, World J Surg Oncol \cite{chen2025} & \acc{GSE197461}, \acc{S-BSST1035} & 07 & full text; Discussion body not read\\
+Li et al.\ 2021, Mol Ther Nucleic Acids \cite{li2021} & \acc{GSE168652} & 20 & full text\\
+Guo et al.\ 2023, Clin Transl Med \cite{guo2023} & \acc{GSE208653} & 04 & full text; supplement Methods read on 2026-11-24, not stored in the repo and not re-checked\\
+Liu et al.\ 2023, Sci Adv \cite{liu2023} & \acc{PRJCA008573} & 03 & full text; supplement not read\\
+Dai et al.\ 2024, Cell Rep Med \cite{dai2024} & \acc{GSE236738} & 21 & full text\\
+Sandoval et al.\ 2026, Cancer Res \cite{sandoval2026} & \acc{GSE297041} & 15 & main text from PMC13007708; \textbf{no PDF}; Extended Methods not obtained\\
+Cao et al.\ 2023, EMBO J \cite{cao2023} & \acc{HRA001742} & 13 & full text except the Discussion and Expanded View\\
+Lei et al.\ 2026, J Med Virol \cite{lei2026} & \acc{PRJCA059199} & 22 & full text\\
+Lin et al.\ 2024, Front Immunol \cite{lin2024} & \acc{GSE171894} & 23 & full text\\
+Kim et al.\ 2022, J Gynecol Oncol \cite{kim2022} & \acc{GSE168009} (bulk) & 24 & full text\\
+Chen et al.\ 2025, Front Immunol, esophageal \cite{chenw2025} & \acc{GSE145370} & 25 & full text\\
+Qiu et al.\ 2023, Adv Sci (cited by Qu et al.) & \acc{GSE197461}? & -- & not read\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texttt{E-MTAB-12305}: the Fudan samples}
+Four papers of one Fudan group describe these patients. The premalignant paper cites the deposit for 10 untreated patients \cf{li2022premalignant}. The metastasis paper cites the same accession for its tumours and nodes \cf{li2022metastasis}. The Commun Biol paper deposits three tumours with adjacent tissue as \acc{E-MTAB-11948} \cf{li2022commbiol}. A project checksum check found these six files byte-identical to tumours T1--T3 and normals N1--N3 of \acc{E-MTAB-12305} (\texttt{metadata/sources.tsv}). The letter on precancer gives no accession and offers its data on request \cf{li2023letter}.
+\begin{description}
+\item[Samples and conditions.] The premalignant paper has normal cervix (n = 3), HSIL (n = 2), tumour (n = 4) and one metastatic lymph node, 59,913 cells in total \cf{li2022premalignant}. The deposit labels the three normal samples as tissue adjacent to the tumour. The metastasis paper has three primary tumours, one positive node (P-LN) and one negative node (N-LN) from four patients, 51,507 cells; tumour 3 and P-LN come from the same patient \cf{li2022metastasis}. The deposit lists no negative node. The letter has 2 HPV-negative normal, 2 HPV-positive normal, 2 HSIL and 2 adenocarcinoma in situ (AIS) samples, 80,238 cells \cf{li2023letter}.
+\item[Chemistry.] Version 1 of the 10x Chromium Single-Cell 3$'$ kit in the premalignant and metastasis papers; the premalignant paper sequenced 59-bp reads on a NextSeq500 \cf{li2022premalignant,li2022metastasis}. The Commun Biol paper used the 10x 3$'$ kit on a NextSeq500 and sorted live cells before loading \cf{li2022commbiol}.
+\item[Quality control.] Cells with fewer than 200 UMIs or more than 10\% mitochondrial UMIs were removed \cf{li2022premalignant,li2022metastasis}. The Commun Biol paper also removed cells with fewer than 200 genes and ran Scrublet 0.2.2 for doublets \cf{li2022commbiol}.
+\item[Integration.] None is stated. The metastasis paper regresses UMI count and mitochondrial fraction; the Commun Biol paper normalised and merged all samples.
+\item[Malignant cells.] The metastasis paper ran inferCNV 1.6.0 grouped by sample and by cell type and shows copy-number events per cell type, with no per-cell call \cf{li2022metastasis}. The Commun Biol paper ran inferCNV with a sliding window of 100 genes and read it per sub-cluster: C1--C4 gain 3q and 18 and lose 3p, 5 and 13, whereas C5--C7 have low copy-number levels \cf{li2022commbiol}. Neither paper names the reference cells. The premalignant paper has no copy-number analysis.
+\item[Epithelial clusters.] The metastasis paper pooled 27,641 epithelial cells of three tumours and the node into clusters Epi 0--6 (Louvain; 2,000 variable genes and 30 PCs in the main clustering). The Commun Biol paper pooled tumour and adjacent epithelium into C1--C7; C1--C5 come mainly from tumours and C6--C7 from normal tissue. The letter re-clustered 28,364 epithelial cells into 13 clusters.
+\item[Differential expression.] FindAllMarkers with min.pct 0.25 and adjusted $p<0.05$ \cf{li2022premalignant,li2022metastasis}. For node versus tumour the metastasis paper used $\log_2$FC $>2$ and found 957, 982 and 220 genes against tumours 1, 2 and 3, with 120 shared up-regulated genes in the node. The Commun Biol paper used $|\log_2\mathrm{FC}|>0.585$, expression in at least 20\% of cells of either group and adjusted $p<0.01$ \cf{li2022commbiol}. All tests compare cells.
+\item[For the atlas.] The node comparison is n = 1, and its statistics are t-tests on cells \cf{li2022metastasis}. In the node-versus-tumour-3 comparison the node's ``tumour cells'' up-regulate IGLC2, IGHG4 and IGKC, so nodal epithelial calls need a contamination check. The atlas pairs FUD\_L1 with FUD\_T4 because both deposit samples come from a 48-year-old patient; the paper does not state this mapping.
+\end{description}
+
+\section{\texttt{S-BSST1035}: squamous and adenocarcinoma}
+Li et al.\ sequenced three HPV-positive squamous cell carcinomas (SCC) and three HPV-positive adenocarcinomas (AD) from patients without prior radiotherapy or chemotherapy, 61,723 cells \cf{li2023jmv}. The atlas uses only the three adenocarcinomas, because the project checksums show that the three SCC files equal the Commun Biol tumours (\texttt{metadata/sources.tsv}).
+\begin{description}
+\item[Chemistry.] 10x Chromium Single-Cell 3$'$ kit v2, HiSeq X Ten.
+\item[Quality control.] Cells with fewer than 200 genes, fewer than 800 UMIs or more than 20\% mitochondrial counts were removed; genes found in fewer than three cells were dropped.
+\item[Integration.] Harmony, 2,000 variable genes, 20 PCs, clustering resolution 0.8. The epithelial cells were re-integrated with the same steps.
+\item[Malignant cells.] inferCNV was run on the epithelial and tumour clusters ``in each single cell''; the reference cells and any threshold are not stated. SCC tumour cells show amplification of chromosomes 11 and 18, AD tumour cells deletion of 11 and 18 and amplification of 4 and 5.
+\item[Epithelial clusters.] 40,894 epithelial cells (25,159 SCC, 15,735 AD) in clusters C0--C9. ``Tumor cells exhibited a patient-specific expression pattern.''
+\item[Differential expression.] Wilcoxon test, $|\log_2\mathrm{FC}|>0.50$ and false discovery rate $<0.01$.
+\item[For the atlas.] The arm patterns of AD differ from those of SCC, so a single genome-wide copy-number threshold may treat the three AD samples differently. With three patients per histology, histology and patient cannot be separated.
+\end{description}
+Chen et al.\ re-analysed five of these samples together with three of \acc{GSE197461}, split by age at 50 years \cf{chen2025}. They removed cells with fewer than 200 or more than 5,000 genes, more than 3\% haemoglobin or more than 20\% mitochondrial genes, integrated with Harmony 1.2.0, and clustered 25 PCs at resolution 0.2. inferCNV 1.20 used endothelial cells and fibroblasts as reference and a random 20\% of epithelial cells; the CNV score is the quadratic sum of CNV regions, with no threshold. Their 27,282 epithelial cells form nine clusters. The paper shows that these two datasets of different chemistry have been pooled with Harmony before, but it adds no samples.
+
+\section{\texttt{GSE197461}: Qu et al.}
+The GEO series links to Qu et al., who analysed 17 cervical samples (normal cervix, HSIL and cancer) that their group had generated earlier: the eight samples of \acc{GSE197461} and the nine of \acc{GSE208653} \cf{qu2023}. Qu et al.\ cite the \acc{GSE197461} samples to Qiu et al.\ (Adv Sci 2023; not read), which may be the primary paper of this dataset. \acc{GSE197461} includes TCR sequencing; the 5$'$ chemistry is recorded in the project's sources table, not in Qu's text.
+\begin{description}
+\item[Quality control.] Cells with more than 200 genes and less than 20\% mitochondrial UMIs were kept, and mitochondrial genes were removed from the expression table. The project found the 13 mitochondrial genes still present in the deposited matrices (card 08).
+\item[Integration.] fastMNN (k = 5, d = 50) across samples; graph-based clustering on the top 10 PCs; 119,351 cells in 32 clusters.
+\item[Malignant cells.] inferCNV 0.8.2 per clinical sample, with endothelial cells, fibroblasts and smooth-muscle cells as reference. The CNV signal is the mean of the squared CNV values across the genome. ``Putative malignant cells were defined as those with a CNV signal $>$ 0.04 and CNV correlation $>$ 0.5.'' The text does not say what is correlated with what, which correlation is used, or which cells form the reference profile, and the supplement does not either.
+\item[Epithelial clusters.] 24 epithelial sub-clusters from unsupervised re-clustering.
+\item[Differential expression.] Wilcoxon test, natural-log fold change $>0.25$, min.pct $>0.1$, unadjusted $p<0.05$.
+\item[For the atlas.] Qu's rule is the only per-cell rule with a second criterion, but its second criterion cannot be reproduced from the text. Any definition the atlas codes is the atlas's own choice. Because the 17 samples include \acc{GSE208653}, the rule also covers Guo's samples.
+\end{description}
+
+\section{\texttt{GSE168652}: one patient}
+Li et al.\ sequenced one tumour and its adjacent normal tissue from a 53-year-old patient with HPV18-positive squamous cell carcinoma \cf{li2021}. They used version 1 of the 10x 3$'$ kit and 59-bp reads on a NextSeq500. After quality control (fewer than 200 UMIs or more than 10\% mitochondrial UMIs removed) 11,289 tumour and 9,649 normal cells remained. Seurat used 2,000 variable genes, 30 PCs and Louvain clustering; one patient needs no integration.
+
+The paper calls epithelial and cancer cells by EPCAM, TP63, CDH1 and CDKN2A and runs no copy-number analysis. Of 10,457 epithelial cells, 10,395 come from the tumour and 62 from the normal sample. They fall in clusters 0, 1, 3 and 8, and cluster 8 was sub-clustered further. Differential expression used FindMarkers with fold change $>1.5$ and Benjamini--Hochberg adjusted $p<0.01$.
+
+For the atlas, the normal sample contributes almost no epithelium. A tumour-versus-normal epithelial pair cannot be formed for this patient at any reasonable cell minimum, and the expression-based tumour call gives no independent check of copy-number calls.
+
+\section{\texttt{GSE208653}: normal to cancer}
+Guo et al.\ profiled nine samples, two HPV-negative normal, two HPV-positive normal, two HPV-positive HSIL and three HPV-positive cancers, with single-cell and spatial transcriptomics \cf{guo2023}. The Methods are in the supplement, which was read on 2026-11-24 but is not stored in the repository (card 04). According to that reading, quality control removed cells whose UMI or gene count lay outside the sample mean ± 2 SD and cells with more than 10\% mitochondrial counts, and no integration is described.
+\begin{description}
+\item[Malignant cells.] ``We designated all cells except epithelial cells as normal cells.'' inferCNV is read per cluster: clusters 6, 7, 9 and 13 have higher CNV and are prominent in cancer. The supplement gives cutoff 0.1, denoising and no HMM.
+\item[Epithelial clusters.] 15,915 epithelial cells (24\% of all cells) in 15 clusters, all samples pooled; HPV sequences were found in seven of them.
+\item[Differential expression.] FindMarkers with $|\log_2\mathrm{FC}|>0.58$ and unadjusted $p<0.05$ (supplement).
+\item[For the atlas.] The paper gives no per-cell tumour labels. Neutrophils are a large population (7,133 cells, 10.8\%), and the atlas has no neutrophil label. The HPV status of the normal samples is a covariate that the atlas does not model.
+\end{description}
+
+\section{\texttt{PRJCA008573}: initiation and progression}
+Liu et al.\ sequenced 13 samples, three normal ectocervix samples from patients with endometrial cancer, two CIN, three early (FIGO IB2) and five advanced (IIB--IIIC) squamous carcinomas, 76,911 cells \cf{liu2023}. Before sequencing, 7-AAD-negative cells were sorted into immune (CD45$^+$), endothelial (CD45$^-$CD31$^+$), epithelial (CD45$^-$EpCAM$^+$) and fibroblast fractions to ensure enough cells of each type.
+\begin{description}
+\item[Chemistry.] 10x Single-Cell 3$'$ kit v3, NovaSeq 6000.
+\item[Quality control.] Cells with fewer than 2,001 UMIs, more than 6,000 or fewer than 501 genes, or more than 20\% mitochondrial UMIs were removed; DoubletFinder removed doublets.
+\item[Integration.] Harmony; top 30 PCs.
+\item[Malignant cells.] inferCNV with default parameters; ``cells with a CNV signal of $>$0.04 were defined as putative tumor cells'', with the signal as the quadratic sum of the CNV region. The reference cells are not stated.
+\item[Epithelial clusters.] Eight epithelial sub-clusters from all stages pooled.
+\item[Differential expression.] FindAllMarkers with default settings; genes with $|\log\mathrm{FC}|>0.5$ and adjusted $p<0.05$ went into GO analysis. Stage groups were compared with Wilcoxon tests on signature scores.
+\item[For the atlas.] Proportions in this dataset are set by the sort, so the dataset must be excluded from composition tests or flagged. The normal samples are not from healthy donors.
+\end{description}
+
+\section{\texttt{GSE236738}: before and after chemoradiotherapy}
+Dai et al.\ took biopsies from three patients (aged 53, 58 and 64) with locally advanced squamous cell carcinoma one week before and three weeks after the start of concurrent chemoradiotherapy (CCRT) \cf{dai2024}. They sequenced 20,783 cells before and 19,840 cells after treatment with the 10x 3$'$ kit; a company performed sequencing and a preliminary clustering.
+\begin{description}
+\item[Quality control.] Cells with fewer than 2,001 UMIs, more than 6,000 or fewer than 201 genes, or more than 20\% mitochondrial UMIs were removed, nearly the rule of Liu et al.
+\item[Integration.] MNN across the six samples; Harmony for the CD8$^+$ T cells; top 50 PCs for UMAP.
+\item[Malignant cells.] Tumour cells are basal epithelial cells identified ``based on the signature genes' expression and copy-number variation analysis''. inferCNV used T, B, monocyte, mast and neutrophil cells as reference, with the score as the quadratic sum of CNV regions; no threshold is stated.
+\item[Epithelial clusters.] Tumour cells of both time points were re-clustered together. Clusters 1 and 4 remain after CCRT, and only cluster 1 is enriched for drug-resistance gene sets; ACKR2 is high in cluster 1.
+\item[Differential expression.] FindAllMarkers with min.pct 0.25; no fold-change or $p$ threshold is stated.
+\item[For the atlas.] After CCRT, monocytes rose from 9.3\% to 19.3\%, neutrophils from 9.0\% to 20.7\%, and T cells fell from 50.9\% to 35.5\%. The treated samples therefore stay out of every comparison with untreated tumours.
+\end{description}
+
+\section{\texttt{GSE297041}: during chemoradiation}
+Sandoval et al.\ sampled ten patients (cohort 2) before chemoradiation (pre-RT) and at 1--2 weeks (on-RT\#1) and 2--3 weeks (on-RT\#2) after its start \cpmc{sandoval2026}. Their Table 1 counts 10 pre-RT, 4 on-RT\#1 and 4 on-RT\#2 samples. After quality control 80,828 cells remained: 34,484 tumour cells, 38,392 leukocytes and 7,952 stromal cells. The main text names Cell Ranger 3.1.0 and Seurat 3.1.2 and ``stringent quality filtering'' but gives no thresholds, no integration and no malignant-cell method. It refers to an Extended Materials and Methods file for details, which was not obtained. When only tumour cells were clustered, ``clustering reflected patient-specific profiles rather than conventional histopathological features''. Before treatment, 0--5\% of tumour cells expressed PD-L1 (CD274).
+
+For the atlas, only pre-RT samples are treatment-naive. The atlas sample table holds 9 pre-RT, 4 on-RT\#1 and 5 on-RT\#2 samples: patient CE321 has only an on-RT\#2 sample, while the paper says all ten patients were sampled before treatment. The label of CE321 needs a check against the GEO records.
+
+\section{Papers added by the user that are not atlas datasets}
+\textbf{Cao et al.\ 2023} profiled eleven samples from six patients, five tumour and adjacent-normal pairs and one further tumour, with 10x 5$'$ Next GEM v1.1 RNA and TCR sequencing; 53,089 cells passed quality control \cf{cao2023}. Cells with fewer than 1,000 genes or more than 15\% mitochondrial UMIs were removed, and DoubletFinder was used. Composition of matched pairs was tested with both scCODA and ALDEx2. Its 7,791 epithelial cells form five subtypes, among them a columnar EP0\_MUC5B and an EMT-like EP2\_POSTN. \acc{HRA001742} is in GSA-Human and not in the atlas; the paper is useful as a paired design and as an example of composition testing with two methods.
+
+\textbf{Lei et al.\ 2026} sequenced sorted CD45$^+$CD3$^+$ T cells from four tumour-core and five tumour-edge samples of three patients (10x 5$'$ with TCR) and four normal samples (10x 3$'$ v3) \cf{lei2026}. Three of the normals are the normal samples of \acc{PRJCA008573}, which confirms that they are ectocervix of patients with endometrial cancer. Core and edge were compared with patient-level pseudobulk models (limma and voom, paired by patient), next to exploratory Wilcoxon tests on cells. It is the only paper in this set that tests single-cell data at the patient level. The data are T cells only, so they cannot enter a whole-tissue atlas.
+
+\textbf{Lin et al.\ 2024} re-analysed the four samples of \acc{GSE171894} with TCGA bulk data \cf{lin2024}. Of 13,770 cells, 5,434 are epithelial; inferCNV with NK/T cells as reference marks clusters with high CNV as tumour, without a threshold. Five tumour sub-clusters follow, and a nine-gene TCGA score built from cluster C3 separates survival. The paper does not mention treatment, while the GEO record describes the donors as patients who underwent concurrent chemoradiotherapy. The atlas excludes \acc{GSE171894} because the deposit holds only normalised values.
+
+\textbf{Kim et al.\ 2022} sequenced bulk RNA from FFPE tumour tissue of nine patients treated with chemoradiotherapy, four with recurrence within 36 months and five without recurrence for more than 60 months \cf{kim2022}. The 185 genes that separate the groups define a score; a high score predicted worse survival in TCGA-CESC (adjusted HR 2.02, 95\% CI 1.25--3.26), only among patients treated with curative radiotherapy. Poor responders had higher EMT, TGF-$\beta$ and cancer-associated-fibroblast signatures. The paper has no single-cell data; its signature could at most be scored in the treated atlas samples.
+
+\textbf{Chen et al.\ 2025} is a study of \emph{esophageal} squamous cell carcinoma, not of cervical cancer \cf{chenw2025}. It re-analyses the scRNA-seq of seven treatment-naive esophageal tumours with adjacent tissue (\acc{GSE145370}) and measures TIM3$^+$CD8$^+$ T cells in the blood of 20 patients on anti-PD-1 therapy. The word ``cervical'' does not occur in the text. The paper has no bearing on the atlas, and the user may have meant another paper.
+
+\section{Limitations of this review}
+The review covers only the kept set of papers, so method choices of other cervical single-cell studies are not compared. Supplements were not read, except the Guo et al.\ Methods (read earlier, not stored, not re-checked here) and the Supporting Information of the Li and Hua letter. The Sandoval et al.\ paper was read from the PMC author manuscript; its PDF and extended Methods are needed to state its quality control and malignant-cell method. Qiu et al.\ (Adv Sci 2023), which Qu et al.\ cite for the \acc{GSE197461} samples, was not read. Statements about deposits and checksums come from the project's metadata files, not from the papers.
+
+% Bibliography generated with unsrtnat from metadata/references.bib (2026-12-09) and pasted here,
+% so that this .tex builds complete on its own.
+% After a citation change: build against the .bib (\bibliographystyle{unsrtnat}\bibliography{<path>/references}) and paste the new .bbl.
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Li et~al.(2022{\natexlab{a}})Li, Liu, Yang, and Hua]{li2022metastasis}
+Chunbo Li, Danyang Liu, Shimin Yang, and Keqin Hua.
+\newblock Integrated single-cell transcriptome analysis of the tumor ecosystems
+  underlying cervical cancer metastasis.
+\newblock \emph{Frontiers in Immunology}, 13:\penalty0 966291,
+  2022{\natexlab{a}}.
+\newblock \doi{10.3389/fimmu.2022.966291}.
+
+\bibitem[Liu et~al.(2023)Liu, Zhang, Yan, Ni, Gong, Wang, Zhang, Wan, Yang, Ge,
+  Li, Zou, Huang, Li, Sun, Liu, Yue, and Yu]{liu2023}
+Chao Liu, Min Zhang, Xinlong Yan, Yanli Ni, Yandong Gong, Cong Wang, Xiaoling
+  Zhang, Lingfei Wan, Hui Yang, Chen Ge, Yunqiao Li, Wenxue Zou, Rui Huang,
+  Xiaohui Li, Bing Sun, Bing Liu, Jinbo Yue, and Jinming Yu.
+\newblock Single-cell dissection of cellular and molecular features underlying
+  human cervical squamous cell carcinoma initiation and progression.
+\newblock \emph{Science Advances}, 9:\penalty0 eadd8977, 2023.
+\newblock \doi{10.1126/sciadv.add8977}.
+
+\bibitem[Qu et~al.(2023)Qu, Wang, Jiang, Ren, Guo, Hua, and Qiu]{qu2023}
+Xinyu Qu, Yumeng Wang, Qian Jiang, Tingting Ren, Chenyan Guo, Keqin Hua, and
+  Junjun Qiu.
+\newblock Interactions of indoleamine 2,3-dioxygenase-expressing {LAMP3+}
+  dendritic cells with {CD4+} regulatory {T} cells and {CD8+} exhausted {T}
+  cells: synergistically remodeling of the immunosuppressive microenvironment
+  in cervical cancer and therapeutic implications.
+\newblock \emph{Cancer Communications}, 43:\penalty0 1207--1228, 2023.
+\newblock \doi{10.1002/cac2.12486}.
+
+\bibitem[Dai et~al.(2024)Dai, Pei, Zhu, Wang, Pei, Huang, Zhu, Deng, Ye, Xu,
+  Chen, Huang, and Xiao]{dai2024}
+Dongfang Dai, Yifei Pei, Biqing Zhu, Deqiang Wang, Siyu Pei, Huan Huang,
+  Qingchen Zhu, Xiuyu Deng, Jialin Ye, Jing Xu, Xiaoxiang Chen, Mingzhu Huang,
+  and Yichuan Xiao.
+\newblock Chemoradiotherapy-induced {ACKR2+} tumor cells drive {CD8+} {T} cell
+  senescence and cervical cancer recurrence.
+\newblock \emph{Cell Reports Medicine}, 5:\penalty0 101550, 2024.
+\newblock \doi{10.1016/j.xcrm.2024.101550}.
+
+\bibitem[Sandoval et~al.(2026)Sandoval, Li, Muhammad, et~al.]{sandoval2026}
+Tito~A. Sandoval, Yize Li, Naoshad Muhammad, et~al.
+\newblock Chemoradiation reprograms tumor cells and the immune microenvironment
+  in cervical cancer.
+\newblock \emph{Cancer Research}, 86\penalty0 (7):\penalty0 1639--1656, 2026.
+\newblock \doi{10.1158/0008-5472.CAN-25-3776}.
+
+\bibitem[Li et~al.(2022{\natexlab{b}})Li, Wu, Guo, Liu, Yang, Li, and
+  Hua]{li2022commbiol}
+Chunbo Li, Hao Wu, Luopei Guo, Danyang Liu, Shimin Yang, Shengli Li, and Keqin
+  Hua.
+\newblock Single-cell transcriptomics reveals cellular heterogeneity and
+  molecular stratification of cervical cancer.
+\newblock \emph{Communications Biology}, 5:\penalty0 1208, 2022{\natexlab{b}}.
+\newblock \doi{10.1038/s42003-022-04142-w}.
+
+\bibitem[Chen et~al.(2025{\natexlab{a}})Chen, Gong, Li, Wu, and Tao]{chenw2025}
+Wei Chen, Lian Gong, Yahu Li, Mengyao Wu, and Min Tao.
+\newblock Correlation of immune cell subsets in the tumor microenvironment and
+  peripheral blood with immunotherapy response in esophageal squamous cell
+  carcinoma.
+\newblock \emph{Frontiers in Immunology}, 16:\penalty0 1633748,
+  2025{\natexlab{a}}.
+\newblock \doi{10.3389/fimmu.2025.1633748}.
+
+\bibitem[Li and Hua(2022)]{li2022premalignant}
+Chunbo Li and Keqin Hua.
+\newblock Dissecting the single-cell transcriptome network of immune
+  environment underlying cervical premalignant lesion, cervical cancer and
+  metastatic lymph nodes.
+\newblock \emph{Frontiers in Immunology}, 13:\penalty0 897366, 2022.
+\newblock \doi{10.3389/fimmu.2022.897366}.
+
+\bibitem[Li et~al.(2023)Li, Liu, Zhao, Ding, and Hua]{li2023jmv}
+Chunbo Li, Danyang Liu, Yu~Zhao, Yan Ding, and Keqin Hua.
+\newblock Diverse intratumoral heterogeneity and immune microenvironment of two
+  {HPV}-related cervical cancer types revealed by single-cell {RNA} sequencing.
+\newblock \emph{Journal of Medical Virology}, 95:\penalty0 e28857, 2023.
+\newblock \doi{10.1002/jmv.28857}.
+
+\bibitem[Chen et~al.(2025{\natexlab{b}})Chen, Deng, Zhu, and Li]{chen2025}
+Qian Chen, Dongfeng Deng, Hong Zhu, and Shan Li.
+\newblock Single-cell transcriptomics unveils multifaceted immune heterogeneity
+  in early-onset versus late-onset cervical cancer.
+\newblock \emph{World Journal of Surgical Oncology}, 23:\penalty0 12,
+  2025{\natexlab{b}}.
+\newblock \doi{10.1186/s12957-025-03654-z}.
+
+\bibitem[Li et~al.(2021)Li, Guo, Li, and Hua]{li2021}
+Chunbo Li, Luopei Guo, Shengli Li, and Keqin Hua.
+\newblock Single-cell transcriptomics reveals the landscape of intra-tumoral
+  heterogeneity and transcriptional activities of {ECs} in {CC}.
+\newblock \emph{Molecular Therapy: Nucleic Acids}, 24:\penalty0 682--694, 2021.
+\newblock \doi{10.1016/j.omtn.2021.03.017}.
+
+\bibitem[Guo et~al.(2023)Guo, Qu, Tang, Song, Wang, Hua, and Qiu]{guo2023}
+Chenyan Guo, Xinyu Qu, Xiaoyan Tang, Yu~Song, Jue Wang, Keqin Hua, and Junjun
+  Qiu.
+\newblock Spatiotemporally deciphering the mysterious mechanism of persistent
+  {HPV}-induced malignant transition and immune remodelling from {HPV}-infected
+  normal cervix, precancer to cervical cancer: Integrating single-cell
+  {RNA}-sequencing and spatial transcriptome.
+\newblock \emph{Clinical and Translational Medicine}, 13:\penalty0 e1219, 2023.
+\newblock \doi{10.1002/ctm2.1219}.
+
+\bibitem[Li and Hua(2023)]{li2023letter}
+Chunbo Li and Keqin Hua.
+\newblock Single-cell transcriptomics provides insights into the origin and
+  immune microenvironment of cervical precancerous lesions.
+\newblock \emph{Cancer Communications}, 43\penalty0 (9):\penalty0 1055--1058,
+  2023.
+\newblock \doi{10.1002/cac2.12451}.
+
+\bibitem[Cao et~al.(2023)Cao, Yue, Ruan, Han, Zhi, Lu, Liu, Xu, Wang, Gu, Wen,
+  Gao, Zhang, Kang, Wang, and Li]{cao2023}
+Guangxu Cao, Jiali Yue, Yetian Ruan, Ya~Han, Yong Zhi, Jianqiao Lu, Min Liu,
+  Xinxin Xu, Jin Wang, Quan Gu, Xuejun Wen, Jinli Gao, Qingfeng Zhang, Jiuhong
+  Kang, Chenfei Wang, and Fang Li.
+\newblock Single-cell dissection of cervical cancer reveals key subsets of the
+  tumor immune microenvironment.
+\newblock \emph{The EMBO Journal}, 42:\penalty0 e110757, 2023.
+\newblock \doi{10.15252/embj.2022110757}.
+
+\bibitem[Lei et~al.(2026)Lei, Wang, Zhang, Zhang, Wei, Li, Huang, Liu, Xia,
+  Wang, Liu, and Hu]{lei2026}
+Tianyu Lei, Fuhao Wang, Shuomin Zhang, Liang Zhang, Hongfu Wei, Yixuan Li,
+  Qingyu Huang, Xiang Liu, Liangbin Xia, Cong Wang, Chao Liu, and Qinyong Hu.
+\newblock Tumor core-edge divergence in {T}-cell exhaustion and clonal
+  expansion in {HPV}-related cervical squamous cell carcinoma unveiled by
+  simultaneous single-cell {RNA} and {TCR} sequencing.
+\newblock \emph{Journal of Medical Virology}, 98:\penalty0 e70912, 2026.
+\newblock \doi{10.1002/jmv.70912}.
+
+\bibitem[Lin et~al.(2024)Lin, Li, Shi, Cao, Zhu, Dang, Sheng, Fan, Yang, and
+  Wu]{lin2024}
+Zhiheng Lin, Xinhan Li, Hengmei Shi, Renshuang Cao, Lijun Zhu, Chunxiao Dang,
+  Yawen Sheng, Weisen Fan, Zhenghui Yang, and Siyu Wu.
+\newblock Decoding the tumor microenvironment and molecular mechanism:
+  unraveling cervical cancer subpopulations and prognostic signatures through
+  {scRNA-Seq} and bulk {RNA-seq} analyses.
+\newblock \emph{Frontiers in Immunology}, 15:\penalty0 1351287, 2024.
+\newblock \doi{10.3389/fimmu.2024.1351287}.
+
+\bibitem[Kim et~al.(2022)Kim, Chang, Byun, and Kim]{kim2022}
+Kyung~Hwan Kim, Jee~Suk Chang, Hwa~Kyung Byun, and Yong~Bae Kim.
+\newblock A novel gene signature associated with poor response to
+  chemoradiotherapy in patients with locally advanced cervical cancer.
+\newblock \emph{Journal of Gynecologic Oncology}, 33\penalty0 (1):\penalty0 e7,
+  2022.
+\newblock \doi{10.3802/jgo.2022.33.e7}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,597 @@
+% Cervical cancer single-cell atlas and the lab sample WNX_004_CTL_2: one report for rerun 2 (cluster jobs of 2026-12-10).
+% Every number comes from a table or log of that run on the cluster (results/tables/ and logs/rerun_20261209/ under
+% /l/users/sevinch.zoda/schub/projects/cervical-atlas) or from a literature card (docs/literature/cards/); the source is named in a
+% "% src:" comment. docs/report/tables/ holds three tables computed for this report from the obs of data/processed/atlas_final.h5ad
+% (read-only). Figures: docs/report/figures/ (copied from results/figures/; lab-sample figures are aggregates only).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\usepackage[parfill]{parskip}
+\setlength{\parskip}{0.6\baselineskip}
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries}
+\titlespacing*{\section}{0pt}{1.4\baselineskip}{0.5\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.0\baselineskip}{0.3\baselineskip}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.4em}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage[labelfont=bf,font=small,skip=6pt]{caption}
+\usepackage{float}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother   % float-only pages start at the top
+\usepackage[nohyphen]{underscore}   % sample names such as G297041_CE326_preRT may break after an underscore
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1F4E9A}
+\usepackage[colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\title{\vspace{-1.5em}A single-cell RNA atlas of cervical cancer from eight\\ public datasets, with the lab sample WNX\_004\_CTL\_2}
+\author{Sevinch Rakhmon-Zoda}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This report describes a single-cell RNA atlas of the cervix built from eight public datasets and one sample of the lab. % src: qc_summary.tsv
+After quality control the atlas holds 461,720 cells from 70 samples, integrated with Harmony and divided into eight lineages. % src: atlas02_qc_figures_362572.out; tables/lineage_counts_by_dataset.tsv
+A copy-number rule calibrated on normal epithelium calls 108,388 of 153,773 epithelial cells malignant-like. % src: annotation_validation.tsv
+In untreated tumors 89.3\% of epithelial cells are malignant-like, at a median copy-number burden of 2.67 times the threshold, while normal epithelium is 0.7--5.6\% malignant-like. % src: epithelial_class_by_condition.tsv; tables/malignant_like_burden_over_threshold.tsv
+HSIL epithelium is 36.8\% malignant-like, but at a median 1.34 times the threshold, so these calls are read as low-amplitude copy-number change and not as tumor-like. % src: epithelial_class_by_condition.tsv; tables/malignant_like_burden_over_threshold.tsv
+A published arm-level pattern of cervical cancer confirms 77--100\% of the tumor calls in five of the eight public datasets and fewer in the adenocarcinoma-rich ones. % src: cna_signature_validation_by_dataset.tsv
+Epithelial cells of all conditions form 17 sub-clusters at resolution 0.2, and 16 of them hold cells of at least five patients. % src: epithelial_subclusters_summary.tsv
+Tumors hold more epithelial cells and fewer endothelial, fibroblast and smooth-muscle cells than adjacent tissue. % src: sccoda_lineage_tumor_vs_adjacent.tsv
+The single lymph-node metastasis differs from its own primary tumor in 328 genes, and three of the five top genes are the immunoglobulin genes that the source paper also reports. % src: L1_vs_T4_DE_exploratory.tsv; card 01
+The node and its primary share 15 arm-level copy-number events and each has 9 or 10 private ones against a noise floor of 2, which fits divergence from a common ancestor, although the pre-registered rule leaves the reading undetermined. % src: node_primary_subclones_summary.tsv
+The lab sample is 88.1\% myeloid, and its 199 epithelial cells resemble tumor epithelium in their atlas neighbors and their copy number. % src: patient_WNX004_lineage_counts.tsv
+The main limitations are a threshold learned in three datasets, a single metastatic patient, and low-amplitude calls in precancer.
+
+\section{Data}
+The atlas combines eight public single-cell RNA datasets and one lab sample (\cref{tab:data}).
+The 69 public samples cover healthy and HPV-infected cervix, tissue adjacent to tumors, CIN (cervical intraepithelial neoplasia), HSIL (high-grade squamous intraepithelial lesion), 39 untreated tumors, one lymph-node metastasis and 12 tumors sampled during radiotherapy or chemoradiotherapy. % src: qc_summary.tsv
+Treated tumors are integrated but kept out of every test. % src: PLAN.md
+The 13 PRJCA008573 samples were sorted by flow cytometry into cell compartments before sequencing, so their lineage proportions are not natural, and they are left out of every composition analysis. % src: card 03; atlas07_metastasis_precancer_362770.out
+Their three normal samples are ectocervix from patients with endometrial cancer, not from healthy donors. % src: card 03
+GSE171894 is not used because its deposit holds only normalized values. % src: metadata/samples.tsv
+The lab sample went through every step as its own dataset and is described in \cref{sec:lab}.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Datasets after quality control. N, healthy normal; HPV-N, HPV-infected normal; Adj, adjacent to tumor; T, untreated tumor; Tx, treated tumor; LN, lymph-node metastasis.}
+\label{tab:data}
+\begin{tabular}{@{}llrlrrr@{}}
+\toprule
+Dataset & Paper & Samples & Conditions & Before QC & After QC & Epithelial \\
+\midrule
+E-MTAB-12305 & Li \& Hua 2022 & 10 & 3 Adj, 2 HSIL, 4 T, 1 LN & 117,281 & 100,881 & 38,243 \\
+GSE168652 & Li 2021 & 2 & 1 Adj, 1 T & 25,642 & 20,690 & 10,831 \\
+GSE197461 & Qu 2023 & 8 & 8 T & 35,392 & 29,444 & 5,518 \\
+GSE208653 & Guo 2023 & 9 & 2 N, 2 HPV-N, 2 HSIL, 3 T & 83,959 & 76,799 & 20,417 \\
+GSE236738 & Dai 2024 & 6 & 3 T, 3 Tx & 48,072 & 40,363 & 6,829 \\
+GSE297041 & Sandoval 2026 & 18 & 9 T, 9 Tx & 81,420 & 69,315 & 25,347 \\
+PRJCA008573 & Liu 2023 & 13 & 3 N, 2 CIN, 8 T & 90,984 & 89,522 & 31,896 \\
+S-BSST1035 & Li 2023 & 3 & 3 T & 29,735 & 28,012 & 14,493 \\
+LAB\_WNX004 & lab sample & 1 & unknown & 7,510 & 6,694 & 199 \\
+\midrule
+Total & & 70 & & 519,995 & 461,720 & 153,773 \\
+\bottomrule
+\end{tabular}
+% src: qc_summary.tsv (samples, conditions, cells); atlas02_qc_figures_362572.out (totals); tables/lineage_counts_by_dataset.tsv (epithelial); papers: cards 01, 16, 20, 08, 04, 21, 15, 03, 05
+\end{table}
+
+\section{Quality control}
+Cells were kept with at least 200 detected genes, at least 200 UMIs (unique molecular identifiers, one per captured RNA molecule) and at most 20\% mitochondrial reads. % src: config/params.yaml
+There is no upper bound on genes or UMIs, so that deep tumor cells stay in. % src: config/params.yaml
+Doublets (two cells in one droplet) were removed with Scrublet at one fixed score threshold of 0.28 for all samples, because Scrublet's automatic threshold failed in several samples. % src: config/params.yaml; PLAN.md (decision S-b)
+These rules kept 461,720 of 519,995 cells (88.8\%), and Scrublet removed 6,864 cells. % src: atlas02_qc_figures_362572.out; qc_summary.tsv (sum of doublets)
+The merged matrix has 15,705 genes, the genes present in every sample. % src: atlas03_integrate_362573.out
+Depth varies widely between samples: the median UMIs per cell range from 2,160 (G208653\_SCC\_4) to 17,765 (PRJCA008573\_CESC5). % src: qc_summary.tsv
+
+\section{Integration and lineages}
+Expression was integrated with Harmony on 2,000 highly variable genes and 30 principal components, with the dataset as the batch. % src: config/params.yaml; atlas03_integrate_362573.out
+The batch is the dataset and not the sample, because each sample is one patient and a sample-level correction would remove patient biology. % src: config/params.yaml
+Harmony converged after 10 of at most 20 iterations. % src: atlas03_integrate_362573.out
+Before Harmony, cells group by dataset; after it, the datasets overlap within each lineage (\cref{fig:harmony}).
+No integration score was computed in this run.
+A 15-nearest-neighbor graph and Louvain clustering at resolution 0.8 gave 42 clusters. % src: config/params.yaml; atlas03_integrate_362573.out
+This resolution is on the scale of scanpy's igraph Louvain, not of Seurat's FindClusters, so it does not give the same partition depth as 0.8 in Li 2023 (J Med Virol).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{umap_before_pca.png}\\[2pt]
+\includegraphics[width=0.92\linewidth]{umap_after_harmony.png}
+\caption{Harmony removes most of the grouping by dataset. Top: PCA without correction. Bottom: after Harmony. Left panels are colored by dataset, right panels by condition.}
+\label{fig:harmony}
+\end{figure}
+
+Each cell received a score for eight panels of 48 marker genes, and each Louvain cluster took the majority label of its cells. % src: PLAN.md (config/marker_genes.yaml)
+All 42 clusters received a lineage: 20 epithelial, 5 T/NK, 5 myeloid, 4 fibroblast, 3 smooth muscle or pericyte, 2 B/plasma, 2 endothelial and 1 mast (\cref{fig:lineage}). % src: atlas04_merge_362583.out
+The atlas has 153,773 epithelial cells (33.3\%), 114,694 T/NK (24.8\%), 67,783 myeloid (14.7\%), 42,618 fibroblasts, 32,123 smooth-muscle cells or pericytes, 25,450 endothelial, 20,481 B/plasma and 4,798 mast cells. % src: tables/lineage_counts_by_dataset.tsv
+
+The only deposited author annotation is the cluster number of each GSE297041 cell, in 25 unnamed clusters. % src: author_cluster_purity.tsv; subagents/dataset_paper_methods.md Q5
+Of these clusters, 22 fall into one atlas lineage with at least 90\% of their cells. % src: author_cluster_purity.tsv
+Cluster 16 is 87.9\% B/plasma, cluster 22 is 71.3\% B/plasma with 191 myeloid cells, and cluster 23 is 56.4\% T/NK with B/plasma, myeloid and epithelial cells. % src: author_cluster_purity.tsv, author_cluster_vs_lineage.tsv
+Weighted by cells, the purity is 0.981 over 69,315 cells. % src: atlas04_merge_362583.out
+Because the author clusters carry no names, this shows that the atlas lineages do not split the authors' clusters, not that cell-type names agree.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{umap_lineage_malignant.png}
+\caption{The atlas divides into eight lineages, and malignant-like cells fill most of the epithelial region. Left: lineage per cell. Right: copy-number class of epithelial cells (\cref{sec:cnv}); non-epithelial cells in light orange.}
+\label{fig:lineage}
+\end{figure}
+
+\section{Malignant-cell call}\label{sec:cnv}
+Tumor cells are called from copy-number variation (CNV) inferred from expression. % src: src/cervatlas/malignant.py
+Within each dataset, the expression of each epithelial cell is compared with the mean of up to 8,000 non-epithelial reference cells of the same dataset, and genes ordered along the genome are averaged over windows of 250 genes. % src: src/cervatlas/malignant.py
+The burden of a cell is the mean absolute value of this signal, smoothed over its 15 nearest neighbors in the signal space. % src: src/cervatlas/malignant.py
+A cell is malignant-like when its burden exceeds a threshold T and its signal correlates with the profile of its own sample. % src: scripts/04_annotate_malignant.py
+T is the 95th percentile of the burden of 21,530 normal epithelial cells (healthy, HPV-infected and adjacent), computed separately in each of five UMI quintiles because shallow cells have a noisier burden (decision D-a). % src: annotation_validation.tsv; cnv_threshold_by_depth.tsv; PLAN.md
+The five values run from 0.0106 in the shallowest to 0.0080 in the deepest quintile, and the pooled T of 0.00956 is given for reference only. % src: cnv_threshold_by_depth.tsv; annotation_validation.tsv
+The correlation is the Pearson correlation of a cell's signal with the mean signal of the other above-T cells of the same sample, and it must exceed 0.5. % src: src/cervatlas/malignant.py; config/params.yaml
+This is the CNV correlation rule of Qu 2023, which the paper does not define further; the leave-one-out mean profile is the atlas's reading of it. % src: card 08; subagents/dataset_paper_methods.md Q1
+Cells above T that fail the correlation are called CNV-high uncorrelated, and cells below T are called CNV-low.
+
+The depth-matched threshold behaves as intended in the three datasets with normal epithelium. % src: cnv_normal_share_above_threshold.tsv
+Within each dataset and UMI quintile, 1.0--7.3\% of normal epithelial cells lie above T, around the 5\% that a 95th percentile implies. % src: cnv_normal_share_above_threshold.tsv
+Only E-MTAB-12305, GSE208653 and PRJCA008573 contain normal epithelium, so T is learned there and applied unchanged to the other five datasets. % src: cnv_normal_share_above_threshold.tsv
+
+Of 153,773 epithelial cells, 108,388 are malignant-like, 38,521 CNV-low and 6,864 CNV-high uncorrelated. % src: annotation_validation.tsv
+\Cref{tab:cnv} gives each malignant-like share next to the burden of the called cells relative to their own threshold, as decided on 10 December 2026 (decision A). % src: PLAN.md
+In untreated tumors 89.3\% of epithelial cells are malignant-like, at a median 2.67\,× T, and 83.4\% of these calls are at least twice T. % src: epithelial_class_by_condition.tsv; tables/malignant_like_burden_over_threshold.tsv
+By dataset, the median for untreated tumors lies between 2.36\,× (PRJCA008573) and 3.29\,× (GSE208653), with 66--99\% of calls at least 2\,× T. % src: tables/malignant_like_burden_over_threshold.tsv
+Tumor and node cells carry chromosome-scale blocks of gain and loss, while adjacent normal cells do not (\cref{fig:cnv}).
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Tumor calls sit at 2--4\,× T, while calls in HSIL, CIN and healthy or HPV-infected normal tissue sit near T. Malignant-like calls by condition, with the burden of the called cells relative to their depth-matched threshold T.}
+\label{tab:cnv}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condition & Samples & Epithelial cells & Malignant-like & Burden / T (median) & ≥ 2\,× T \\
+\midrule
+Normal, healthy & 5 & 14,186 & 288 (2.0\%) & 1.11 & 1.7\% \\
+Normal, HPV-infected & 2 & 3,743 & 211 (5.6\%) & 1.14 & 6.2\% \\
+Normal, adjacent & 4 & 3,601 & 26 (0.7\%) & 2.25 & 88.5\% \\
+CIN & 2 & 2,591 & 70 (2.7\%) & 1.11 & 0.0\% \\
+HSIL, E-MTAB-12305 & 2 & 7,364 & 1,797 (24.4\%) & 1.55 & 19.0\% \\
+HSIL, GSE208653 & 2 & 4,369 & 2,521 (57.7\%) & 1.25 & 2.4\% \\
+Tumor, untreated & 39 & 106,453 & 95,094 (89.3\%) & 2.67 & 83.4\% \\
+Lymph-node metastasis & 1 & 1,986 & 1,736 (87.4\%) & 3.66 & 74.4\% \\
+Tumor, treated & 12 & 9,281 & 6,469 (69.7\%) & 2.74 & 74.9\% \\
+\bottomrule
+\end{tabular}
+% src: epithelial_class_by_condition.tsv, epithelial_class_by_sample.tsv (HSIL split), qc_summary.tsv (samples), tables/malignant_like_burden_over_threshold.tsv (burden / T)
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{cnv_burden_validation.png}\\[4pt]
+\includegraphics[width=\linewidth]{cnv_heatmap_by_sample.png}
+\caption{Tumor and node epithelium carry a high, structured copy-number signal; normal and most HSIL epithelium do not. Top left: smoothed burden of epithelial cells by condition; the dashed line is the pooled T (the calls use the depth-matched T). Top right: CNV correlation of cells above the pooled T; most tumor cells pass 0.5 and most normal cells fail it. Bottom: inferred CNV signal of up to 400 epithelial cells (upper part of each panel) and reference cells (lower part) in six samples; red is gain-like, blue loss-like, and the bar on the left gives the class of each cell.}
+\label{fig:cnv}
+\end{figure}
+
+Calls in HSIL, CIN and normal tissue that lie below 2\,× T are described as low-amplitude CNV and not as tumor-like (decision A). % src: PLAN.md
+This covers 90.7\% of the HSIL calls and all CIN calls. % src: tables/malignant_like_burden_over_threshold.tsv (HSIL 1 - 0.0933; CIN 0.0)
+The 26 calls in adjacent tissue (9 in FUD\_N1, 17 in FUD\_N2) lie above 2\,× T, and the data do not show whether they are tumor cells in the adjacent samples or misclassified cells. % src: tables/malignant_like_burden_over_threshold_by_sample.tsv
+Six of the 39 untreated tumors have fewer than 45\% malignant-like epithelial cells: FUD\_T2 (26\%), G197461\_ADC\_2 (22\%), G197461\_SCC\_3 (42\%), G208653\_ADC\_6 (25\%), G297041\_CE322\_preRT (3\%) and G297041\_CE327\_preRT (20\%). % src: sample_purity_and_reference.tsv
+In four tumors the epithelium outnumbers the reference cells by more than five to one (FUD\_T3, G168652\_T, G297041\_CE326\_preRT, PRJCA008573\_CESC5), so their reference profile rests on few cells. % src: sample_purity_and_reference.tsv
+
+The calls were checked with the arm-level signature of Li 2022 (Commun Biol), gains of 3q and 18 and losses of 3p, 5 and 13. % src: card 09
+The signature was scored on up to 500 epithelial cells per sample and called against the 95th percentile of normal epithelium. % src: scripts/05_tumor_call_checks.py; atlas05_tumor_call_checks_362584.out
+In the three datasets with normal epithelium it separates malignant-like from normal cells with an AUC of 0.913--0.988, and it calls 2.6--7.4\% of normal cells. % src: cna_signature_validation_by_dataset.tsv
+\Cref{tab:sig} shows the share of malignant-like cells of untreated tumors that the signature also calls. % src: cna_signature_validation_by_dataset.tsv
+The share is high in squamous-rich datasets and low in GSE197461 and S-BSST1035, which hold most of the adenocarcinomas; \cref{sec:papers} compares this with the papers. % src: cna_signature_validation_by_dataset.tsv
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The arm-level signature confirms most tumor calls in squamous-rich datasets and few in adenocarcinoma-rich ones. Share of malignant-like cells of untreated tumors that the signature calls.}
+\label{tab:sig}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Dataset & Cells scored & Called by signature & AUC vs normal & Note \\
+\midrule
+GSE168652 & 499 & 100\% & -- & one squamous tumor \\
+E-MTAB-12305 & 1,598 & 96.7\% & 0.988 & same patients as the source \\
+GSE236738 & 1,007 & 90.7\% & -- & squamous tumors \\
+GSE208653 & 1,046 & 78.1\% & 0.960 & \\
+PRJCA008573 & 3,728 & 76.6\% & 0.913 & \\
+GSE297041 & 2,900 & 57.4\% & -- & \\
+GSE197461 & 2,299 & 34.7\% & -- & 5 of 8 tumors adenocarcinoma \\
+S-BSST1035 & 1,323 & 26.2\% & -- & 3 adenocarcinomas \\
+\bottomrule
+\end{tabular}
+% src: cna_signature_validation_by_dataset.tsv; histology: sample names in qc_summary.tsv, cards 05, 08, 20, 21
+\end{table}
+
+\section{Epithelial sub-clusters}\label{sec:sub}
+All 153,773 epithelial cells of all conditions (68 samples) were pooled, as nine of the dataset papers pool epithelial cells across conditions. % src: atlas06_epithelial_subclusters_362585.out; subagents/dataset_paper_methods.md Q2
+The subset received new 2,000 highly variable genes, total counts and mitochondrial percentage were regressed out, and 30 principal components were integrated with Harmony by dataset. % src: config/params.yaml
+Louvain clustering ran at resolutions 0.2, 0.6 and 0.8; 0.2 is the value of Chen 2025 and 0.8 that of Li 2023 (J Med Virol). % src: config/params.yaml
+Resolution 0.2 is the main one, chosen on 10 December 2026 after the cluster counts and patient shares were seen. % src: PLAN.md
+Marker genes come from a Wilcoxon test of each cluster against all other epithelial cells, on 144,293 cells (treated tumors and the lab sample left out). % src: atlas06_epithelial_subclusters_362585.out
+
+Resolution 0.2 gives 17 clusters of 517 to 28,388 cells (\cref{tab:sub}). % src: epithelial_subclusters_by_resolution.tsv
+Sixteen clusters hold cells of at least five patients. % src: epithelial_subclusters_summary.tsv
+Three clusters take more than 80\% of their cells from one patient, cluster 10 (FUD\_P1), cluster 12 (PRJCA008573\_CESC3) and cluster 16 (PRJCA008573\_CESC7), and all three are tumor clusters with 94.6--99.8\% malignant-like cells. % src: epithelial_subclusters_summary.tsv
+They are the isolated islands at the top of the sub-cluster map (\cref{fig:sub}).
+Two clusters are normal-like, with fewer than 20\% malignant-like cells: cluster 5 (9.0\%, 37 patients) and cluster 8 (18.6\%, 47 patients). % src: epithelial_subclusters_summary.tsv
+Cluster 3 is marked by cell-cycle genes (CENPF, TOP2A, ASPM) and holds cells of 51 patients. % src: epithelial_subcluster_markers_r0.2.tsv.gz; epithelial_subclusters_summary.tsv
+Cluster 2 is marked by TFF3 and MUC5B, which Liu 2023 lists as columnar markers, and mixes HSIL (4,934 cells), tumor (6,150) and healthy (3,616) epithelium. % src: epithelial_subclusters_summary.tsv; card 03
+Cluster 4 holds 2,668 HSIL cells, most from G208653\_HSIL\_2, so its 88.4\% malignant-like share includes the low-amplitude HSIL calls. % src: epithelial_subclusters_summary.tsv
+Clusters 7 and 11 are marked by immunoglobulin genes (IGLC2, IGLC3, IGHG3, IGLV3-19), and cluster 11 also by the chemokine CCL4. These are transcripts of plasma and immune cells, and the data cannot tell whether they come from ambient RNA or from doublets. % src: epithelial_subcluster_markers_r0.2.tsv.gz
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Most epithelial sub-clusters at resolution 0.2 are shared by many patients. Patients: number of patients with cells in the cluster. Top patient: the patient with most cells in the cluster, and its share. Malignant-like: share among all cells of the cluster. Genes: the three significant genes with the highest fold change against all other epithelial cells.}
+\label{tab:sub}
+\begin{tabular}{@{}rrrlrl@{}}
+\toprule
+Cluster & Cells & Patients & Top patient (share) & \shortstack[r]{Malignant-\\like} & Genes \\
+\midrule
+0 & 28,388 & 44 & FUD\_P3 (29.6\%) & 97.3\% & MMP1, PI3, KRT14 \\
+1 & 22,027 & 54 & FUD\_P4 (28.6\%) & 72.3\% & FABP4, CALML5, KRT16 \\
+2 & 18,966 & 40 & FUD\_H2 (19.6\%) & 21.7\% & TFF3, BPIFB1, MUC5B \\
+3 & 15,963 & 51 & PRJCA008573\_CESC2 (13.7\%) & 92.0\% & CENPF, TOP2A, ASPM \\
+4 & 9,890 & 30 & G208653\_HSIL\_2 (26.7\%) & 88.4\% & PHGR1, SPP1, CLDN3 \\
+5 & 9,552 & 37 & PRJCA008573\_CIN1 (21.8\%) & 9.0\% & KRT1, KRT13, KRT6C \\
+6 & 9,205 & 46 & FUD\_H2 (24.3\%) & 82.0\% & SPRR3, SPRR2A, C15orf48 \\
+7 & 8,594 & 36 & G297041\_CE323 (59.6\%) & 87.1\% & RARRES1, IGLC3, IGLC2 \\
+8 & 6,530 & 47 & PRJCA008573\_NC1 (19.3\%) & 18.6\% & CXCL14, CCL2, DCN \\
+9 & 6,121 & 37 & FUD\_AD3 (73.1\%) & 75.7\% & CHI3L1, KRT81, CD24 \\
+10 & 5,630 & 7 & FUD\_P1 (99.6\%) & 99.8\% & HLA-DQA1, HLA-DRB5, HLA-DPB1 \\
+11 & 3,428 & 50 & G236738\_P2 (22.7\%) & 47.3\% & CCL4, IGLV3-19, IGHG3 \\
+12 & 3,289 & 5 & PRJCA008573\_CESC3 (97.6\%) & 94.6\% & AKR1C1, CES1, AKR1C3 \\
+13 & 2,886 & 28 & PRJCA008573\_CESC5 (51.1\%) & 95.8\% & ERBB2, MIEN1, SCGB1A1 \\
+14 & 1,522 & 29 & G236738\_P1 (35.7\%) & 53.1\% & CAPS, C9orf24, TPPP3 \\
+15 & 1,265 & 16 & FUD\_AD1 (57.0\%) & 87.7\% & WDR11, FGFR2, CRISP3 \\
+16 & 517 & 3 & PRJCA008573\_CESC7 (99.6\%) & 99.6\% & SPINT2, SPINK5, PSMD8 \\
+\bottomrule
+\end{tabular}
+% src: epithelial_subclusters_summary.tsv; genes: epithelial_subcluster_markers_r0.2.tsv.gz (significant, top 3 by log2fc_seurat)
+\end{table}
+
+Higher resolutions split the same structure further and add clusters of single normal donors. % src: epithelial_subclusters_summary.tsv
+Resolution 0.6 gives 31 clusters, 28 of them with at least five patients and 10 dominated by one patient. % src: epithelial_subclusters_by_resolution.tsv; epithelial_subclusters_summary.tsv
+Four of these ten are normal-like: two clusters of single healthy donors (962 cells of G208653\_N\_HPV\_NEG\_2 and 157 of G208653\_N\_HPV\_NEG\_1), 121 non-malignant cells of G208653\_SCC\_5 and 11 cells of G208653\_HSIL\_2. % src: epithelial_subclusters_summary.tsv
+Resolution 0.8 gives 33 clusters, 30 with at least five patients and 9 dominated by one patient, two of them normal-like (1,084 cells mostly of G208653\_N\_HPV\_NEG\_2, and the same 11 HSIL cells). % src: epithelial_subclusters_by_resolution.tsv; epithelial_subclusters_summary.tsv
+Healthy epithelium has no copy-number reason to be patient-specific, so these single-donor normal clusters probably reflect sample-level differences that Harmony by dataset does not remove. This is an inference, not a test.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{umap_epithelial_subclusters.png}
+\caption{Epithelial cells share most sub-clusters across patients, and a few tumor clusters belong to single patients. Epithelial cells of all conditions on their own map. Top row: Louvain clusters at resolutions 0.2, 0.6 and 0.8. Middle row: copy-number class, condition and dataset. Bottom: patient.}
+\label{fig:sub}
+\end{figure}
+
+\section{Composition}
+Lineage composition follows the condition of each sample (\cref{fig:comp}). % src: lineage_composition_by_sample.tsv
+Two of the four adjacent samples (FUD\_N3, G168652\_N) contain no epithelial cell at all, and several treated tumors are rich in myeloid cells. % src: lineage_composition_by_sample.tsv
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{lineage_composition_by_sample.png}
+\caption{Adjacent samples are rich in stroma, and several treated tumors are rich in myeloid cells. Lineage composition of the 57 samples that were not sorted before sequencing (the lab sample included), grouped by condition (color band).}
+\label{fig:comp}
+\end{figure}
+
+Four patients have both an untreated tumor and an unsorted adjacent sample: FUD\_P1, FUD\_P2, FUD\_P3 and G168652\_P1. % src: atlas08_robust_stats_362771.out
+Their eight samples were compared with scCODA, a Bayesian model of cell-type proportions that estimates each lineage's change relative to a reference lineage. % src: src/cervatlas/stats.py
+The reference lineage (mast) was chosen automatically in the run with all patients and kept fixed in the runs that leave one patient out, and a change counts as credible at the model's estimated FDR of 0.05. % src: atlas07_metastasis_precancer_362770.out; scripts/08_robust_stats.py; config/params.yaml
+Four lineages change credibly (\cref{tab:sccoda}): epithelial cells are higher in tumors, and endothelial, fibroblast and smooth-muscle cells are lower. % src: sccoda_lineage_tumor_vs_adjacent.tsv
+When one patient is left out, the inclusion probability of these four stays at 0.89 or higher in every run, but without G168652\_P1 only the epithelial and smooth-muscle changes stay credible at FDR 0.05. % src: sccoda_lopo_inclusion_probability.tsv; atlas08_robust_stats_362771.out
+T/NK, B/plasma and myeloid cells show no credible change (inclusion probability 0.29--0.59 in all runs). % src: sccoda_lopo_inclusion_probability.tsv
+Because two adjacent samples have no epithelium, the epithelial effect partly reflects how stroma-rich the adjacent samples are.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Four lineages differ between tumor and adjacent tissue (scCODA, four patients, reference lineage mast). Log2 fold change of the expected sample; inclusion probability with all patients, and its lowest value when one patient is left out.}
+\label{tab:sccoda}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lineage & Log2 fold change & Inclusion probability & Lowest without one patient \\
+\midrule
+Epithelial & 4.63 & 0.98 & 0.95 \\
+Endothelial & −2.70 & 0.99 & 0.93 \\
+Fibroblast & −2.56 & 0.99 & 0.89 \\
+Smooth muscle, pericyte & −3.61 & 1.00 & 0.96 \\
+\bottomrule
+\end{tabular}
+% src: sccoda_lineage_tumor_vs_adjacent.tsv; sccoda_lopo_inclusion_probability.tsv
+\end{table}
+
+\section{Precancer}\label{sec:precancer}
+The malignant-like share and the median burden rise from normal tissue and CIN to tumors, with HSIL in between (\cref{fig:prec}). % src: epithelial_progression_by_sample.tsv
+Normal and CIN samples have 0.3--7.8\% malignant-like epithelial cells. % src: epithelial_progression_by_sample.tsv
+The four HSIL samples differ widely: FUD\_H1 is 57.2\% malignant-like at a median 2.66\,× T, FUD\_H2 21.1\% at 1.46\,×, G208653\_HSIL\_1 17.4\% at 1.66\,×, and G208653\_HSIL\_2 64.5\% at 1.24\,×. % src: epithelial_progression_by_sample.tsv; tables/malignant_like_burden_over_threshold_by_sample.tsv
+The arm-level signature calls 37.4\% and 16.6\% of the scored epithelial cells in FUD\_H1 and FUD\_H2, and 2.0\% and 0.8\% in the two GSE208653 HSIL samples. % src: cna_signature_by_sample.tsv
+G208653\_HSIL\_2 is the clearest low-amplitude case: its 2,412 malignant-like cells (of 3,741 epithelial cells) sit at a median 1.24\,× T, and only 1.0\% of them reach 2\,× T. % src: epithelial_class_by_sample.tsv; tables/malignant_like_burden_over_threshold_by_sample.tsv
+Under decision A these calls are low-amplitude CNV and not tumor-like. % src: PLAN.md
+FUD\_H1, with 77\% of its calls at or above 2\,× T, is the one HSIL sample whose calls reach tumor-like amplitude. % src: tables/malignant_like_burden_over_threshold_by_sample.tsv
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{precancer_progression_epithelium.png}
+\caption{Burden and malignant-like share rise from normal tissue to tumors, and HSIL samples vary widely. Per sample: median smoothed CNV burden of epithelial cells (left) and share of malignant-like epithelial cells (right), colored by condition.}
+\label{fig:prec}
+\end{figure}
+
+\section{Lymph-node metastasis versus its primary tumor}\label{sec:node}
+The atlas has one metastatic lymph node, FUD\_L1, and its primary tumor, FUD\_T4, from the same patient. % src: qc_summary.tsv
+That they are the P-LN and ``tumor 3'' of Li \& Hua 2022 is inferred from the donor age in the deposit, which the paper does not state. % src: subagents/dataset_paper_methods.md Q4
+Everything in this section therefore describes one patient.
+
+The node holds more immune and fewer epithelial cells than the primary. % src: L1_vs_T4_lineage_composition.tsv
+T/NK cells make up 45.7\% of the node and 24.4\% of the primary, myeloid cells 21.6\% and 11.1\%, B/plasma cells 6.6\% and 1.1\%, and epithelial cells 23.0\% and 58.9\%. % src: L1_vs_T4_lineage_composition.tsv
+Of the node's 1,986 epithelial cells, 1,736 (87.4\%) are malignant-like at a median 3.66\,× T, against 4,924 of 5,076 (97.0\%) at 3.40\,× T in the primary. % src: epithelial_class_by_sample.tsv; tables/malignant_like_burden_over_threshold_by_sample.tsv
+Both use the same epithelial sub-clusters (\cref{fig:node}): cluster 1 holds 79.5\% of node and 92.8\% of primary epithelium, and the node has more cells in clusters 11 (8.3\% against 1.9\%) and 3 (5.9\% against 1.4\%). % src: subcluster_usage_L1_node.tsv, subcluster_usage_T4_primary.tsv
+For each node tumor cell, the 30 nearest malignant-like cells of other untreated tumors come most often from FUD\_T4 (22.4\%), G297041\_CE326\_preRT (18.9\%) and G168652\_T (13.2\%), and 71.0\% of them lie in sub-cluster 1. % src: L1_neighbours_sample_id.tsv, L1_neighbours_epi_louvain_r0.2.tsv
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{metastasis_subcluster_usage.png}\\[4pt]
+\includegraphics[width=\linewidth]{metastasis_L1_neighbours.png}
+\caption{Node and primary tumor cells share one main sub-cluster, and the node's nearest tumor cells come first from its own primary. Top: share of epithelial cells per sub-cluster at resolution 0.2 in the node (blue) and the primary (orange), with 95\% intervals from resampling cells. Bottom: sample, dataset and sub-cluster of the 30 nearest malignant-like cells of other untreated tumors around each node tumor cell.}
+\label{fig:node}
+\end{figure}
+
+Malignant-like cells of the node and the primary were compared with a Wilcoxon test on cells and Benjamini--Hochberg correction. % src: src/cervatlas/stats.py
+A gene counts as significant when its false discovery rate (FDR) is below 0.01 and its absolute log2 fold change exceeds 0.5, the cut-offs of Li 2023 (J Med Virol), with the fold change computed as in Seurat v4 from mean counts per 10,000 plus one. % src: config/params.yaml; src/cervatlas/stats.py
+Of 15,705 genes, 328 are significant, 178 higher in the node and 150 higher in the primary. % src: de_depth_check_summary.tsv; atlas09_stats_checks_362772.out
+By test score, the five genes most strongly up in the node are ENO1, DSC3, IGLC2, IGKC and IGHG4. % src: L1_vs_T4_DE_exploratory.tsv
+The three immunoglobulin genes are plasma-cell transcripts, and the node holds six times the primary's share of B/plasma cells, so in epithelial cells they most likely come from ambient RNA or doublets. % src: L1_vs_T4_lineage_composition.tsv
+The node has more cell-cycle transcripts (log2 fold change MKI67 0.62, TOP2A 0.84), and the primary more stress and immediate-early transcripts (ATF3 −1.98, IER3 −1.93, HSPA6 −1.89, IER2 −1.74). % src: L1_vs_T4_DE_exploratory.tsv; L1_vs_T4_wilcoxon_top_genes_with_pvalues.tsv
+The node's cells are shallower (median 4,172 against 11,629 UMIs per cell over all lineages), so the test was repeated after thinning malignant-like cells with at least 10,729 counts, the node's median, to exactly that depth (868 node and 3,589 primary cells). % src: qc_summary.tsv; de_depth_check_summary.tsv
+In this check 324 genes are significant, and 265 genes are significant in both tests. % src: de_depth_check_summary.tsv
+IGLC2 loses significance after thinning, while IGKC and IGHG4 keep it. % src: L1_vs_T4_DE_exploratory.tsv
+
+\subsection{Clonal relationship of node and primary}\label{sec:clone}
+This analysis asks whether the node was seeded late from the primary's main clone (linear progression) or early, after which both sites evolved apart (parallel progression). % src: scripts/12_node_primary_subclones.py (header)
+The CNV caller of \cref{sec:cnv} was run on the 4,924 malignant-like cells of the primary, the 1,736 of the node and, as a baseline, the 3,601 adjacent epithelial cells of FUD\_N1 and FUD\_N2, with 8,000 non-epithelial reference cells of E-MTAB-12305. % src: node_primary_subclones_summary.tsv
+The signal of each cell was averaged over the 39 chromosome arms with at least 30 genes. % src: node_primary_subclones_summary.tsv
+A cell carries a gain on an arm when its arm mean lies above the 95th percentile of the baseline and above zero, and a loss when it lies below the 5th percentile and below zero. % src: subclone_results.md; scripts/12_node_primary_subclones.py
+An event is present at a site when at least 30\% of its cells carry the call and that share is at least three times the baseline share. % src: subclone_results.md
+The noise floor is the 95th percentile of the number of events private to one half when the primary is split into random halves 100 times. % src: subclone_results.md; node_primary_subclones_noise.tsv
+Subclones come from Ward clustering of 1,736 cells per site on their arm profiles, with the number of subclones (2 to 6) chosen by silhouette. % src: node_primary_subclones_summary.tsv; node_primary_subclones_silhouette.tsv
+All thresholds and the reading rule were fixed in the script before any node-versus-primary result was seen. % src: subclone_results.md
+
+The primary has 25 arm events and the node 24 (\cref{fig:clone}). % src: node_primary_subclones_summary.tsv
+Fifteen events are shared, 10 are private to the primary and 9 to the node, against a noise floor of 2 private events per half. % src: node_primary_subclones_summary.tsv
+The private events are large differences in share. % src: node_primary_subclones_events.tsv
+1p gain is present in 0.90 of node cells and 0.07 of primary cells, and chromosome 17 is gained in the node (17p 0.32, 17q 0.36 of cells) and lost in the primary (17p 0.40, 17q 0.34). % src: node_primary_subclones_events.tsv
+In the 100 half splits of the primary, each node-private event appeared as private in at most 1\% of splits and each primary-private event in at most 2\%, except 13q loss (57\%), whose primary share of 0.30 lies at the cut. % src: node_primary_subclones_events.tsv (private_in_half_splits)
+Ward clustering gives two subclones with a silhouette of 0.157. % src: node_primary_subclones_silhouette.tsv
+S2 holds 99.2\% of the primary cells and 46.8\% of the node cells, and S1 holds 53.2\% of the node cells and 0.8\% of the primary cells. % src: node_primary_subclones_subclones.tsv
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{node_primary_subclones.png}
+\caption{Node and primary share many arm events, and about half of the node cells form their own subclone. Arm means of the inferred CNV signal of 1,736 malignant-like cells per site (rows), ordered by Ward subclone (k = 2); the bars on the left give the site (green primary FUD\_T4, orange node FUD\_L1) and the subclone. Right: tree of the subclone mean profiles, with normal adjacent epithelium as outgroup.}
+\label{fig:clone}
+\end{figure}
+
+By the pre-registered rule, the reading is undetermined. % src: node_primary_subclones_summary.tsv (reading)
+The linear reading fails on all its conditions. The node lacks 10 of the 24 events of the primary's main clone, it has 9 private events against a floor of 2, and 53\% of its cells form their own branch (S1). % src: node_primary_subclones_summary.tsv; subclone_results.md
+The parallel reading fails on one condition only. It required the shared events to be mainly the truncal events of cervical cancer (3q gain; 3p, 5 and 13 loss), and only 2 of the 15 shared events are (3q gain and 5q loss). % src: node_primary_subclones_summary.tsv (shared_truncal); subclone_results.md
+This condition was mis-specified for this tumor. 3p is gained at both sites (0.32 of primary and 0.68 of node cells), 5p carries no event and 13q loss is present in the primary only, so at most three truncal events could have been shared. % src: node_primary_subclones_events.tsv; subclone_results.md
+Read descriptively, many shared events together with 9 and 10 private events at the two sites, well above the noise floor, fit a common ancestor followed by divergence, that is, branched evolution. This is an inference, not a test. % src: subclone_results.md
+It agrees with Li \& Hua 2022, who report high CNV levels in different regions in the primary and the node, without a test. % src: subagents/dataset_paper_methods.md Q4
+
+The analysis covers one patient, whose match to the paper's samples is inferred. % src: subclone_results.md
+The Ward split is weak (silhouette 0.157) and partly follows depth: the 812 node cells in the primary's subclone S2 have a median of 1,932.5 UMIs, against 22,018 for the 924 node cells in S1. % src: node_primary_subclones_profiles.tsv
+The node's malignant-like cells are shallower than the primary's (median 11,987 against 20,790.5 UMIs), and the noise floor covers sampling within the primary but not depth differences between sites, so some node-private events may be depth effects. % src: node_primary_subclones_summary.tsv; subclone_results.md
+In a post-hoc breakdown, five of the nine node-private events, among them 1p gain (0.99 of deep and 0.80 of shallow node cells) and 17q gain, reach 30\% in both node groups. % src: node_primary_subclones_profiles.tsv; subclone_results.md
+RNA-inferred CNV sees only arm-scale changes, the node epithelium carries plasma-cell RNA (immunoglobulin loci lie on 2p, 14q and 22q, and 14q loss is node-private), and a phylogeny needs DNA from both sites. % src: subclone_results.md
+
+\section{Malignant-like versus non-malignant tumor epithelium}
+Within the 39 untreated tumors, 95,094 malignant-like cells were compared with 11,359 non-malignant epithelial cells (CNV-low or CNV-high uncorrelated), as in Qu 2023, with the test and cut-offs of the node comparison. % src: atlas07_metastasis_precancer_362770.out; card 08; config/params.yaml
+Of 15,705 genes, 222 are significant, 101 higher and 121 lower in malignant-like cells (\cref{tab:de}). % src: de_depth_check_summary.tsv
+After thinning every cell with at least 2,954 counts (the non-malignant median) to that depth, 87,389 and 5,681 cells remain, 394 genes are significant, and 187 genes are significant in both tests. % src: de_depth_check_summary.tsv
+KRT17 (log2 fold change 1.00) and CDKN2A (0.76) are significantly higher in malignant-like cells. % src: epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz
+HLA-A is significant (0.70), while HLA-B, HLA-C, B2M, TAP1, CEACAM5 and CEACAM6 are higher with FDR below 0.01 but with fold changes of 0.37--0.48, below the 0.5 cut-off. % src: epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz
+Among the lower genes are the columnar and secretory genes TFF3, MUC5B and SCGB3A1. % src: epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz; card 03
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Genes with the largest fold change between malignant-like and non-malignant epithelium of untreated tumors (log2 fold change, Seurat v4 scale). All are significant in both tests unless marked.}
+\label{tab:de}
+\begin{tabular}{@{}lr@{\hspace{3em}}lr@{}}
+\toprule
+Higher in malignant-like & log2 FC & Lower in malignant-like & log2 FC \\
+\midrule
+MMP1 & 2.14 & SCGB3A1 & −3.84 \\
+LYNX1 & 2.08 & TFF3 & −3.13 \\
+PI3 & 1.85 & IGKC\textsuperscript{a} & −2.89 \\
+SERPINB13 & 1.39 & MUC5B & −2.69 \\
+LY6D & 1.34 & CXCL2 & −2.62 \\
+CLDN1 & 1.32 & HBB\textsuperscript{b} & −2.58 \\
+ATP1B3 & 1.30 & FCGBP & −2.50 \\
+TNFSF10 & 1.20 & CXCL3 & −2.34 \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize a: a non-epithelial marker gene, not significant after thinning. b: not significant after thinning.}
+\end{tabular}
+% src: epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz (significant, sorted by log2fc_seurat)
+\end{table}
+
+\section{Comparison with the dataset papers}\label{sec:papers}
+This section compares the atlas with the papers whose datasets it uses, and only with what their texts state (literature cards and the digest \texttt{dataset\_paper\_methods.md}). % src: docs/literature/cards; subagents/dataset_paper_methods.md
+\Cref{tab:papers} lists the cell numbers. % src: see table
+The papers filtered differently: Li \& Hua 2022 removed cells with more than 10\% mitochondrial reads, Guo 2023 cells outside the mean ± 2 SD of UMIs or genes, and Liu 2023 cells with more than 6,000 genes, while the atlas keeps up to 20\% mitochondrial reads and has no upper bound. % src: cards 01, 03, 04, 16
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Cells after QC in the atlas and in the dataset papers.}
+\label{tab:papers}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Dataset & Paper & What is counted & Paper & Atlas \\
+\midrule
+GSE168652 & Li 2021 & all cells & 20,938 & 20,690 \\
+GSE236738 & Dai 2024 & all cells & 40,623 & 40,363 \\
+E-MTAB-12305 & Li \& Hua 2022, metastasis & node (P-LN, FUD\_L1) & 9,065 & 8,636 \\
+E-MTAB-12305 & Li \& Hua 2022, premalignant & 10 samples & 59,913 & 100,881 \\
+GSE197461 + GSE208653 & Qu 2023 & 17 samples & 119,351 & 106,243 \\
+GSE208653 & Guo 2023 & all cells & about 66,000 & 76,799 \\
+GSE208653 & Guo 2023 & epithelial share & 24\% & 26.6\% \\
+PRJCA008573 & Liu 2023 & all cells & 76,911 & 89,522 \\
+GSE297041 & Sandoval 2026 & all cells & 80,828 & 69,315 \\
+GSE297041 & Sandoval 2026 & tumor or epithelial cells & 34,484 & 25,347 \\
+\bottomrule
+\end{tabular}
+% src: atlas: qc_summary.tsv, atlas02_qc_figures_362572.out, tables/lineage_counts_by_dataset.tsv; papers: cards 01, 03, 04, 08, 15, 16, 20, 21 (Dai: 20,783 + 19,840)
+\end{table}
+
+\textbf{E-MTAB-12305 (Li \& Hua 2022, two papers).}
+The metastasis paper studies four untreated squamous carcinomas with a positive and a negative lymph node, shows inferCNV per cell type without a per-cell call, and compares the node with tumor 3 at a log2 fold change above 2. % src: card 01; subagents/dataset_paper_methods.md Q1, Q4
+It reports IGLC2, IGHG4 and IGKC up in the node, cell-cycle pathways in node tumor cells, and CD47 and HLA-A/B/C expression in the node. % src: card 01; subagents/dataset_paper_methods.md Q4
+The atlas finds the same three immunoglobulin genes among the five top node genes and more MKI67 and TOP2A in the node, but CD47 and HLA-A/B/C are not significant. % src: L1_vs_T4_DE_exploratory.tsv
+The node has 8,636 cells in the atlas against 9,065 in the paper. % src: qc_summary.tsv; card 01
+The premalignant paper reports 59,913 cells for ten samples of the same deposit, against 100,881 in the atlas, and the two papers disagree with each other: 9,065 against 6,341 cells for the node, and 31,988 cells from three tumors against 11,660 from four. % src: cards 01, 16
+Li 2022 (Commun Biol) studies the same Fudan tumors (deposited as E-MTAB-11948) and is the source of the arm signature (3q and 18 gain; 3p, 5 and 13 loss). % src: card 09
+The signature confirms 96.7\% of the atlas's E-MTAB-12305 tumor calls, which is therefore not independent evidence. % src: cna_signature_validation_by_dataset.tsv
+The same paper reports CLU, SCGB3A1 and MUC5B in its normal-like sub-cluster C5; SCGB3A1 and MUC5B are among the genes lower in malignant-like cells here. % src: card 09; epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz
+
+\textbf{GSE168652 (Li 2021).}
+The paper describes one HPV18-positive squamous carcinoma with an adjacent sample, 20,938 cells, and calls cancer cells from marker genes without CNV. % src: card 20
+Of its 10,457 epithelial cells only 62 come from the adjacent sample. % src: card 20
+The atlas keeps 20,690 cells, and all 10,831 of its epithelial cells come from the tumor, of which 99.6\% are malignant-like and 100\% of the scored calls are confirmed by the signature. % src: qc_summary.tsv; tables/lineage_counts_by_dataset.tsv; epithelial_class_by_sample.tsv; cna_signature_validation_by_dataset.tsv
+
+\textbf{GSE197461 and GSE208653 (Qu 2023; Guo 2023).}
+Qu 2023 analyses the 17 samples of both datasets (119,351 cells) and calls malignant cells with a CNV signal above 0.04 and a CNV correlation above 0.5, using endothelial, fibroblast and smooth-muscle cells as reference. % src: card 08; subagents/dataset_paper_methods.md Q1
+The atlas keeps 106,243 cells and adopts the correlation rule with a threshold learned from normal epithelium. % src: qc_summary.tsv
+Qu shows HSIL\_2 as CNV-quiet next to SCC\_4 (its Fig 1D--F). % src: card 08
+The atlas calls 64.5\% of G208653\_HSIL\_2 epithelium malignant-like, but at 1.24\,× T and with the arm signature in only 0.8\% of its scored cells, so both agree that its copy-number signal is weak. % src: epithelial_progression_by_sample.tsv; tables/malignant_like_burden_over_threshold_by_sample.tsv; cna_signature_by_sample.tsv
+Qu reports that malignant cells keep or raise MHC class I and CEACAM5/6/7, at a natural-log fold change above 0.25 and a raw p below 0.05. % src: card 08; subagents/dataset_paper_methods.md Q3
+The atlas agrees in direction, but only HLA-A passes its stricter cut-off. % src: epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz
+Guo 2023 reports about 66,000 cells for GSE208653 with 24\% epithelial cells, uses all non-epithelial cells as the CNV reference, and calls malignancy per cluster, with four high-CNV clusters found only in cancer samples. % src: card 04
+The atlas has 76,799 cells with 26.6\% epithelial cells. % src: qc_summary.tsv; tables/lineage_counts_by_dataset.tsv
+Chen 2025 re-analyses three GSE197461 and five S-BSST1035 tumors and reports losses of 8 and 11 and a gain of 6 in early-onset tumors and losses of 5 and 13 and a gain of 7 in late-onset tumors. % src: card 07
+This fits the low signature share in GSE197461 (34.7\%), where five of eight tumors are adenocarcinomas. % src: cna_signature_validation_by_dataset.tsv; qc_summary.tsv
+
+\textbf{PRJCA008573 (Liu 2023).}
+The paper reports 76,911 cells from 13 flow-sorted samples and calls tumor cells with a CNV signal above 0.04 without a correlation rule. % src: card 03; subagents/dataset_paper_methods.md Q1
+It reports that KRT17, CDKN2A, MKI67 and TOP2A rise from normal tissue through CIN to cancer. % src: card 03
+The atlas keeps 89,522 cells; KRT17 and CDKN2A are significantly higher in malignant-like cells, and MKI67 and TOP2A are higher but below the cut-off (0.25 and 0.28). % src: qc_summary.tsv; epithelium_malignant_vs_nonmalignant_tumors_wilcoxon.tsv.gz
+The two CIN samples are 2.7\% malignant-like at 1.11\,× T. % src: epithelial_class_by_condition.tsv; tables/malignant_like_burden_over_threshold.tsv
+
+\textbf{S-BSST1035 (Li 2023, J Med Virol).}
+The paper reports 61,723 cells from three squamous and three adenocarcinoma samples, re-clusters epithelial cells with Harmony at resolution 0.8, and uses the DE cut-offs that the atlas adopts. % src: card 05; subagents/dataset_paper_methods.md Q2, Q3
+It reports that tumor cells cluster by patient and that its adenocarcinomas lose 11 and 18 and gain 4 and 5. % src: card 05
+The atlas uses only the three adenocarcinomas (28,012 cells), because the squamous samples duplicate E-MTAB-12305. % src: qc_summary.tsv; card 05
+The arm signature confirms only 26.2\% of their calls, as expected for tumors with other arm changes, and the atlas also finds single-patient tumor clusters. % src: cna_signature_validation_by_dataset.tsv; epithelial_subclusters_summary.tsv
+
+\textbf{GSE236738 (Dai 2024).}
+The paper samples three squamous carcinomas before and three weeks into chemoradiotherapy, 40,623 cells, and reports that monocytes rise from 9.3\% to 19.3\%, neutrophils from 9.0\% to 20.7\% and T cells fall from 50.9\% to 35.5\% after treatment. % src: card 21
+Its tumor call uses markers and inferCNV without a threshold. % src: card 21
+The atlas keeps 40,363 cells, leaves the treated samples out of every test, and the signature confirms 90.7\% of the untreated tumor calls. % src: qc_summary.tsv; cna_signature_validation_by_dataset.tsv
+
+\textbf{GSE297041 (Sandoval 2026).}
+The paper reports 80,828 cells, 34,484 of them tumor cells, from ten patients before and during chemoradiation, with tumor-cell clusters that follow the patient. % src: card 15
+It reports a rise of myeloid cells after chemoradiation and SPP1-positive macrophages as the strongest communication hubs. % src: card 15
+The deposit holds 81,420 cells; the atlas keeps 69,315 and has 25,347 epithelial cells, so its epithelial count is 9,137 below the paper's tumor-cell count. % src: atlas02_qc_figures_362572.out; tables/lineage_counts_by_dataset.tsv
+The paper's main text does not say how tumor cells were defined, so this gap is not resolved. % src: card 15; subagents/dataset_paper_methods.md Q1
+The 25 deposited author clusters map onto atlas lineages with a cell-weighted purity of 0.981. % src: atlas04_merge_362583.out
+
+\section{The lab sample WNX\_004\_CTL\_2}\label{sec:lab}
+WNX\_004\_CTL\_2 was sequenced with BD Rhapsody (whole transcriptome), while every other sample in the atlas is 10x Genomics data. % src: metadata/samples.tsv (chemistry)
+Its tissue, diagnosis, HPV status, treatment and handling are not recorded, and the label ``CTL'' is not explained. % src: metadata/samples.tsv; qc_summary.tsv (condition unknown)
+This section therefore describes what the sample resembles and does not assert a diagnosis.
+It went through every step of the pipeline as its own dataset and batch. % src: atlas11_lab_patient_362774.out
+
+\textbf{What the sample is.}
+Quality control kept 6,694 of 7,510 cells, and the median cell has 3,197 genes, 10,691 UMIs and 11.6\% mitochondrial reads. % src: qc_summary.tsv
+No public sample has a higher median mitochondrial share (the highest is 9.8\%, G168652\_T). % src: qc_summary.tsv
+Myeloid cells make up 5,895 of the 6,694 cells (88.1\%), followed by 380 fibroblasts, 199 epithelial, 115 T/NK and 89 B/plasma cells. % src: patient_WNX004_lineage_counts.tsv
+No unsorted atlas sample is as myeloid-rich; the highest is G297041\_CE326\_onRT1 with 82.2\% (\cref{fig:lab}). % src: patient_WNX004_composition_vs_atlas_samples.tsv
+The epithelial cells express KRT5 (91\%), KRT6A (97\%), KRT17 (96\%) and CDKN2A (98\%), and none expresses MUC5AC or MUC5B. % src: patient_WNX004_epithelial_markers.tsv
+They also carry myeloid and fibroblast transcripts (LYZ 90\%, CD68 72\%, SPP1 100\%, COL1A1 86\%), and 18 of the 199 carry a myeloid marker label. Some of these cells may be doublets, and the foreign transcripts in the others may be ambient RNA. % src: patient_WNX004_epithelial_markers.tsv; patient_WNX004_marker_vs_lineage.tsv
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{patient_WNX004_composition.png}
+\caption{The lab sample (left bar) is more myeloid-rich (pink) than any of the 56 unsorted atlas samples. The colored band marks the condition; within each condition, samples are ordered by how close their composition is to the lab sample's.}
+\label{fig:lab}
+\end{figure}
+
+\textbf{Where it sits on the atlas.}
+For each cell, the 30 nearest cells of other samples were found in the Harmony space. % src: scripts/11_lab_patient.py
+The epithelial cells find 78.4\% of their neighbors in untreated tumors and 16.8\% in treated tumors, against base rates of 69.3\% and 6.0\% for atlas epithelium, and 93.6\% of these neighbors are malignant-like. % src: patient_WNX004_neighbours_condition_epithelial.tsv; patient_WNX004_atlas_base_rates.tsv; patient_WNX004_epithelial_neighbour_histology.tsv
+The neighbors' histology is squamous for 25.3\%, adenocarcinoma for 4.9\% and not recorded for 69.8\%, so histology cannot be read from them. % src: patient_WNX004_epithelial_neighbour_histology.tsv
+In the epithelial sub-clusters, the largest groups of the sample's epithelial cells lie in cluster 6 (59 cells), cluster 0 (39) and cluster 3 (21), which are 62.4\%, 98.9\% and 86.2\% untreated tumor cells in the atlas, and only 9 cells lie in the normal-like clusters 5 and 8. % src: patient_WNX004_epithelial_subclusters.tsv
+
+A mixing check counts the share of each cell's 30 nearest cells that come from its own sample and compares it with 41 unsorted atlas samples of similar size. % src: scripts/11b_lab_patient_checks.py; atlas11b_lab_patient_checks_362780.out
+The lab sample's median is 0.5 against 0.333 for the others (12th to 13th of 42). % src: patient_WNX004_mixing.tsv
+Its myeloid cells sit mostly among themselves (0.567 against a median of 0.133; second of 42), while its epithelial cells mix with other samples' epithelium (0.133 against 0.633; 37th of 40). % src: patient_WNX004_mixing.tsv
+Platform, cell stress or a myeloid state that the atlas lacks could each explain the myeloid result, and the data cannot tell them apart.
+By lineage composition (total-variation distance over the eight lineage shares), the six closest atlas samples are all tumors sampled during treatment, led by G297041\_CE326\_onRT1 (0.12), and the closest untreated tumor is G236738\_P2\_TN (0.50). % src: patient_WNX004_composition_vs_atlas_samples.tsv
+Both treated cohorts report more myeloid cells after chemoradiation, but a myeloid-rich sample can also come from how the tissue was taken or digested, so this resemblance alone does not show that the sample was treated. % src: cards 15, 21
+
+\textbf{Copy number.}
+The copy-number reference of the sample is its own non-epithelial cells, of which 90.8\% are myeloid (5,895 of 6,495). % src: sample_purity_and_reference.tsv; patient_WNX004_lineage_counts.tsv
+With the atlas rule, 176 of the 199 epithelial cells are malignant-like, at a median 2.99 times their own T, and 96.6\% are at least twice T. % src: patient_WNX004_summary.tsv; tables/malignant_like_burden_over_threshold_by_sample.tsv
+A mostly myeloid reference can inflate the burden of normal cells. % src: patient_WNX004_cnv_calibration.tsv
+When atlas normal epithelium is scored with a myeloid-only reference, the share above the pooled T rises from 4.5--10.4\% to 14.1--47.1\%, while tumors change little (74.2\% to 82.1\% and 94.0\% to 94.8\%). % src: patient_WNX004_cnv_calibration.tsv
+The 95th percentile of normal epithelium under this reference is 0.0135, and 98.0\% of the sample's epithelial cells lie above it, so the high burden does not come from the reference alone. % src: patient_WNX004_cnv_matched_threshold.tsv
+Arm-level calls were compared with normal epithelium of PRJCA008573 (1,108 cells) scored with a myeloid-only reference, the same kind of reference the sample has (\cref{tab:arms}). % src: atlas11b_lab_patient_checks_362780.out; patient_WNX004_cnv_arms.tsv
+The most frequent changes are 7p gain (93.6\% of cells against 5.3\% in the baseline) and 2q loss (80.7\% against 10.8\%). % src: patient_WNX004_cnv_arms.tsv
+Of the Li 2022 signature, 3q gain, 3p loss and 5q loss are present in about half of the cells and rare in the baseline, 18 gain is present but also frequent in the baseline (18p 36.1\%, 18q 42.9\%), and 13 loss is absent. % src: patient_WNX004_cnv_arms.tsv; card 09
+The profile therefore matches part of the published cervical-cancer pattern, and its two most frequent changes are not part of it.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Eight chromosome arms change in far more of the lab sample's epithelial cells than in normal epithelium scored with the same kind of reference. Share of cells with a gain-like or loss-like signal on each arm.}
+\label{tab:arms}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Arm & Change & Lab sample (199 cells) & Baseline (1,108 normal cells) \\
+\midrule
+7p & gain & 93.6\% & 5.3\% \\
+2q & loss & 80.7\% & 10.8\% \\
+12p & loss & 58.6\% & 5.7\% \\
+3p & loss & 57.2\% & 1.9\% \\
+3q & gain & 54.3\% & 4.7\% \\
+5q & loss & 50.8\% & 5.0\% \\
+20q & gain & 46.6\% & 4.2\% \\
+22q & loss & 45.0\% & 5.5\% \\
+\bottomrule
+\end{tabular}
+% src: patient_WNX004_cnv_arms.tsv (epi_frac_gain / epi_frac_loss against baseline_epi_frac_gain / baseline_epi_frac_loss)
+\end{table}
+
+\textbf{SPP1.}
+The sample's myeloid cells carry 152.7 SPP1 counts per 10,000, the highest level among the sample and the 66 atlas samples with at least 30 myeloid and 30 T/NK cells. % src: patient_WNX004_spp1_summary.tsv, patient_WNX004_spp1_levels.tsv
+Part of this signal is ambient RNA. % src: patient_WNX004_spp1_depth_matched.tsv
+After thinning cells to 5,000 UMIs, SPP1 is detected in 93.8\% of the sample's T/NK cells, against at most 23.3\% in the 50 atlas samples with enough deep T/NK cells. % src: patient_WNX004_spp1_depth_matched.tsv
+The ratio of T/NK to myeloid SPP1 level is 0.099, within the atlas range (0 to 0.523) but third of 67 samples, against an atlas median of 0.008. % src: patient_WNX004_spp1_summary.tsv, patient_WNX004_spp1_levels.tsv
+Because the myeloid level is about ten times the T/NK level, ambient RNA at the T/NK level would explain about a tenth of the myeloid signal; this is an estimate from the two levels, not a correction. % src: patient_WNX004_spp1_levels.tsv
+Liu 2023 and Sandoval 2026 also report SPP1-high macrophages in cervical tumors. % src: cards 03, 15
+
+\section{Limitations}
+The malignant-cell threshold is learned from normal epithelium of three datasets (E-MTAB-12305, GSE208653, PRJCA008573) and applied unchanged to the five datasets without normal epithelium, whose false-positive rate is therefore not measured.
+Shallow cells have a noisier burden. The depth-matched threshold keeps the share of normal epithelium above T at 1.0--7.3\% per dataset and depth bin, and both DE comparisons were repeated on depth-thinned cells, but depth still differs between samples and datasets. % src: cnv_normal_share_above_threshold.tsv; de_depth_check_summary.tsv
+Most HSIL and CIN calls sit below 2\,× T and are reported as low-amplitude CNV, so the HSIL shares in \cref{tab:cnv} should not be read as tumor fractions. % src: tables/malignant_like_burden_over_threshold.tsv
+
+The node-versus-primary comparison rests on one patient, and the match of its two samples to the paper is inferred from donor age, so its 328 genes describe one pair of samples and support no general claim about metastasis. % src: de_depth_check_summary.tsv
+The subclone analysis of the same pair rests on a weak clustering (silhouette 0.157) that partly follows depth and on RNA-inferred arm-level CNV, so its branched reading is an inference that needs DNA from both sites. % src: node_primary_subclones_silhouette.tsv; node_primary_subclones_profiles.tsv
+All DE tests treat cells as independent, as the dataset papers do, which overstates certainty when cells of one sample are compared with cells of another.
+The composition test rests on four patients from two datasets, two adjacent samples have no epithelium, and two of the four credible changes lose credibility when G168652\_P1 is left out. % src: atlas08_robust_stats_362771.out; lineage_composition_by_sample.tsv
+The Louvain resolutions follow scanpy's igraph scale, not Seurat's, so they do not give the same partitions as the papers' resolutions of the same value.
+
+The Sandoval 2026 PDF is missing, and its text was read from the PMC author manuscript. % src: card 15
+Its Table 1 lists 10 pre-treatment, 4 first on-treatment and 4 second on-treatment samples, while the deposit has 9, 4 and 5. % src: card 15
+Qiu 2023 (Adv Sci), likely the primary paper of GSE197461, is not in the literature set, and the gap between Sandoval's 34,484 tumor cells and the atlas's 25,347 epithelial cells is not resolved. % src: cards 07, 08, 15
+
+The lab sample has no clinical metadata and is the only BD Rhapsody sample, so platform effects are mixed with biology in every neighbor, mixing and composition result. % src: metadata/samples.tsv
+Its copy-number result rests on 199 epithelial cells, some of which may be doublets, against a reference that is 90.8\% myeloid; the calibrated threshold corrects the burden level, but some arm calls (10p, 6p, 18q) are as frequent or nearly as frequent in the matched baseline. % src: patient_WNX004_marker_vs_lineage.tsv; patient_WNX004_cnv_arms.tsv
+No ambient correction was applied, in the lab sample or in the atlas, and inferred copy number is not a DNA measurement.
+
+\section*{Sources}
+{\sloppy
+Cluster jobs of 10 December 2026: 00 362562; 01 362563--362571; 02 362572; 03 362573; CNV 362574--362582; merge 362583; 05 362584; 06 362585; 07 362770; 08 362771; 09 362772; 10 362773; 11 362774; 11b 362780; 12 (node--primary subclones) 362820. % src: STATE.md; logs/rerun_20261209/; subclone_results.md
+Tables and figures are in \texttt{results/tables/} and \texttt{results/figures/} of the project on Lustre. Three tables were computed for this report from the cell metadata of \texttt{atlas\_final.h5ad} and are in \texttt{docs/report/tables/}. The lab sample's cell-level data and per-cell figures stay on the cluster.\par}
+\end{document}

@@ -27,18 +27,12 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Saved container images
-containers/*.tar.gz
-containers/*.sif
-
-# Literature review: copyrighted PDFs, publisher XML, supplements and extracted figures stay local
+# Literature: docs/literature/papers/ (the 16 paper PDFs) and the review are committed (user decision 2026-12-10).
+# Older PDF copies, publisher XML, supplements and extracted figures stay local.
 docs/literature/pdfs/
 docs/literature/xml/
 docs/literature/supp/
 docs/literature/figures/
-docs/literature/latex/*.pdf
-docs/literature/latex/*.aux
-docs/literature/latex/*.log
 
 # Extracted full texts and portal pages (copyrighted text / contact details): keep local
 docs/literature/xml2/
@@ -63,6 +57,5 @@ docs/report/atlas_guide.*
 docs/report/guide_simple.tex
 docs/report/pdf/atlas_guide.pdf
 
-# literature review PDF stays on the local machine only (user request 2026-11-27)
-docs/report/pdf/literature_report.pdf
-docs/report/literature_report.tex
+# old atlas and patient reports (replaced by cervical_atlas_report.tex on 2026-12-10) stay on the local machine only
+docs/report/archive/

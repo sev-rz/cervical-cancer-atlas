@@ -2,3 +2,4 @@
 *.h5ad binary
 *.h5 binary
 *.ipynb -diff
+*.pdf binary

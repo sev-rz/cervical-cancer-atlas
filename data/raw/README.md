@@ -1,1 +1,1 @@
-Raw data as downloaded, one subfolder per dataset_id. Read-only; never edit. Not committed. Fetch with scripts/, record checksums in metadata/checksums.sha256.
+Placeholder. On the cluster, `<project>/data/raw/<dataset_id>/` holds each dataset as downloaded; it is read-only and never committed. `metadata/sources.tsv` records where each dataset came from, and `metadata/checksums.sha256` holds the file checksums.
