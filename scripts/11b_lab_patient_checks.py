@@ -131,14 +131,14 @@ f.tight_layout(); f.savefig(fig / f"{pref}cnv_arms.png", dpi=130, bbox_inches="t
 
 # (g) mixing: the neighbour shares of step 11 exclude the patient's own cells, so they cannot show whether the patient (BD Rhapsody) forms an
 # island in X_harmony; peers = whole-cell samples with 0.5-2x the patient's cells (own-share grows with sample size), up to 1,000 cells each
-sid = obs["sample_id"].astype(str).values; psid = sid[pm][0]; size = pd.Series(sid).value_counts()
+sid = obs["sample_id"].astype(str).to_numpy(); psid = sid[pm][0]; size = pd.Series(sid).value_counts()
 whole = set(obs.loc[(obs["input"] == "whole_cell").values, "sample_id"].astype(str))
 peers = [s for s in size.index if s != psid and s in whole and 0.5 * pm.sum() <= size[s] <= 2 * pm.sum()]
 rng = np.random.default_rng(params["seed"])
 q = np.concatenate([np.flatnonzero(pm)] + [rng.choice(np.flatnonzero(sid == s), min(1000, size[s]), replace=False) for s in peers])
 H = np.asarray(A.obsm["X_harmony"])
 nn = NearestNeighbors(n_neighbors=31, n_jobs=-1).fit(H).kneighbors(H[q], return_distance=False)[:, 1:]   # column 0 is the cell itself
-mix = pd.DataFrame({"sample_id": sid[q], "lineage": obs["lineage"].astype(str).values[q], "own_share": (sid[nn] == sid[q][:, None]).mean(1)})
+mix = pd.DataFrame({"sample_id": sid[q], "lineage": obs["lineage"].astype(str).to_numpy()[q], "own_share": (sid[nn] == sid[q][:, None]).mean(1)})
 mt = mix.groupby(["sample_id", "lineage"])["own_share"].median().unstack()
 mt.insert(0, "all_lineages", mix.groupby("sample_id")["own_share"].median()); mt.insert(0, "cells_in_sample", size.reindex(mt.index))
 mt.insert(0, "is_patient", mt.index == psid)
