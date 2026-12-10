@@ -10,8 +10,8 @@ def add_metrics(a):
     return a
 
 
-def call_doublets(a, expected_rate, seed=0):
-    """Scrublet on raw counts of one sample (doublets are only meaningful within a sample)."""
+def call_doublets(a, expected_rate, threshold, seed=0):
+    """Scrublet on raw counts of one sample (doublets are only meaningful within a sample); one fixed score threshold for all samples."""
     import scrublet as scr
     a.obs["doublet_score"] = np.nan
     a.obs["predicted_doublet"] = False
@@ -19,7 +19,8 @@ def call_doublets(a, expected_rate, seed=0):
         return a
     try:
         s = scr.Scrublet(a.X, expected_doublet_rate=expected_rate, random_state=seed)
-        score, pred = s.scrub_doublets(min_counts=2, min_cells=3, n_prin_comps=30, verbose=False)
+        score, _ = s.scrub_doublets(min_counts=2, min_cells=3, n_prin_comps=30, verbose=False)
+        pred = s.call_doublets(threshold=threshold, verbose=False)
         a.obs["doublet_score"], a.obs["predicted_doublet"] = score, pred
     except Exception as e:                       # tiny or degenerate sample
         a.uns["doublet_error"] = str(e)[:200]
@@ -56,7 +57,7 @@ def run_qc(a, params):
     qc = effective_qc(a, params)
     add_metrics(a)
     n0 = a.n_obs
-    call_doublets(a, qc["doublet_expected_rate"], params["seed"])
+    call_doublets(a, qc["doublet_expected_rate"], qc["doublet_score_threshold"], params["seed"])
     metrics = a.obs[["sample_id", "total_counts", "n_genes_by_counts", "pct_counts_mt", "pct_counts_hb", "doublet_score", "predicted_doublet"]].copy()
     out = filter_cells(a, qc)
     # genes are NOT filtered per sample: dropping zero-count genes here made the shared gene space (intersection over samples) lose

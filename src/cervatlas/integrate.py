@@ -43,7 +43,7 @@ def pca_harmony(a, n_pcs, batch_key, seed=0, regress_out=()):
     sc.pp.scale(hv, max_value=10)
     sc.tl.pca(hv, n_comps=n_pcs, random_state=seed)
     a.obsm["X_pca"] = hv.obsm["X_pca"]
-    Z = np.asarray(hp.run_harmony(a.obsm["X_pca"], a.obs, [batch_key], random_state=seed).Z_corr)
+    Z = np.asarray(hp.run_harmony(a.obsm["X_pca"], a.obs, [batch_key], random_state=seed, max_iter_harmony=20).Z_corr)  # default 10 stopped before convergence at full size
     a.obsm["X_harmony"] = Z if Z.shape[0] == a.n_obs else Z.T
     return a
 

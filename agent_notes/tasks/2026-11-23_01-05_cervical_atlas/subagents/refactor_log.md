@@ -40,3 +40,17 @@ Twin submissions use `ATLAS_PARAMS=config/params_twin.yaml`, `--kill-on-invalid-
 | 362143 | check_gse297041_loader | sbatch --wrap (2 CPU, 16 GB, full config, reads only) | load one GSE297041 sample to test obs author_cluster (GSE297041 is not in the twin) | COMPLETED: G297041_CE321_onRT2, 1,155 cells, author_cluster filled (e.g. '3': 339), barcodes str |
 
 Twin result: every step 00-11b completed (last code commit f121244). No file under data/ or results/ changed during the twin (find -newer, 21:00). Twin folder: 6.0 GB.
+
+## Statistics-review fixes (commit 4dd6f94), twin steps 06-11b from `<project>/code_fix/`
+
+`code/` was busy with the full run (362202-362212), so these jobs ran from `code_fix/` with `sbatch --wrap` (same commands as the sbatch files), `ATLAS_PARAMS=config/params_twin.yaml`, 4 CPU / 32 GB / 1 h unless stated.
+
+| Job id | Name | Purpose | Result |
+|---|---|---|---|
+| 362231 | fix_twin06 | sub-clusters, markers on untreated non-patient cells | COMPLETED: 14 / 18 / 21 clusters (unchanged); markers tested on 13,803 of 14,554 cells; significant rows 9,801 / 11,915 / 13,972 (were 67,592 / 82,299 / 92,683) |
+| 362232 | fix_twin07 | Seurat-scale DE, depth check, scCODA | COMPLETED: node vs primary 288 significant (134 up, 154 down; thinned to 13,161 counts: 129 / 141; 228 in both); within tumour 190 (96 / 94; thinned to 2,870 counts, non-malignant median: 330 / 239; 163 in both); max abs Seurat log2FC of significant genes 3.92 and 5.97; scCODA reference T_NK, credible at 0.05: smooth_muscle_pericyte |
+| 362233 | fix_twin08 | scCODA leave-one-patient-out with fixed reference | COMPLETED: reference T_NK in all 4 runs; pertpy warned of a low acceptance rate (0.46) in one leave-one-out run |
+| 362234 | fix_twin09 | top genes (2 CPU, 16 GB) | COMPLETED: 288 significant; top up IGLC2 (log2FC 3.92, nonepithelial_marker) |
+| 362235 | fix_twin10 | figures | COMPLETED |
+| 362236 | fix_twin11 | lab patient | COMPLETED |
+| 362237 | fix_twin11b | arm baseline, SPP1 ratio | COMPLETED: baseline 844 PRJCA008573 normal epithelial cells, 119 myeloid reference cells; patient SPP1 T_NK/myeloid ratio 0.288, atlas 0.000-0.128 (median 0.010, 21 samples) |
