@@ -37,3 +37,6 @@
 - Report v1 committed ea42d83 (15 p, TODO in 8.1). Subclone step 12 done (jobs 362814-362820): 15 shared, 9 node-private, 10 primary-private events, noise floor 2; pre-registered reading undetermined (truncal set mis-specified for this tumour); depth confound (node UMI 11,987 vs 20,790). Report worker resumed to fill 8.1. Step 12 files untracked: I commit them after the repo worker (resumed after the 06:50 reset).
 - Correction owed to the user: SPP1 ambient flag DOES hold at full size (patient T/NK SPP1 detection 93.8% vs <= 23.3% in 50 samples, depth-matched); I said it did not.
 - Before push: drop Co-Authored-By trailers from unpushed commits (PLAN.md: commits without Claude attribution); update scripts/README.md row for step 12 if the repo worker did not.
+
+## DONE 2026-12-10
+Rerun 2, combined report, step 12, repo tidy, literature review: merged into main (c831b34) and pushed. Trailers removed from unpushed commits. Remote branch claude/amazing-bardeen-h8hkxe deleted (local backup branch backup/claude-amazing-bardeen-h8hkxe). Results and limits: REPORT.md.
