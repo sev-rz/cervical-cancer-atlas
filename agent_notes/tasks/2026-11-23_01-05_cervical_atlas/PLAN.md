@@ -34,3 +34,4 @@ Cells per sample after QC; lineage composition; agreement with author labels (GS
 
 ## Assumptions (made off-hours)
 - 2026-12-09 05:55: infercnvpy conflict (05:50 "run as check" in the other session vs 05:55 "not used" here): the later answer holds.
+- 2026-12-10, user: sub-cluster main resolution 0.2. Malignant_like rule unchanged (A); the report gives burden / threshold by condition, and calls below 2x in HSIL, CIN and normal tissue are described as low-amplitude CNV, not tumor-like.
