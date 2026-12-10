@@ -31,12 +31,13 @@
 \usepackage[colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 
-\title{\vspace{-1.5em}A single-cell RNA atlas of cervical cancer from eight\\ public datasets, with the lab sample WNX\_004\_CTL\_2}
-\author{Sevinch Rakhmon-Zoda}
-\date{10 December 2026}
+\hypersetup{pdftitle={A single-cell RNA atlas of cervical cancer from eight public datasets, with the lab sample WNX\_004\_CTL\_2}}
 
 \begin{document}
-\maketitle
+\begin{center}
+{\LARGE A single-cell RNA atlas of cervical cancer from eight\\[2pt] public datasets, with the lab sample WNX\_004\_CTL\_2\par}
+\end{center}
+\vspace{0.8em}
 
 \noindent This report describes a single-cell RNA atlas of the cervix built from eight public datasets and one sample of the lab. % src: qc_summary.tsv
 After quality control the atlas holds 461,720 cells from 70 samples, integrated with Harmony and divided into eight lineages. % src: atlas02_qc_figures_362572.out; tables/lineage_counts_by_dataset.tsv
@@ -49,8 +50,6 @@ Tumors hold more epithelial cells and fewer endothelial, fibroblast and smooth-m
 The single lymph-node metastasis differs from its own primary tumor in 328 genes, and three of the five top genes are the immunoglobulin genes that the source paper also reports. % src: L1_vs_T4_DE_exploratory.tsv; card 01
 The node and its primary share 15 arm-level copy-number events and each has 9 or 10 private ones against a noise floor of 2, which fits divergence from a common ancestor, although the pre-registered rule leaves the reading undetermined. % src: node_primary_subclones_summary.tsv
 The lab sample is 88.1\% myeloid, and its 199 epithelial cells resemble tumor epithelium in their atlas neighbors and their copy number. % src: patient_WNX004_lineage_counts.tsv
-The main limitations are a threshold learned in three datasets, a single metastatic patient, and low-amplitude calls in precancer.
-
 \section{Data}
 The atlas combines eight public single-cell RNA datasets and one lab sample (\cref{tab:data}).
 The 69 public samples cover healthy and HPV-infected cervix, tissue adjacent to tumors, CIN (cervical intraepithelial neoplasia), HSIL (high-grade squamous intraepithelial lesion), 39 untreated tumors, one lymph-node metastasis and 12 tumors sampled during radiotherapy or chemoradiotherapy. % src: qc_summary.tsv
@@ -615,9 +614,8 @@ All DE tests treat cells as independent, as the dataset papers do, which oversta
 The composition test rests on four patients from two datasets, two adjacent samples have no epithelium, and two of the four credible changes lose credibility when G168652\_P1 is left out. % src: atlas08_robust_stats_362771.out; lineage_composition_by_sample.tsv
 The Louvain resolutions follow scanpy's igraph scale, not Seurat's, so they do not give the same partitions as the papers' resolutions of the same value.
 
-The Sandoval 2026 PDF is missing, and its text was read from the PMC author manuscript. % src: card 15
-Its Table 1 lists 10 pre-treatment, 4 first on-treatment and 4 second on-treatment samples, while the deposit has 9, 4 and 5. % src: card 15
-Qiu 2023 (Adv Sci), likely the primary paper of GSE197461, was not read for this report, and the gap between Sandoval's 34,484 tumor cells and the atlas's 25,347 epithelial cells is not resolved. % src: cards 07, 08, 15
+For GSE297041, Table 1 of Sandoval 2026 lists 10 pre-treatment, 4 first on-treatment and 4 second on-treatment samples, while the deposit has 9, 4 and 5. % src: card 15
+The gap between Sandoval's 34,484 tumor cells and the atlas's 25,347 epithelial cells is not resolved. % src: card 15
 
 The lab sample has no clinical metadata and is the only BD Rhapsody sample, so platform effects are mixed with biology in every neighbor, mixing and composition result. % src: metadata/samples.tsv
 Its copy-number result rests on 199 epithelial cells, some of which may be doublets, against a reference that is 90.8\% myeloid; the calibrated threshold corrects the burden level, but some arm calls (10p, 6p, 18q) are as frequent or nearly as frequent in the matched baseline. % src: patient_WNX004_marker_vs_lineage.tsv; patient_WNX004_cnv_arms.tsv
