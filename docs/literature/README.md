@@ -4,7 +4,7 @@ The papers behind the atlas: the paper of each public dataset, and five papers t
 
 - [`literature_review.pdf`](literature_review.pdf), built from `literature_review.tex`, states what the atlas can take from each paper, compares their methods in one table and gives the read status of every citation.
 - `papers/` holds the 16 paper PDFs. Sandoval et al. 2026 has no PDF.
-- `access/` and `notes/` hold the portal records that `metadata/sources.tsv` was checked against: GEO headers and ArrayExpress sample sheets. Reading cards, screenshots, extracted full texts, publisher XML and supplements stay on the local machine.
+- `notes/` holds the two ArrayExpress sample sheets (SDRF) that the E-MTAB sample table was checked against. Reading cards, portal records, screenshots, extracted full texts, publisher XML and supplements stay on the local machine.
 
 ## Papers
 
