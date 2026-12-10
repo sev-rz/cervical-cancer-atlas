@@ -24,6 +24,7 @@
 \usepackage[labelfont=bf,font=small,skip=6pt]{caption}
 \usepackage{float}
 \makeatletter\setlength{\@fptop}{0pt}\makeatother   % float-only pages start at the top
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
 \usepackage[nohyphen]{underscore}   % sample names such as G297041_CE326_preRT may break after an underscore
 \usepackage{xcolor}
 \definecolor{linkblue}{HTML}{1F4E9A}
@@ -95,7 +96,11 @@ Depth varies widely between samples: the median UMIs per cell range from 2,160 (
 Expression was integrated with Harmony on 2,000 highly variable genes and 30 principal components, with the dataset as the batch. % src: config/params.yaml; atlas03_integrate_362573.out
 The batch is the dataset and not the sample, because each sample is one patient and a sample-level correction would remove patient biology. % src: config/params.yaml
 Harmony converged after 10 of at most 20 iterations. % src: atlas03_integrate_362573.out
-Before Harmony, cells group by dataset; after it, the datasets overlap within each lineage (\cref{fig:harmony}).
+\Cref{fig:harmony} shows the same 60,000 cells before and after Harmony. % src: scripts/10_extra_figures.py (section 2)
+Before Harmony, cells group by dataset, and several datasets, for example E-MTAB-12305 and S-BSST1035, form islands of their own. % src: figures/umap_before_pca.png
+After Harmony, each region of the map holds cells of all datasets. % src: figures/umap_after_harmony.png
+The condition panel then follows the lineages rather than the datasets, because adjacent samples consist mostly of stromal cells and tumors hold most of the epithelial and immune cells (\cref{fig:comp}). % src: figures/umap_after_harmony.png; lineage_composition_by_sample.tsv
+Tumor epithelium still separates by patient. On a map colored by patient (not shown), the immune and stromal regions mix the patients, while the epithelial region breaks into bands of single patients, as Li 2023 (J Med Virol) and Sandoval 2026 also report for their tumor cells. % src: results/figures/umap_by_patient.png; cards 05, 15
 No integration score was computed in this run.
 A 15-nearest-neighbor graph and Louvain clustering at resolution 0.8 gave 42 clusters. % src: config/params.yaml; atlas03_integrate_362573.out
 This resolution is on the scale of scanpy's igraph Louvain, not of Seurat's FindClusters, so it does not give the same partition depth as 0.8 in Li 2023 (J Med Virol).
@@ -111,6 +116,17 @@ This resolution is on the scale of scanpy's igraph Louvain, not of Seurat's Find
 Each cell received a score for eight panels of 48 marker genes, and each Louvain cluster took the majority label of its cells. % src: PLAN.md (config/marker_genes.yaml)
 All 42 clusters received a lineage: 20 epithelial, 5 T/NK, 5 myeloid, 4 fibroblast, 3 smooth muscle or pericyte, 2 B/plasma, 2 endothelial and 1 mast (\cref{fig:lineage}). % src: atlas04_merge_362583.out
 The atlas has 153,773 epithelial cells (33.3\%), 114,694 T/NK (24.8\%), 67,783 myeloid (14.7\%), 42,618 fibroblasts, 32,123 smooth-muscle cells or pericytes, 25,450 endothelial, 20,481 B/plasma and 4,798 mast cells. % src: tables/lineage_counts_by_dataset.tsv
+\Cref{fig:lineage} shows the whole atlas after Harmony. % src: results/figures/umap_lineage_malignant.png
+Each lineage forms its own region (left panel), with T/NK cells at the top left, myeloid and mast cells at the top center and right, endothelial cells at the top right, B/plasma cells in the center, fibroblasts and smooth-muscle cells at the bottom right, and epithelial cells in the large region at the bottom left. % src: figures/umap_lineage_malignant.png
+The right panel colors epithelial cells by copy-number class: malignant-like cells fill the left part of the epithelial region and CNV-low cells its right part. % src: figures/umap_lineage_malignant.png
+Three quarters of the CNV-low cells (29,242 of 38,521) come from normal, CIN and HSIL samples. % src: epithelial_class_by_condition.tsv
+
+The dataset papers report the same main lineages. % src: cards 04, 05, 07, 08, 20
+Qu 2023, Guo 2023, Li 2023 (J Med Virol) and Chen 2025 each report epithelial, T or NK, myeloid, B or plasma, fibroblast, endothelial and mast cells, and Qu 2023, Guo 2023 and Li 2021 also report smooth-muscle cells. % src: cards 04, 05, 07, 08, 20
+The atlas differs in three places. % src: cards 04, 05, 07, 08, 20; config/marker_genes.yaml
+Qu 2023, Guo 2023 and Li 2023 report neutrophils as a type of their own (10.8\% of cells in Guo 2023). The atlas has no neutrophil marker panel, and 90.6\% of the 17,417 cells that express both CSF3R and FCGR3B fall in its myeloid lineage. % src: cards 04, 05, 08; config/marker_genes.yaml; tables/neutrophil_marker_cells_by_lineage.tsv (job 363501)
+Guo 2023, Li 2023 and Chen 2025 separate B cells from plasma cells, and Qu 2023 separates monocytes, macrophages and dendritic cells, which the atlas keeps in one B/plasma and one myeloid lineage. % src: cards 04, 05, 07, 08
+Li 2021 also reports endometrial stromal cells, which the atlas does not label. % src: card 20
 
 The only deposited author annotation is the cluster number of each GSE297041 cell, in 25 unnamed clusters. % src: author_cluster_purity.tsv; subagents/dataset_paper_methods.md Q5
 Of these clusters, 22 fall into one atlas lineage with at least 90\% of their cells. % src: author_cluster_purity.tsv
@@ -219,7 +235,6 @@ Marker genes come from a Wilcoxon test of each cluster against all other epithel
 Resolution 0.2 gives 17 clusters of 517 to 28,388 cells (\cref{tab:sub}). % src: epithelial_subclusters_by_resolution.tsv
 Sixteen clusters hold cells of at least five patients. % src: epithelial_subclusters_summary.tsv
 Three clusters take more than 80\% of their cells from one patient, cluster 10 (FUD\_P1), cluster 12 (PRJCA008573\_CESC3) and cluster 16 (PRJCA008573\_CESC7), and all three are tumor clusters with 94.6--99.8\% malignant-like cells. % src: epithelial_subclusters_summary.tsv
-They are the isolated islands at the top of the sub-cluster map (\cref{fig:sub}).
 Two clusters are normal-like, with fewer than 20\% malignant-like cells: cluster 5 (9.0\%, 37 patients) and cluster 8 (18.6\%, 47 patients). % src: epithelial_subclusters_summary.tsv
 Cluster 3 is marked by cell-cycle genes (CENPF, TOP2A, ASPM) and holds cells of 51 patients. % src: epithelial_subcluster_markers_r0.2.tsv.gz; epithelial_subclusters_summary.tsv
 Cluster 2 is marked by TFF3 and MUC5B, which Liu 2023 lists as columnar markers, and mixes HSIL (4,934 cells), tumor (6,150) and healthy (3,616) epithelium. % src: epithelial_subclusters_summary.tsv; card 03
@@ -262,10 +277,17 @@ Four of these ten are normal-like: two clusters of single healthy donors (962 ce
 Resolution 0.8 gives 33 clusters, 30 with at least five patients and 9 dominated by one patient, two of them normal-like (1,084 cells mostly of G208653\_N\_HPV\_NEG\_2, and the same 11 HSIL cells). % src: epithelial_subclusters_by_resolution.tsv; epithelial_subclusters_summary.tsv
 Healthy epithelium has no copy-number reason to be patient-specific, so these single-donor normal clusters probably reflect sample-level differences that Harmony by dataset does not remove. This is an inference, not a test.
 
+\Cref{fig:sub} shows the epithelial map at resolution 0.2. % src: figures/epithelial_map_overview.png (step 10, job 363498)
+The large region on the left holds tumor cells of many patients (clusters 0, 1, 3 and 6, with 72--97\% malignant-like cells; panels b and c). % src: figures/epithelial_map_overview.png; epithelial_subclusters_summary.tsv
+Normal and CIN cells lie in the center (clusters 5 and 8). HSIL cells lie mainly in cluster 2 below the center, in cluster 4 on the right, whose calls are low-amplitude, and in cluster 6 at the bottom left. % src: figures/epithelial_map_overview.png; epithelial_subclusters_summary.tsv (n_HSIL 4,934, 2,668, 2,275)
+Two single-patient tumor clusters form separate islands, cluster 10 (FUD\_P1) at the top and cluster 12 (PRJCA008573\_CESC3) at the bottom, while the third, cluster 16 (PRJCA008573\_CESC7, 517 cells), is a small streak at the edge of cluster 3. % src: figures/epithelial_map_overview.png; epithelial_subclusters_summary.tsv
+Two further islands are dominated by one patient without being private to it, cluster 9 (73.1\% FUD\_AD3) and cluster 13 (51.1\% PRJCA008573\_CESC5). % src: epithelial_subclusters_summary.tsv
+The lab sample's epithelial cells spread over the tumor region, with the densest group in cluster 6 (\cref{sec:lab}). % src: patient_WNX004_epithelial_subclusters.tsv
+
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{umap_epithelial_subclusters.png}
-\caption{Epithelial cells share most sub-clusters across patients, and a few tumor clusters belong to single patients. Epithelial cells of all conditions on their own map. Top row: Louvain clusters at resolutions 0.2, 0.6 and 0.8. Middle row: copy-number class, condition and dataset. Bottom: patient.}
+\includegraphics[width=\linewidth]{epithelial_map_overview.png}
+\caption{The epithelial map separates a large region of tumor cells from many patients, a normal, CIN and HSIL region, and a few single-patient tumor islands. All 153,773 epithelial cells on their own map. (a) Sub-clusters at resolution 0.2, each number at its cluster's median position. (b) Condition. (c) Copy-number class. (d) The lab sample's 199 epithelial cells (red) over the atlas epithelium (grey).}
 \label{fig:sub}
 \end{figure}
 
@@ -331,6 +353,8 @@ T/NK cells make up 45.7\% of the node and 24.4\% of the primary, myeloid cells 2
 Of the node's 1,986 epithelial cells, 1,736 (87.4\%) are malignant-like at a median 3.66\,× T, against 4,924 of 5,076 (97.0\%) at 3.40\,× T in the primary. % src: epithelial_class_by_sample.tsv; tables/malignant_like_burden_over_threshold_by_sample.tsv
 Both use the same epithelial sub-clusters (\cref{fig:node}): cluster 1 holds 79.5\% of node and 92.8\% of primary epithelium, and the node has more cells in clusters 11 (8.3\% against 1.9\%) and 3 (5.9\% against 1.4\%). % src: subcluster_usage_L1_node.tsv, subcluster_usage_T4_primary.tsv
 For each node tumor cell, the 30 nearest malignant-like cells of other untreated tumors come most often from FUD\_T4 (22.4\%), G297041\_CE326\_preRT (18.9\%) and G168652\_T (13.2\%), and 71.0\% of them lie in sub-cluster 1. % src: L1_neighbours_sample_id.tsv, L1_neighbours_epi_louvain_r0.2.tsv
+The node's own primary is thus the single closest sample, but 77.6\% of the neighbors come from other patients' tumors, and most lie in sub-cluster 1, the main tumor state shared by 54 patients. % src: L1_neighbours_sample_id.tsv (1 - 0.2243); epithelial_subclusters_summary.tsv
+In expression, the node's tumor cells therefore look like ordinary tumor epithelium close to their primary, while their copy number shows changes of their own (\cref{sec:clone}).
 
 \begin{figure}[!htbp]
 \centering
@@ -419,7 +443,7 @@ TNFSF10 & 1.20 & CXCL3 & −2.34 \\
 \end{table}
 
 \section{Comparison with the dataset papers}\label{sec:papers}
-This section compares the atlas with the papers whose datasets it uses, and only with what their texts state (literature cards and the digest \texttt{dataset\_paper\_methods.md}). % src: docs/literature/cards; subagents/dataset_paper_methods.md
+This section compares the atlas with the papers whose datasets it uses, and only with what the papers' texts state. % src: docs/literature/cards; subagents/dataset_paper_methods.md
 \Cref{tab:papers} lists the cell numbers. % src: see table
 The papers filtered differently: Li \& Hua 2022 removed cells with more than 10\% mitochondrial reads, Guo 2023 cells outside the mean ± 2 SD of UMIs or genes, and Liu 2023 cells with more than 6,000 genes, while the atlas keeps up to 20\% mitochondrial reads and has no upper bound. % src: cards 01, 03, 04, 16
 
@@ -518,11 +542,20 @@ They also carry myeloid and fibroblast transcripts (LYZ 90\%, CD68 72\%, SPP1 10
 \label{fig:lab}
 \end{figure}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{patient_WNX004_umap.png}
+\caption{Each lineage of the lab sample lands in the matching atlas lineage, and its myeloid cells form a dense block in the myeloid region. Left: the atlas map (120,000 cells drawn) by lineage. Right: the lab sample's 6,694 cells at their atlas coordinates, by lineage, over the atlas in grey.}
+\label{fig:labumap}
+\end{figure}
+
 \textbf{Where it sits on the atlas.}
+On the atlas map, every lineage of the sample lands in the matching atlas lineage (\cref{fig:labumap}). % src: figures/patient_WNX004_umap.png
+Its epithelial cells fall in the epithelial region, and its myeloid cells form a dense block inside the myeloid region, which fits the mixing result below. % src: figures/patient_WNX004_umap.png; patient_WNX004_mixing.tsv
 For each cell, the 30 nearest cells of other samples were found in the Harmony space. % src: scripts/11_lab_patient.py
 The epithelial cells find 78.4\% of their neighbors in untreated tumors and 16.8\% in treated tumors, against base rates of 69.3\% and 6.0\% for atlas epithelium, and 93.6\% of these neighbors are malignant-like. % src: patient_WNX004_neighbours_condition_epithelial.tsv; patient_WNX004_atlas_base_rates.tsv; patient_WNX004_epithelial_neighbour_histology.tsv
 The neighbors' histology is squamous for 25.3\%, adenocarcinoma for 4.9\% and not recorded for 69.8\%, so histology cannot be read from them. % src: patient_WNX004_epithelial_neighbour_histology.tsv
-In the epithelial sub-clusters, the largest groups of the sample's epithelial cells lie in cluster 6 (59 cells), cluster 0 (39) and cluster 3 (21), which are 62.4\%, 98.9\% and 86.2\% untreated tumor cells in the atlas, and only 9 cells lie in the normal-like clusters 5 and 8. % src: patient_WNX004_epithelial_subclusters.tsv
+On the epithelial map (\cref{fig:sub}d), the largest groups of the sample's epithelial cells lie in cluster 6 (59 cells), cluster 0 (39) and cluster 3 (21), which are 62.4\%, 98.9\% and 86.2\% untreated tumor cells in the atlas, and only 9 cells lie in the normal-like clusters 5 and 8. % src: patient_WNX004_epithelial_subclusters.tsv
 
 A mixing check counts the share of each cell's 30 nearest cells that come from its own sample and compares it with 41 unsorted atlas samples of similar size. % src: scripts/11b_lab_patient_checks.py; atlas11b_lab_patient_checks_362780.out
 The lab sample's median is 0.5 against 0.333 for the others (12th to 13th of 42). % src: patient_WNX004_mixing.tsv
@@ -584,7 +617,7 @@ The Louvain resolutions follow scanpy's igraph scale, not Seurat's, so they do n
 
 The Sandoval 2026 PDF is missing, and its text was read from the PMC author manuscript. % src: card 15
 Its Table 1 lists 10 pre-treatment, 4 first on-treatment and 4 second on-treatment samples, while the deposit has 9, 4 and 5. % src: card 15
-Qiu 2023 (Adv Sci), likely the primary paper of GSE197461, is not in the literature set, and the gap between Sandoval's 34,484 tumor cells and the atlas's 25,347 epithelial cells is not resolved. % src: cards 07, 08, 15
+Qiu 2023 (Adv Sci), likely the primary paper of GSE197461, was not read for this report, and the gap between Sandoval's 34,484 tumor cells and the atlas's 25,347 epithelial cells is not resolved. % src: cards 07, 08, 15
 
 The lab sample has no clinical metadata and is the only BD Rhapsody sample, so platform effects are mixed with biology in every neighbor, mixing and composition result. % src: metadata/samples.tsv
 Its copy-number result rests on 199 epithelial cells, some of which may be doublets, against a reference that is 90.8\% myeloid; the calibrated threshold corrects the burden level, but some arm calls (10p, 6p, 18q) are as frequent or nearly as frequent in the matched baseline. % src: patient_WNX004_marker_vs_lineage.tsv; patient_WNX004_cnv_arms.tsv
@@ -592,6 +625,6 @@ No ambient correction was applied, in the lab sample or in the atlas, and inferr
 
 \section*{Sources}
 {\sloppy
-Cluster jobs of 10 December 2026: 00 362562; 01 362563--362571; 02 362572; 03 362573; CNV 362574--362582; merge 362583; 05 362584; 06 362585; 07 362770; 08 362771; 09 362772; 10 362773; 11 362774; 11b 362780; 12 (node--primary subclones) 362820. % src: STATE.md; logs/rerun_20261209/; subclone_results.md
-Tables and figures are in \texttt{results/tables/} and \texttt{results/figures/} of the project on Lustre. Three tables were computed for this report from the cell metadata of \texttt{atlas\_final.h5ad} and are in \texttt{docs/report/tables/}. The lab sample's cell-level data and per-cell figures stay on the cluster.\par}
+Cluster jobs of 10 December 2026: 00 362562; 01 362563--362571; 02 362572; 03 362573; CNV 362574--362582; merge 362583; 05 362584; 06 362585; 07 362770; 08 362771; 09 362772; 10 362773 (rerun with the epithelial map as 363498); 11 362774; 11b 362780; 12 (node--primary subclones) 362820; neutrophil-marker check 363501. % src: STATE.md; logs/rerun_20261209/; subclone_results.md
+Tables and figures are in \texttt{results/tables/} and \texttt{results/figures/} of the project on Lustre. Four tables were computed for this report from \texttt{atlas\_final.h5ad} and are in \texttt{docs/report/tables/}. The lab sample's cell-level data stay on the cluster.\par}
 \end{document}
