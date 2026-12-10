@@ -46,6 +46,7 @@ A published arm-level pattern of cervical cancer confirms 77--100\% of the tumor
 Epithelial cells of all conditions form 17 sub-clusters at resolution 0.2, and 16 of them hold cells of at least five patients. % src: epithelial_subclusters_summary.tsv
 Tumors hold more epithelial cells and fewer endothelial, fibroblast and smooth-muscle cells than adjacent tissue. % src: sccoda_lineage_tumor_vs_adjacent.tsv
 The single lymph-node metastasis differs from its own primary tumor in 328 genes, and three of the five top genes are the immunoglobulin genes that the source paper also reports. % src: L1_vs_T4_DE_exploratory.tsv; card 01
+The node and its primary share 15 arm-level copy-number events and each has 9 or 10 private ones against a noise floor of 2, which fits divergence from a common ancestor, although the pre-registered rule leaves the reading undetermined. % src: node_primary_subclones_summary.tsv
 The lab sample is 88.1\% myeloid, and its 199 epithelial cells resemble tumor epithelium in their atlas neighbors and their copy number. % src: patient_WNX004_lineage_counts.tsv
 The main limitations are a threshold learned in three datasets, a single metastatic patient, and low-amplitude calls in precancer.
 
@@ -350,7 +351,42 @@ In this check 324 genes are significant, and 265 genes are significant in both t
 IGLC2 loses significance after thinning, while IGKC and IGHG4 keep it. % src: L1_vs_T4_DE_exploratory.tsv
 
 \subsection{Clonal relationship of node and primary}\label{sec:clone}
-\textbf{TODO: the subclone analysis of FUD\_L1 and FUD\_T4 (subagents/subclone\_results.md) is not yet available; this subsection will report its numbers and figure.}
+This analysis asks whether the node was seeded late from the primary's main clone (linear progression) or early, after which both sites evolved apart (parallel progression). % src: scripts/12_node_primary_subclones.py (header)
+The CNV caller of \cref{sec:cnv} was run on the 4,924 malignant-like cells of the primary, the 1,736 of the node and, as a baseline, the 3,601 adjacent epithelial cells of FUD\_N1 and FUD\_N2, with 8,000 non-epithelial reference cells of E-MTAB-12305. % src: node_primary_subclones_summary.tsv
+The signal of each cell was averaged over the 39 chromosome arms with at least 30 genes. % src: node_primary_subclones_summary.tsv
+A cell carries a gain on an arm when its arm mean lies above the 95th percentile of the baseline and above zero, and a loss when it lies below the 5th percentile and below zero. % src: subclone_results.md; scripts/12_node_primary_subclones.py
+An event is present at a site when at least 30\% of its cells carry the call and that share is at least three times the baseline share. % src: subclone_results.md
+The noise floor is the 95th percentile of the number of events private to one half when the primary is split into random halves 100 times. % src: subclone_results.md; node_primary_subclones_noise.tsv
+Subclones come from Ward clustering of 1,736 cells per site on their arm profiles, with the number of subclones (2 to 6) chosen by silhouette. % src: node_primary_subclones_summary.tsv; node_primary_subclones_silhouette.tsv
+All thresholds and the reading rule were fixed in the script before any node-versus-primary result was seen. % src: subclone_results.md
+
+The primary has 25 arm events and the node 24 (\cref{fig:clone}). % src: node_primary_subclones_summary.tsv
+Fifteen events are shared, 10 are private to the primary and 9 to the node, against a noise floor of 2 private events per half. % src: node_primary_subclones_summary.tsv
+The private events are large differences in share. % src: node_primary_subclones_events.tsv
+1p gain is present in 0.90 of node cells and 0.07 of primary cells, and chromosome 17 is gained in the node (17p 0.32, 17q 0.36 of cells) and lost in the primary (17p 0.40, 17q 0.34). % src: node_primary_subclones_events.tsv
+In the 100 half splits of the primary, each node-private event appeared as private in at most 1\% of splits and each primary-private event in at most 2\%, except 13q loss (57\%), whose primary share of 0.30 lies at the cut. % src: node_primary_subclones_events.tsv (private_in_half_splits)
+Ward clustering gives two subclones with a silhouette of 0.157. % src: node_primary_subclones_silhouette.tsv
+S2 holds 99.2\% of the primary cells and 46.8\% of the node cells, and S1 holds 53.2\% of the node cells and 0.8\% of the primary cells. % src: node_primary_subclones_subclones.tsv
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{node_primary_subclones.png}
+\caption{Node and primary share many arm events, and about half of the node cells form their own subclone. Arm means of the inferred CNV signal of 1,736 malignant-like cells per site (rows), ordered by Ward subclone (k = 2); the bars on the left give the site (green primary FUD\_T4, orange node FUD\_L1) and the subclone. Right: tree of the subclone mean profiles, with normal adjacent epithelium as outgroup.}
+\label{fig:clone}
+\end{figure}
+
+By the pre-registered rule, the reading is undetermined. % src: node_primary_subclones_summary.tsv (reading)
+The linear reading fails on all its conditions. The node lacks 10 of the 24 events of the primary's main clone, it has 9 private events against a floor of 2, and 53\% of its cells form their own branch (S1). % src: node_primary_subclones_summary.tsv; subclone_results.md
+The parallel reading fails on one condition only. It required the shared events to be mainly the truncal events of cervical cancer (3q gain; 3p, 5 and 13 loss), and only 2 of the 15 shared events are (3q gain and 5q loss). % src: node_primary_subclones_summary.tsv (shared_truncal); subclone_results.md
+This condition was mis-specified for this tumor. 3p is gained at both sites (0.32 of primary and 0.68 of node cells), 5p carries no event and 13q loss is present in the primary only, so at most three truncal events could have been shared. % src: node_primary_subclones_events.tsv; subclone_results.md
+Read descriptively, many shared events together with 9 and 10 private events at the two sites, well above the noise floor, fit a common ancestor followed by divergence, that is, branched evolution. This is an inference, not a test. % src: subclone_results.md
+It agrees with Li \& Hua 2022, who report high CNV levels in different regions in the primary and the node, without a test. % src: subagents/dataset_paper_methods.md Q4
+
+The analysis covers one patient, whose match to the paper's samples is inferred. % src: subclone_results.md
+The Ward split is weak (silhouette 0.157) and partly follows depth: the 812 node cells in the primary's subclone S2 have a median of 1,932.5 UMIs, against 22,018 for the 924 node cells in S1. % src: node_primary_subclones_profiles.tsv
+The node's malignant-like cells are shallower than the primary's (median 11,987 against 20,790.5 UMIs), and the noise floor covers sampling within the primary but not depth differences between sites, so some node-private events may be depth effects. % src: node_primary_subclones_summary.tsv; subclone_results.md
+In a post-hoc breakdown, five of the nine node-private events, among them 1p gain (0.99 of deep and 0.80 of shallow node cells) and 17q gain, reach 30\% in both node groups. % src: node_primary_subclones_profiles.tsv; subclone_results.md
+RNA-inferred CNV sees only arm-scale changes, the node epithelium carries plasma-cell RNA (immunoglobulin loci lie on 2p, 14q and 22q, and 14q loss is node-private), and a phylogeny needs DNA from both sites. % src: subclone_results.md
 
 \section{Malignant-like versus non-malignant tumor epithelium}
 Within the 39 untreated tumors, 95,094 malignant-like cells were compared with 11,359 non-malignant epithelial cells (CNV-low or CNV-high uncorrelated), as in Qu 2023, with the test and cut-offs of the node comparison. % src: atlas07_metastasis_precancer_362770.out; card 08; config/params.yaml
@@ -541,6 +577,7 @@ Shallow cells have a noisier burden. The depth-matched threshold keeps the share
 Most HSIL and CIN calls sit below 2\,× T and are reported as low-amplitude CNV, so the HSIL shares in \cref{tab:cnv} should not be read as tumor fractions. % src: tables/malignant_like_burden_over_threshold.tsv
 
 The node-versus-primary comparison rests on one patient, and the match of its two samples to the paper is inferred from donor age, so its 328 genes describe one pair of samples and support no general claim about metastasis. % src: de_depth_check_summary.tsv
+The subclone analysis of the same pair rests on a weak clustering (silhouette 0.157) that partly follows depth and on RNA-inferred arm-level CNV, so its branched reading is an inference that needs DNA from both sites. % src: node_primary_subclones_silhouette.tsv; node_primary_subclones_profiles.tsv
 All DE tests treat cells as independent, as the dataset papers do, which overstates certainty when cells of one sample are compared with cells of another.
 The composition test rests on four patients from two datasets, two adjacent samples have no epithelium, and two of the four credible changes lose credibility when G168652\_P1 is left out. % src: atlas08_robust_stats_362771.out; lineage_composition_by_sample.tsv
 The Louvain resolutions follow scanpy's igraph scale, not Seurat's, so they do not give the same partitions as the papers' resolutions of the same value.
@@ -555,6 +592,6 @@ No ambient correction was applied, in the lab sample or in the atlas, and inferr
 
 \section*{Sources}
 {\sloppy
-Cluster jobs of 10 December 2026: 00 362562; 01 362563--362571; 02 362572; 03 362573; CNV 362574--362582; merge 362583; 05 362584; 06 362585; 07 362770; 08 362771; 09 362772; 10 362773; 11 362774; 11b 362780. % src: STATE.md; logs/rerun_20261209/
+Cluster jobs of 10 December 2026: 00 362562; 01 362563--362571; 02 362572; 03 362573; CNV 362574--362582; merge 362583; 05 362584; 06 362585; 07 362770; 08 362771; 09 362772; 10 362773; 11 362774; 11b 362780; 12 (node--primary subclones) 362820. % src: STATE.md; logs/rerun_20261209/; subclone_results.md
 Tables and figures are in \texttt{results/tables/} and \texttt{results/figures/} of the project on Lustre. Three tables were computed for this report from the cell metadata of \texttt{atlas\_final.h5ad} and are in \texttt{docs/report/tables/}. The lab sample's cell-level data and per-cell figures stay on the cluster.\par}
 \end{document}

@@ -1,0 +1,36 @@
+primary_sample	FUD_T4
+node_sample	FUD_L1
+primary_cells	4924
+node_cells	1736
+baseline_cells	3601
+baseline_samples	FUD_N1+FUD_N2
+reference_cells	8000
+genes	12635
+arms	39
+primary_median_umi	20790.5
+node_median_umi	11987.0
+events_primary	1q gain, 2p loss, 2q loss, 3p gain, 3q gain, 4p loss, 4q loss, 5q loss, 6p loss, 6q loss, 7p gain, 7q gain, 8q gain, 11p loss, 11q gain, 13q loss, 15q gain, 16p gain, 17p loss, 17q loss, 18p gain, 18q gain, 20p gain, 21q loss, 22q loss
+events_node	1p gain, 1q gain, 2p loss, 2q loss, 3p gain, 3q gain, 4p loss, 4q loss, 5q loss, 7q gain, 9p loss, 9q loss, 11p loss, 11q gain, 12p loss, 12q loss, 14q loss, 16p gain, 16q gain, 17p gain, 17q gain, 18p gain, 18q gain, 20p gain
+shared	1q gain, 2p loss, 2q loss, 3p gain, 3q gain, 4p loss, 4q loss, 5q loss, 7q gain, 11p loss, 11q gain, 16p gain, 18p gain, 18q gain, 20p gain
+node_private	1p gain, 9p loss, 9q loss, 12p loss, 12q loss, 14q loss, 16q gain, 17p gain, 17q gain
+primary_private	6p loss, 6q loss, 7p gain, 8q gain, 13q loss, 15q gain, 17p loss, 17q loss, 21q loss, 22q loss
+n_shared	15
+n_node_private	9
+n_primary_private	10
+noise_floor	2.0
+noise_mean_per_half	0.615
+noise_max_per_half	2
+subsample_per_site	1736
+k	2
+silhouette	0.15714815258979797
+main_clone	S2
+main_clone_primary_cells	1722
+events_main_clone	1q gain, 2p loss, 2q loss, 3p gain, 3q gain, 4p loss, 4q loss, 5q loss, 6p loss, 6q loss, 7p gain, 7q gain, 8q gain, 11p loss, 11q gain, 13q loss, 15q gain, 16p gain, 17p loss, 17q loss, 18q gain, 20p gain, 21q loss, 22q loss
+node_has_all_main_clone_events	False
+node_dominated_subclones	S1
+share_of_node_cells_in_node_dominated	0.532258064516129
+tree_first_split_of_tumour_subclones	S1 | S2
+node_nested_in_primary_subclones	False
+shared_truncal	2
+shared_mainly_truncal	False
+reading	undetermined
