@@ -34,7 +34,7 @@ subclusters:               # all epithelial cells of all conditions, pooled (as 
   n_neighbors: 15          # as integration.n_neighbors (scanpy default; no dataset paper states k)
   regress_out: [total_counts, pct_counts_mt]   # Li & Hua 2022 p3; Liu 2023 Sci Adv p14
   resolutions: [0.2, 0.6, 0.8]   # 0.2 Chen 2025 (PMC11730844); 0.6 Li 2023 bioRxiv (GSE168652); 0.8 Li 2023 J Med Virol p3
-  main_resolution: null    # picked by the user after step 06; steps 07 onwards stop while it is null
+  main_resolution: 0.2     # user's choice 2026-12-10 after step 06: 16 of 17 clusters hold >= 5 patients, none < 100 cells
 de:                        # Wilcoxon on cells, Benjamini-Hochberg; full tables are always written
   min_abs_log2fc: 0.5      # Li 2023 J Med Virol p3 ("|log2(fold change)|>0.50 and a false discovery rate < 0.01")
   max_fdr: 0.01            # same source
