@@ -59,7 +59,7 @@ The steps run as Slurm jobs on the cluster, from a copy of this repository in th
 config/           params.yaml (settings with their sources), params_twin.yaml, marker_genes.yaml
 data/             placeholders: the data live on the cluster
 docs/report/      atlas report (.tex, PDF, figures, tables)
-docs/literature/  literature review, paper PDFs, reading cards
+docs/literature/  literature review and paper PDFs
 docs/data_access.md  how each repository is accessed
 metadata/         samples.tsv, sources.tsv, checksums, references.bib
 scripts/          pipeline steps 00-12, Slurm files in scripts/slurm/
