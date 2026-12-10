@@ -1,11 +1,13 @@
 """Step 10 (CPU): figures in the style of published atlas papers: overview schematic (counts from the atlas), UMAP before
 (uncorrected PCA) and after Harmony on a 60,000-cell subsample, composition bars of whole-cell samples with a condition band,
-patient-coloured UMAP and per-sample copy-number heatmaps."""
+patient-coloured UMAP, per-sample copy-number heatmaps, and a 2x2 overview of the epithelial map (main-resolution
+sub-clusters, condition, copy-number class, the lab sample)."""
 import sys
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -14,12 +16,13 @@ from matplotlib.patches import FancyBboxPatch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cervatlas import load_params, project_paths
+from cervatlas.integrate import pca_harmony, select_hvg
 from cervatlas.malignant import cnv_signal, ensure_gtf
-from cervatlas.plots import umap_panel
+from cervatlas.plots import PAL, style_umap, umap_panel
 from cervatlas.utils import main_subcluster_key
 
 params = load_params()
-main_subcluster_key(params)                  # steps 07 onwards run only after the user picked the sub-cluster resolution
+SUB = main_subcluster_key(params)            # steps 07 onwards run only after the user picked the sub-cluster resolution
 P = project_paths(params)
 fig_dir, tab_dir = P["results"] / "figures", P["results"] / "tables"
 a = sc.read_h5ad(P["processed"] / "atlas_final.h5ad")
@@ -127,4 +130,46 @@ cax = fig.add_axes([0.92, 0.35, 0.01, 0.3]); fig.colorbar(sm, cax=cax, label="in
 fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in cls_col.values()],
            labels=["malignant-like", "CNV-high, uncorrelated", "CNV-low", "reference (non-epithelial)"], loc="lower center", ncol=4, frameon=False, fontsize=8)
 fig.savefig(fig_dir / "cnv_heatmap_by_sample.png", dpi=150, bbox_inches="tight"); plt.close(fig)
+
+# ---------- 6. epithelial map, 2x2: main-resolution sub-clusters (numbers at cluster medians), condition, copy-number class,
+# the lab sample's epithelial cells over the atlas epithelium. Step 06 does not store its epithelial UMAP, so it is
+# recomputed here with step 06's calls and settings (same counts, HVGs, regression, PCs, Harmony, neighbours, seed).
+cfg, icfg, seed = params["subclusters"], params["integration"], params["seed"]
+epi = a[(obs["lineage"] == "epithelial").values].copy()
+epi.layers["counts"] = epi.X
+select_hvg(epi, cfg["n_hvg"], icfg["hvg_flavor"], icfg["batch_key"])
+del epi.layers["counts"]
+pca_harmony(epi, cfg["n_pcs"], icfg["batch_key"], seed, regress_out=cfg["regress_out"])
+sc.pp.neighbors(epi, use_rep="X_harmony", n_neighbors=cfg["n_neighbors"], random_state=seed)
+sc.tl.umap(epi, random_state=seed)
+xy, eo = epi.obsm["X_umap"], epi.obs
+order = np.random.default_rng(seed).permutation(epi.n_obs)
+cond_name = {"normal_healthy": "normal, healthy", "HPV_infected_normal": "normal, HPV-infected", "normal_adjacent": "normal, adjacent",
+             "HSIL": "HSIL", "CIN": "CIN", "tumor": "tumor, untreated", "tumor_treated": "tumor, treated",
+             "LN_metastasis": "lymph-node metastasis", "unknown": "lab sample"}
+class_name = {"malignant_like": "malignant-like", "cnv_low": "CNV-low", "cnv_high_uncorrelated": "CNV-high, uncorrelated"}
+clusters = sorted(eo[SUB].astype(str).unique(), key=int)
+panels = [(f"(a) Sub-clusters, resolution {SUB.split('_r')[-1]}", eo[SUB].astype(str).values, dict(zip(clusters, PAL))),
+          ("(b) Condition", eo["condition"].astype(str).map(cond_name).values, dict(zip(cond_name.values(), PAL[::2]))),
+          ("(c) Copy-number class", eo["epi_class"].astype(str).map(class_name).values,
+           {"malignant-like": "#d62728", "CNV-low": "#9ecae1", "CNV-high, uncorrelated": "#ff7f0e"})]
+fig, axes = plt.subplots(2, 2, figsize=(13, 11.5))
+for ax, (title, v, col) in zip(axes.ravel(), panels):
+    ax.scatter(xy[order, 0], xy[order, 1], c=[col[x] for x in v[order]], s=0.3, linewidths=0, rasterized=True)
+    ax.set_title(title, fontsize=12); style_umap(ax)
+    if title.startswith("(a)"):
+        for c in clusters:
+            m = v == c
+            ax.text(np.median(xy[m, 0]), np.median(xy[m, 1]), c, fontsize=10, ha="center", va="center", weight="bold",
+                    path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])
+    else:
+        present = [k for k in col if k in set(v)]
+        ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=col[k], label=k, markersize=6) for k in present],
+                  loc="lower left", frameon=False, fontsize=8)
+lab = (eo["dataset"] == "LAB_WNX004").values
+ax = axes[1, 1]
+ax.scatter(xy[~lab, 0], xy[~lab, 1], c="#d9d9d9", s=0.3, linewidths=0, rasterized=True)
+ax.scatter(xy[lab, 0], xy[lab, 1], c="#d62728", s=8, linewidths=0, label=f"lab sample ({int(lab.sum())} epithelial cells)")
+ax.set_title("(d) Lab sample on the epithelial map", fontsize=12); style_umap(ax); ax.legend(loc="lower left", frameon=False, fontsize=8)
+fig.tight_layout(); fig.savefig(fig_dir / "epithelial_map_overview.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 print("figures done", flush=True)

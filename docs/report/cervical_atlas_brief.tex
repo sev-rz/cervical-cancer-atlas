@@ -1,0 +1,122 @@
+% Short summary of cervical_atlas_report.tex for a reader with little time. Every number is taken from the full report or its
+% tables (sources named in the full report's "% src:" comments). Figures: docs/report/figures/ (copied from results/figures/).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{×}{\ensuremath{\times}}
+\usepackage[parfill]{parskip}
+\setlength{\parskip}{0.5\baselineskip}
+\usepackage{titlesec}
+\titleformat*{\section}{\large\bfseries}
+\titlespacing*{\section}{0pt}{1.0\baselineskip}{0.3\baselineskip}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.6em}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[labelfont=bf,font=small,skip=4pt]{caption}
+\usepackage{float}
+\usepackage[nohyphen]{underscore}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1F4E9A}
+\usepackage[colorlinks=true, linkcolor=linkblue, urlcolor=linkblue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={A single-cell atlas of cervical cancer and the lab sample WNX\_004\_CTL\_2: summary}}
+
+\begin{document}
+\begin{center}
+{\Large A single-cell atlas of cervical cancer and the lab sample WNX\_004\_CTL\_2: summary\par}
+\end{center}
+
+The atlas combines eight public single-cell RNA datasets of the cervix with one sample of the lab. % src: full report, Table 1
+After quality control it holds 70 samples and 461,720 cells, from healthy and HPV-infected cervix, CIN, HSIL, 39 untreated tumors, one lymph-node metastasis and 12 tumors sampled during radiotherapy or chemoradiotherapy. % src: qc_summary.tsv; atlas02_qc_figures_362572.out
+The datasets were integrated with Harmony, with the dataset as the batch, and each cell received one of eight lineages from marker genes. % src: full report, section 3
+Tumor cells were called from copy number inferred from expression: a cell is malignant-like when its copy-number burden exceeds a threshold T, learned from normal epithelium, and its profile matches that of its own sample. % src: full report, section 4
+
+\section*{Main findings}
+
+\textbf{1. The datasets mix into one map of eight lineages.}
+After integration each lineage forms one region that holds cells of all datasets (\cref{fig:atlas}). % src: full report, Figures 1-2
+The epithelial region (153,773 cells) splits into malignant-like cells on the left and copy-number-low cells on the right, three quarters of which come from normal, CIN and HSIL samples. % src: tables/lineage_counts_by_dataset.tsv; epithelial_class_by_condition.tsv
+The dataset papers report the same main lineages; neutrophils, which some of them count separately, fall into the myeloid lineage here. % src: full report, section 3
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{umap_lineage_malignant.png}
+\caption{The atlas map (461,720 cells). Left: lineage. Right: copy-number class of epithelial cells.}
+\label{fig:atlas}
+\end{figure}
+
+\textbf{2. The copy-number call separates tumors from normal tissue, and precancer calls are weak.}
+In untreated tumors 89.3\% of epithelial cells are malignant-like, at a median burden of 2.67 times T, against 0.7--5.6\% in normal epithelium (\cref{fig:cnv}). % src: epithelial_class_by_condition.tsv; tables/malignant_like_burden_over_threshold.tsv
+HSIL epithelium is 36.8\% malignant-like, but at a median 1.34 times T, so these calls are read as low-amplitude copy-number change and not as tumor. % src: same
+A published arm-level pattern of cervical cancer confirms 77--100\% of the tumor calls in five of the eight public datasets, and fewer in the adenocarcinoma-rich ones. % src: cna_signature_validation_by_dataset.tsv
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{patient_WNX004_cnv_burden.png}
+\caption{Copy-number burden of epithelial cells divided by each cell's own threshold T (dashed line at 1), for atlas normal epithelium, HSIL and CIN, untreated tumors, the lymph-node metastasis and the lab sample.}
+\label{fig:cnv}
+\end{figure}
+
+\textbf{3. Epithelial states are shared across patients, with a few single-patient tumor islands.}
+At resolution 0.2 the epithelial cells form 17 sub-clusters, and 16 of them hold cells of at least five patients (\cref{fig:epi}). % src: epithelial_subclusters_summary.tsv
+Tumor cells of many patients fill the large region on the left (clusters 0, 1, 3 and 6), normal and CIN cells lie in the center, and two single-patient tumor clusters form separate islands (cluster 10, FUD\_P1, and cluster 12, PRJCA008573\_CESC3). % src: full report, Figure 4
+Patient-specific tumor clusters are also reported by Li 2023 (J Med Virol) and Sandoval 2026. % src: full report, section 5
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{epithelial_map_overview.png}
+\caption{The 153,773 epithelial cells on their own map: (a) sub-clusters, (b) condition, (c) copy-number class, (d) the lab sample's 199 epithelial cells in red.}
+\label{fig:epi}
+\end{figure}
+
+\textbf{4. The one lymph-node metastasis and its primary diverged in copy number.}
+The public data hold one metastatic node (FUD\_L1) with its own primary (FUD\_T4). % src: full report, section 8
+In expression the node's tumor cells resemble their primary: their nearest atlas cells come first from it (22.4\%), and 71.0\% lie in the main shared tumor sub-cluster. % src: L1_neighbours_sample_id.tsv, L1_neighbours_epi_louvain_r0.2.tsv
+In copy number the two sites share 15 arm-level events, and each has 9 or 10 private events against a noise floor of 2 (\cref{fig:clone}); this fits divergence from a common ancestor, although the pre-registered rule left the reading undetermined. % src: node_primary_subclones_summary.tsv
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{node_primary_subclones.png}
+\caption{Arm-level copy number of 1,736 malignant-like cells per site, ordered by subclone; bars on the left give the site (green primary, orange node). Right: tree of the subclone profiles with normal epithelium as outgroup.}
+\label{fig:clone}
+\end{figure}
+
+\section*{The lab sample on the atlas}
+The lab sample (BD Rhapsody, 6,694 cells after quality control) has no recorded tissue, diagnosis or treatment, so the atlas can show only what it resembles. % src: full report, section 11
+Each of its lineages lands in the matching atlas lineage (\cref{fig:lab}, top). % src: figures/patient_WNX004_umap.png
+It is 88.1\% myeloid, more than any atlas sample (highest 82.2\%), and its myeloid cells form a dense block of their own (\cref{fig:lab}, bottom). % src: patient_WNX004_lineage_counts.tsv; patient_WNX004_composition_vs_atlas_samples.tsv; patient_WNX004_mixing.tsv
+Its 199 epithelial cells sit among tumor epithelium: 78.4\% of their nearest atlas cells come from untreated and 16.8\% from treated tumors, and most lie in tumor sub-clusters (\cref{fig:epi}d). % src: patient_WNX004_neighbours_condition_epithelial.tsv; patient_WNX004_epithelial_subclusters.tsv
+Of these cells, 176 are malignant-like, 98.0\% stay above a threshold recalibrated for the sample's mostly myeloid reference, and about half carry the 3q gain and 3p and 5q loss of the published cervical-cancer pattern. % src: patient_WNX004_summary.tsv; patient_WNX004_cnv_matched_threshold.tsv; patient_WNX004_cnv_arms.tsv
+By composition the six closest atlas samples are tumors sampled during treatment. % src: patient_WNX004_composition_vs_atlas_samples.tsv
+The atlas does not show a diagnosis, the tissue of origin, whether the sample was treated, or whether its myeloid excess is biological or comes from sampling and platform.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{patient_WNX004_umap.png}\\[3pt]
+\includegraphics[width=0.86\linewidth]{patient_WNX004_composition.png}
+\caption{Top: the atlas by lineage (left) and the lab sample's cells at their atlas positions (right). Bottom: lineage composition of the lab sample (left bar) and the 56 unsorted atlas samples, grouped by condition.}
+\label{fig:lab}
+\end{figure}
+
+\section*{Conclusions}
+\begin{enumerate}
+\item Eight public datasets and the lab sample form one atlas of 461,720 cells in eight lineages.
+\item The copy-number call separates tumor epithelium (89.3\% malignant-like) from normal epithelium (0.7--5.6\%).
+\item Malignant-like calls in HSIL and CIN are low in amplitude and are not read as tumor.
+\item Epithelial states are mostly shared across patients, with a few single-patient tumor clusters.
+\item Tumors hold more epithelial and fewer endothelial, fibroblast and smooth-muscle cells than adjacent tissue (four patients).
+\item The one node and its primary share many arm-level events and each carry their own, which fits divergence from a common ancestor.
+\item The lab sample is myeloid-rich, and its few epithelial cells resemble tumor epithelium in neighbors and copy number.
+\end{enumerate}
+
+\section*{Limitations}
+\begin{itemize}
+\item The tumor threshold is learned in three datasets with normal epithelium and applied unchanged to the other five.
+\item The metastasis result rests on one patient and on copy number inferred from RNA.
+\item Differential-expression tests treat cells as independent.
+\item The lab sample has no clinical metadata, is the only BD Rhapsody sample, and has 199 epithelial cells.
+\end{itemize}
+\end{document}

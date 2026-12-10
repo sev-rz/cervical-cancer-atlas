@@ -59,3 +59,7 @@ docs/report/pdf/atlas_guide.pdf
 
 # old atlas and patient reports (replaced by cervical_atlas_report.tex on 2026-12-10) stay on the local machine only
 docs/report/archive/
+# reading cards and screenshots stay local (user, 2026-12-10)
+docs/literature/cards/
+docs/literature/screenshots/
+docs/literature/access/
